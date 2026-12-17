@@ -76,7 +76,7 @@ def preflight() -> None:
         if not any((ROOT / d).iterdir()):
             fail(f"资源目录为空: {d}")
     # 旧工具名不允许再出现在对外文件中
-    bad_words = ["未收集物追踪器", "进度追踪器"]
+    bad_words = ["未收集物" + "追踪器", "进度" + "追踪器"]
     for p in [ROOT / "silksong-tracker.html", GUIDE, ROOT / "docs" / "使用说明.md"]:
         text = p.read_text(encoding="utf-8", errors="ignore")
         for w in bad_words:
