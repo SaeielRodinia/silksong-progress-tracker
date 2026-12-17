@@ -7,10 +7,12 @@
     python scripts/build-release.py            # 版本号取自仓库根目录 VERSION 文件
 
 产物（全部写入 dist/）：
-    丝之歌进度跟踪器-分发包/        解压即用的目录
-    丝之歌进度跟踪器-分发包.zip     分发给测试者的压缩包（固定时间戳，同内容同哈希）
+    silksong-progress-tracker/        解压即用的目录
+    silksong-progress-tracker.zip     分发给测试者的压缩包（固定时间戳，同环境同内容同哈希）
     SHA256SUMS.txt                  压缩包 SHA-256（供 `sha256sum -c` / `Get-FileHash` 校验）
     RELEASE_NOTES.md                Release 正文（含版本号与校验哈希，Pre-release 自动标注）
+
+注意：压缩包文件名只用 ASCII —— GitHub Release 附件名不支持中文，会被折叠成 `-.zip`。
 """
 from __future__ import annotations
 
@@ -23,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-PKG_NAME = "丝之歌进度跟踪器-分发包"
+PKG_NAME = "silksong-progress-tracker"
 ZIP_NAME = PKG_NAME + ".zip"
 DEFAULT_VERSION = "v0.1.0-beta.1"
 

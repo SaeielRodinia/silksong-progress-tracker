@@ -48,7 +48,7 @@ jobs:
         with:
           name: silksong-progress-tracker-${{ steps.ver.outputs.version }}
           path: |
-            dist/丝之歌进度跟踪器-分发包.zip
+            dist/silksong-progress-tracker.zip
             dist/SHA256SUMS.txt
             dist/RELEASE_NOTES.md
 
@@ -59,7 +59,7 @@ jobs:
           PRERELEASE: ${{ steps.ver.outputs.prerelease }}
         run: |
           set -euo pipefail
-          ZIP="dist/丝之歌进度跟踪器-分发包.zip"
+          ZIP="dist/silksong-progress-tracker.zip"
           SUMS="dist/SHA256SUMS.txt"
           NOTES="dist/RELEASE_NOTES.md"
 

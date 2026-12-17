@@ -30,7 +30,7 @@
 
 ## 下载与使用
 
-1. 打开本仓库的 **Releases** 页面，下载最新测试版的 `丝之歌进度跟踪器-分发包.zip`。
+1. 打开本仓库的 **Releases** 页面，下载最新测试版的 `silksong-progress-tracker.zip`。
 2. 解压后双击 `silksong-tracker.html`（用桌面版 Chrome / Edge 等现代浏览器打开）。
 3. 导入你的存档 `user1.dat`：
    - 把文件直接**拖到页面窗口任意位置**松开，或
@@ -51,17 +51,17 @@
 
 ```powershell
 # Windows PowerShell
-Get-FileHash .\丝之歌进度跟踪器-分发包.zip -Algorithm SHA256
+Get-FileHash .\silksong-progress-tracker.zip -Algorithm SHA256
 ```
 
 ```cmd
 :: Windows cmd
-certutil -hashfile 丝之歌进度跟踪器-分发包.zip SHA256
+certutil -hashfile silksong-progress-tracker.zip SHA256
 ```
 
 ```bash
 # macOS / Linux
-shasum -a 256 丝之歌进度跟踪器-分发包.zip   # macOS
+shasum -a 256 silksong-progress-tracker.zip   # macOS
 sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 ```
 
@@ -149,7 +149,7 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 - 推送形如 `v*` 的标签（例如 `git tag v0.1.0-beta.1 && git push origin v0.1.0-beta.1`）；
 - 在 Actions 页面手动运行 `workflow_dispatch`，填写标签（如 `v0.1.0-beta.2`）。
 
-流程会自动执行 `scripts/build-release.py`，上传构建产物，并创建 GitHub Release，附上 `丝之歌进度跟踪器-分发包.zip` 与 `SHA256SUMS.txt`。标签中带有 `-`（如 `-beta.1`）时自动标为 **Pre-release**。
+流程会自动执行 `scripts/build-release.py`，上传构建产物，并创建 GitHub Release，附上 `silksong-progress-tracker.zip` 与 `SHA256SUMS.txt`。标签中带有 `-`（如 `-beta.1`）时自动标为 **Pre-release**。
 
 本地构建（需要 Python 3，无第三方依赖）：
 
@@ -157,7 +157,7 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 python scripts/build-release.py v0.1.0-beta.1
 ```
 
-输出在 `dist/`：分发包目录、压缩包、`SHA256SUMS.txt`、`RELEASE_NOTES.md`。同一份内容多次构建会得到相同的 SHA-256。
+输出在 `dist/`：分发包目录、`silksong-progress-tracker.zip`、`SHA256SUMS.txt`、`RELEASE_NOTES.md`。打包使用固定时间戳；不同 Python/zlib 版本的压缩字节可能略有差异，请以对应 Release 附带的 `SHA256SUMS.txt` 为准。
 
 ## 许可证与免责声明
 

@@ -32,7 +32,7 @@
 
 ## Download & Usage
 
-1. Open the **Releases** page of this repository and download `丝之歌进度跟踪器-分发包.zip` from the latest beta release.
+1. Open the **Releases** page of this repository and download `silksong-progress-tracker.zip` from the latest beta release.
 2. Unzip it and double-click `silksong-tracker.html` (open it in a modern desktop browser such as Chrome or Edge).
 3. Import your save `user1.dat`:
    - drag and drop the file anywhere on the page, or
@@ -53,17 +53,17 @@ Every Release includes `SHA256SUMS.txt`, and the release notes list the package 
 
 ```powershell
 # Windows PowerShell
-Get-FileHash .\丝之歌进度跟踪器-分发包.zip -Algorithm SHA256
+Get-FileHash .\silksong-progress-tracker.zip -Algorithm SHA256
 ```
 
 ```cmd
 :: Windows cmd
-certutil -hashfile 丝之歌进度跟踪器-分发包.zip SHA256
+certutil -hashfile silksong-progress-tracker.zip SHA256
 ```
 
 ```bash
 # macOS / Linux
-shasum -a 256 丝之歌进度跟踪器-分发包.zip   # macOS
+shasum -a 256 silksong-progress-tracker.zip   # macOS
 sha256sum -c SHA256SUMS.txt                 # Linux, in the same folder as the zip
 ```
 
@@ -151,7 +151,7 @@ That's the default "No Spoiler" mode: it shows the next main boss and what is al
 - a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.1 && git push origin v0.1.0-beta.1`), or
 - `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.2`).
 
-It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `丝之歌进度跟踪器-分发包.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.1`) are automatically marked **Pre-release**.
+It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.1`) are automatically marked **Pre-release**.
 
 Local build (Python 3, no third-party dependencies):
 
@@ -159,7 +159,7 @@ Local build (Python 3, no third-party dependencies):
 python scripts/build-release.py v0.1.0-beta.1
 ```
 
-Output goes to `dist/`: package folder, zip, `SHA256SUMS.txt`, `RELEASE_NOTES.md`. Rebuilding identical content yields the same SHA-256.
+Output goes to `dist/`: package folder, `silksong-progress-tracker.zip`, `SHA256SUMS.txt`, `RELEASE_NOTES.md`. Packaging uses fixed timestamps; compressed bytes may differ slightly across Python/zlib versions, so always verify against the `SHA256SUMS.txt` attached to the matching Release.
 
 ## License & Disclaimer
 
