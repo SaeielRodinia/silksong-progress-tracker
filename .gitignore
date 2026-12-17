@@ -3,3 +3,6 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# 本地归档：开源项目产物分类副本（不随仓库推送）
+开源项目/
