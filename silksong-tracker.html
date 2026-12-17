@@ -140,6 +140,48 @@
   .progress-wrap { background: var(--panel2); border-radius: 5px; height: 8px; overflow: hidden; margin: 8px 0 2px; }
   .progress-bar { height: 100%; background: var(--gold); transition: width .3s; }
 
+  /* 强化板块 */
+  .up-section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .up-head { display: flex; align-items: baseline; gap: 10px; }
+  .up-title { font-size: 15px; font-weight: 700; color: var(--gold); }
+  .up-count { font-size: 12px; color: var(--muted); }
+  .up-desc { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 8px 0 2px; }
+  .up-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; margin-top: 10px; }
+  .up-grid.nail { grid-template-columns: repeat(5, minmax(110px, 1fr)); }
+  .up-grid.heart { grid-template-columns: repeat(3, minmax(110px, 1fr)); }
+  @media (max-width: 980px) { .up-grid.nail { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } }
+  .up-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 6px 8px; border: 1px solid rgba(240,114,142,.35); border-radius: 9px; background: var(--panel2); text-align: center; }
+  .up-card.got { border-color: rgba(92,208,163,.55); }
+  .up-check { position: absolute; top: 5px; left: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--green); color: #081317; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .up-ico { width: 36px; height: 38px; display: flex; align-items: center; justify-content: center; }
+  .up-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .up-svg { width: 30px; height: 30px; color: var(--gold); }
+  .up-card:not(.got) .up-ico { opacity: .35; filter: grayscale(.7); }
+  .up-name { font-size: 12px; font-weight: 600; line-height: 1.35; word-break: break-word; }
+  .up-sub { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+  .up-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+  .up-item { cursor: pointer; }
+  .up-item .q-arrow { transition: transform .18s; display: inline-block; }
+  .up-item.open { border-color: var(--gold); border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 0; background: var(--panel2); }
+  .up-item.open .q-arrow { transform: rotate(90deg); color: var(--gold); }
+  .up-item.guide { border-color: rgba(233,195,107,.5); background: linear-gradient(90deg, rgba(233,195,107,.08), var(--panel)); }
+  .up-item.guide:hover { border-color: var(--gold); }
+  .up-ic { overflow: hidden; }
+  .up-ic .up-img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+  .up-detail .up-locate { margin-top: 10px; margin-bottom: 2px; }
+  .up-src-wrap { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+  .up-src-title { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: .5px; margin-bottom: 4px; }
+  .up-src-sub { font-weight: 400; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+  .up-src-row { display: flex; align-items: baseline; gap: 8px; padding: 5px 8px; border: 1px solid transparent; border-radius: 7px; font-size: 12.5px; line-height: 1.55; }
+  .up-src-row.loc { cursor: pointer; }
+  .up-src-row.loc:hover { border-color: var(--gold); background: var(--panel2); }
+  .up-src-no { flex-shrink: 0; min-width: 30px; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .up-src-row .tag { flex-shrink: 0; }
+  .up-src-text { flex: 1; min-width: 0; color: var(--text); }
+  .up-src-go { flex-shrink: 0; color: var(--gold); font-size: 12px; white-space: nowrap; }
+  .tag.blue { background: rgba(105,162,255,.18); color: var(--blue); }
+  .tag.purple { background: rgba(183,153,240,.18); color: var(--purple); }
+
   /* 空状态 */
   .empty-state { text-align: center; color: var(--muted); padding: 60px 20px; }
   .empty-state .es-title { font-size: 16px; color: var(--text); margin-bottom: 8px; }
@@ -347,6 +389,12 @@
   .sb-label { font-size: 12px; color: var(--muted); }
   .sb-value { font-size: 17px; font-weight: 700; }
   .sb-value small { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .sb-prog { flex: 1 1 170px; max-width: 280px; min-width: 170px; flex-direction: column; align-items: stretch; gap: 3px; }
+  .sb-prog-head { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--muted); }
+  .sb-prog-label { flex: 1; }
+  .sb-prog-num { font-size: 13px; font-weight: 700; color: var(--text); }
+  .sb-prog .progress-wrap { margin: 0; }
+  .sb-breakdown { flex-basis: 100%; margin-top: -2px; font-size: 11px; color: var(--muted); line-height: 1.5; }
   /* ===== 语言切换 & 英文排版 ===== */
   .lang-group .mode-btn { padding: 6px 9px; font-size: 12px; min-width: 34px; }
   html[lang="en"] .topbar .sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 470px; }
@@ -389,10 +437,19 @@
     <div class="sb-item"><span class="sb-label" data-i18n="owned">已拥有</span><span class="sb-value" id="sbHave" style="color:var(--green)">0</span></div>
     <div class="sb-item"><span class="sb-label" data-i18n="seenNotTaken">见过未拿</span><span class="sb-value" id="sbSeen" style="color:var(--amber)">0</span></div>
     <div class="sb-item"><span class="sb-label" data-i18n="notSeen">未见过</span><span class="sb-value" id="sbUnseen" style="color:var(--red)">0</span></div>
-    <div class="sb-item" style="flex:1;min-width:160px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span data-i18n="progress">收集进度</span><span id="sbPct">0%</span></div>
-      <div class="progress-wrap" style="margin-top:4px"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <div class="sb-item sb-prog" id="gameProgBox">
+      <div class="sb-prog-head"><span class="sb-prog-label" data-i18n="gameCompletion">游戏完成度</span><span class="sb-prog-num" id="sbGamePct">—</span></div>
+      <div class="progress-wrap"><div class="progress-bar" id="gameBar" style="width:0%"></div></div>
     </div>
+    <div class="sb-item sb-prog" id="overallProgBox">
+      <div class="sb-prog-head"><span class="sb-prog-label" data-i18n="overallProgress">工具综合</span><span class="sb-prog-num" id="sbOverallNum" style="color:var(--muted);font-weight:400"></span><span class="sb-prog-num" id="sbOverallPct">—</span></div>
+      <div class="progress-wrap"><div class="progress-bar" id="overallBar" style="width:0%;background:var(--blue)"></div></div>
+    </div>
+    <div class="sb-item sb-prog" id="collProgBox">
+      <div class="sb-prog-head"><span class="sb-prog-label" data-i18n="progress">收集物进度</span><span class="sb-prog-num" id="sbCollNum" style="color:var(--muted);font-weight:400"></span><span class="sb-prog-num" id="sbPct">0%</span></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%;background:var(--green)"></div></div>
+    </div>
+    <div class="sb-breakdown" id="sbBreakdown"></div>
   </div>
 
   <div class="main">
@@ -410,6 +467,9 @@
       </div>
       <div class="side-btn" data-section="equip">
         <span class="sb-ico">⚙️</span><span data-i18n="equipNav">可装备</span><span class="sb-count" id="sbEquipCount"></span>
+      </div>
+      <div class="side-btn" data-section="upgrade">
+        <span class="sb-ico">✨</span><span data-i18n="upgradeNav">强化</span><span class="sb-count" id="sbUpgradeCount"></span>
       </div>
     </div>
 
@@ -1212,7 +1272,7 @@ const QUEST_NAME_MAP = {
 };
 
 // ============ 英文本地化（显示层：界面文案 / 名称 / 长文本；内部键与存档字段保持不变）============
-const I18N_STATIC = {"logo": ["丝之歌进度跟踪器", "Silksong Progress Tracker"], "sub": ["拖入存档 · 查看未收集物品 · 点来源定位地图", "Drop your save · See what you're missing · Click a source to locate it on the map"], "noSpoiler": ["非剧透", "No Spoiler"], "spoiler": ["剧透", "Spoiler"], "importSave": ["导入存档", "Import Save"], "uncollected": ["未收集物", "Uncollected"], "totalItems": ["总收集物", "Total"], "owned": ["已拥有", "Owned"], "seenNotTaken": ["见过未拿", "Seen, not taken"], "notSeen": ["未见过", "Not seen"], "progress": ["收集进度", "Collection progress"], "quickJump": ["快捷跳转", "Quick Jump"], "bossNav": ["Boss 进度", "Boss Progress"], "questNav": ["任务", "Quests"], "collectNav": ["收集物", "Collectibles"], "equipNav": ["可装备", "Equipment"], "noSaveTitle": ["尚未导入存档", "No save loaded yet"], "noSaveSub": ["导入丝之歌存档 <code>user1.dat<\/code>，即可查看 Boss、任务与收集物进度", "Import your Silksong save <code>user1.dat<\/code> to see your Boss, Quest and Collectible progress."], "opt1Label": ["方式一", "Option 1"], "opt1Text": ["把存档文件 <code>user1.dat<\/code> 直接<b>拖进本页面<\/b>，拖到窗口任意位置后松开鼠标即可。", "Drag <code>user1.dat<\/code> straight <b>into this page<\/b> — drop it anywhere in the window."], "opt2Label": ["方式二", "Option 2"], "opt2Text": ["点击右上角 <b>「导入存档」<\/b>，在文件选择窗口里找到并选中 <code>user1.dat<\/code>。", "Click <b>Import Save<\/b> at the top right, then pick <code>user1.dat<\/code> in the file dialog."], "saveLocTitle": ["存档的具体位置（Windows）", "Where to find your save (Windows)"], "savePathWin": ["C:\\Users\\&lt;用户名&gt;\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\\&lt;数字ID&gt;\\user1.dat", "C:\\Users\\&lt;username&gt;\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\\&lt;SteamID&gt;\\user1.dat"], "saveTip": ["最快的找法：按 <kbd>Win<\/kbd>+<kbd>R<\/kbd> 打开「运行」，粘贴下面这行并回车：<br><code>%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong<\/code><br>回车后进入以数字命名的文件夹（Steam 用户 ID，有多个时选<b>修改时间最新<\/b>的那个），里面的 <code>user1.dat<\/code> 就是主存档（同目录的 <code>shared.dat<\/code> 是共享数据，不用选）。<br>提示：<code>AppData<\/code> 在资源管理器里默认是隐藏文件夹，直接在窗口顶部地址栏粘贴路径即可打开。", "Fastest way: press <kbd>Win<\/kbd>+<kbd>R<\/kbd> to open Run, paste the line below and press Enter:<br><code>%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong<\/code><br>Then open the folder named with digits (your Steam user ID — if there are several, pick the <b>most recently modified<\/b> one). The <code>user1.dat<\/code> inside is your main save (<code>shared.dat<\/code> in the same folder is shared data — you don't need it).<br>Tip: <code>AppData<\/code> is hidden by default in File Explorer; just paste the path into the address bar."], "saveAlt": ["macOS：<code>~/Library/Application Support/Team Cherry/Hollow Knight Silksong/&lt;数字ID&gt;/user1.dat<\/code>（访达按 <kbd>⌘<\/kbd>+<kbd>Shift<\/kbd>+<kbd>G<\/kbd> 粘贴路径前往）。存档仅在本机浏览器内解密，不会上传。", "macOS: <code>~/Library/Application Support/Team Cherry/Hollow Knight Silksong/&lt;SteamID&gt;/user1.dat<\/code> (in Finder press <kbd>⌘<\/kbd>+<kbd>Shift<\/kbd>+<kbd>G<\/kbd> and paste the path). Saves are decrypted locally in your browser and are never uploaded."], "mapBack": ["← 返回来源", "← Back to source"], "zoomIn": ["放大", "Zoom in"], "zoomOut": ["缩小", "Zoom out"], "zoomFit": ["复位", "Reset view"], "dropTitle": ["松开鼠标导入存档", "Release to import your save"], "dropSub": ["支持 user1.dat · 仅在本机浏览器内解密，不会上传", "Accepts user1.dat · Decrypted locally in your browser · Never uploaded"]};
+const I18N_STATIC = {"logo": ["丝之歌进度跟踪器", "Silksong Progress Tracker"], "sub": ["拖入存档 · 查看未收集物品 · 点来源定位地图", "Drop your save · See what you're missing · Click a source to locate it on the map"], "noSpoiler": ["非剧透", "No Spoiler"], "spoiler": ["剧透", "Spoiler"], "importSave": ["导入存档", "Import Save"], "uncollected": ["未收集物", "Uncollected"], "totalItems": ["总收集物", "Total"], "owned": ["已拥有", "Owned"], "seenNotTaken": ["见过未拿", "Seen, not taken"], "notSeen": ["未见过", "Not seen"], "progress": ["收集物进度", "Collectible progress"], "gameCompletion": ["游戏完成度", "Game completion"], "overallProgress": ["工具综合", "Tool overall"], "quickJump": ["快捷跳转", "Quick Jump"], "bossNav": ["Boss 进度", "Boss Progress"], "questNav": ["任务", "Quests"], "collectNav": ["收集物", "Collectibles"], "equipNav": ["可装备", "Equipment"], "upgradeNav": ["强化", "Upgrades"], "noSaveTitle": ["尚未导入存档", "No save loaded yet"], "noSaveSub": ["导入丝之歌存档 <code>user1.dat<\/code>，即可查看 Boss、任务与收集物进度", "Import your Silksong save <code>user1.dat<\/code> to see your Boss, Quest and Collectible progress."], "opt1Label": ["方式一", "Option 1"], "opt1Text": ["把存档文件 <code>user1.dat<\/code> 直接<b>拖进本页面<\/b>，拖到窗口任意位置后松开鼠标即可。", "Drag <code>user1.dat<\/code> straight <b>into this page<\/b> — drop it anywhere in the window."], "opt2Label": ["方式二", "Option 2"], "opt2Text": ["点击右上角 <b>「导入存档」<\/b>，在文件选择窗口里找到并选中 <code>user1.dat<\/code>。", "Click <b>Import Save<\/b> at the top right, then pick <code>user1.dat<\/code> in the file dialog."], "saveLocTitle": ["存档的具体位置（Windows）", "Where to find your save (Windows)"], "savePathWin": ["C:\\Users\\&lt;用户名&gt;\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\\&lt;数字ID&gt;\\user1.dat", "C:\\Users\\&lt;username&gt;\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\\&lt;SteamID&gt;\\user1.dat"], "saveTip": ["最快的找法：按 <kbd>Win<\/kbd>+<kbd>R<\/kbd> 打开「运行」，粘贴下面这行并回车：<br><code>%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong<\/code><br>回车后进入以数字命名的文件夹（Steam 用户 ID，有多个时选<b>修改时间最新<\/b>的那个），里面的 <code>user1.dat<\/code> 就是主存档（同目录的 <code>shared.dat<\/code> 是共享数据，不用选）。<br>提示：<code>AppData<\/code> 在资源管理器里默认是隐藏文件夹，直接在窗口顶部地址栏粘贴路径即可打开。", "Fastest way: press <kbd>Win<\/kbd>+<kbd>R<\/kbd> to open Run, paste the line below and press Enter:<br><code>%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong<\/code><br>Then open the folder named with digits (your Steam user ID — if there are several, pick the <b>most recently modified<\/b> one). The <code>user1.dat<\/code> inside is your main save (<code>shared.dat<\/code> in the same folder is shared data — you don't need it).<br>Tip: <code>AppData<\/code> is hidden by default in File Explorer; just paste the path into the address bar."], "saveAlt": ["macOS：<code>~/Library/Application Support/Team Cherry/Hollow Knight Silksong/&lt;数字ID&gt;/user1.dat<\/code>（访达按 <kbd>⌘<\/kbd>+<kbd>Shift<\/kbd>+<kbd>G<\/kbd> 粘贴路径前往）。存档仅在本机浏览器内解密，不会上传。", "macOS: <code>~/Library/Application Support/Team Cherry/Hollow Knight Silksong/&lt;SteamID&gt;/user1.dat<\/code> (in Finder press <kbd>⌘<\/kbd>+<kbd>Shift<\/kbd>+<kbd>G<\/kbd> and paste the path). Saves are decrypted locally in your browser and are never uploaded."], "mapBack": ["← 返回来源", "← Back to source"], "mapBackUp": ["← 返回强化", "← Back to upgrades"], "zoomIn": ["放大", "Zoom in"], "zoomOut": ["缩小", "Zoom out"], "zoomFit": ["复位", "Reset view"], "dropTitle": ["松开鼠标导入存档", "Release to import your save"], "dropSub": ["支持 user1.dat · 仅在本机浏览器内解密，不会上传", "Accepts user1.dat · Decrypted locally in your browser · Never uploaded"]};
 const BOSS_DESC_EN = {"defeatedMossMother": "Moss Mother is the first boss in Hollow Knight: Silksong. A fully grown Mossmir, she has a fully developed stinger and a hardened hide.", "defeatedBellBeast": "The Bell Beast is a main boss and NPC in Hollow Knight: Silksong. She is a huge hardbone bug that lives within the Bellways of Pharloom; once freed and defeated, she can be used as transport across the kingdom.", "defeatedLace1": "Lace is a recurring NPC and boss in Hollow Knight: Silksong. This deadly fencer wields a gilded needle, and her life was spun entirely from her mother's Silk. She fights Hornet twice, in Deep Docks and the Cradle, to stop her from reaching the top of the Citadel.", "defeatedSongGolem": "Fourth Chorus is a boss in Hollow Knight: Silksong. The towering automaton built by the Citadel reactivates when Hornet obtains the Drifter's Cloak and attacks her.", "defeatedVampireGnatBoss": "Moorwing is a boss in Hollow Knight: Silksong. A giant winged mite-beast, it blocks the entrance to Bellhart from Greymoor. If it is still alive in Act 2, it moves near the Bellway station in Greymoor.", "defeatedSplinterQueen": "Sister Splinter is a boss in Hollow Knight: Silksong. Defeating her opens the way to the Cling Grip ability at the north end of Shellwood.", "defeatedBlackWidow": "Widow is a main boss in Hollow Knight: Silksong. Defeating her grants the Needolin and completes the objective SAVE: The Threadspun Town.", "defeatedBoneFlyerGiant": "The Savage Beastfly is a boss in Hollow Knight: Silksong. An enraged adult Beastfly with a heavy body and a hard shell mask. Two are encountered on Hornet's journey through Pharloom: one in the Chapel of the Beast and one in Far Fields.", "defeatedMossEvolver": "Moss Mother is the first boss in Hollow Knight: Silksong. A fully grown Mossmir, she has a fully developed stinger and a hardened hide.", "defeatedCoralDrillers": "The Great Conchflies are a dual boss in Hollow Knight: Silksong. The pair guards the path to the Pinstress's hut and the Sands of Karak.", "defeatedLastJudge": "The Last Judge is a main boss in Hollow Knight: Silksong, found in the Blasted Steps. They guard a passage into the Grand Gate and are one of two optional final bosses of Act 1 (the other being Phantom).", "defeatedPhantom": "Phantom is a boss in Hollow Knight: Silksong, found at the Exhaust Organ. It guards a path into the Underworks and is one of two optional final bosses of Act 1 (the other being the Last Judge).", "skullKingDefeated": "Skull Tyrant is a boss in Hollow Knight: Silksong. A rare giant Skull Scuttler, it is the objective of the Wish The Terrible Tyrant; after that Wish is completed, another Skull Tyrant may ambush Bone Bottom.", "defeatedCogworkDancers": "The Cogwork Dancers are a main boss in Hollow Knight: Silksong. Twin automaton dancers, they serve as the final trial for those who wish to reach the peak of Pharloom.", "defeatedSongChevalierBoss": "The Second Sentinel is an NPC and boss in Hollow Knight: Silksong. Once tasked with defending the Citadel's pilgrims, it is sealed away after its Cogheart is taken; it can be reactivated once the Cogheart is restored. Defeating it is the objective of the Wish Final Audience, which rewards Reserve Bind.", "defeatedTrobbio": "Trobbio is a boss in Hollow Knight: Silksong. Defeating him opens the way to the Administrator's Melody. In Act 3 he returns as the more tormented Tormented Trobbio.", "defeatedFirstWeaver": "The First Sinner is a boss in Hollow Knight: Silksong. An ancient Weaver condemned and imprisoned in the Slab, defeating her lets Hornet bind her and her skill Rune Rage.", "defeatedBroodMother": "The Broodmother is a boss in Hollow Knight: Silksong. Defeating her is the objective of the Wish The Wailing Mother.", "defeatedDockForemen": "Forebrothers Signis & Gron are a pair of bosses in Hollow Knight: Silksong. They oversee all labourers in Deep Docks and guard the way to the key item needed to complete SEEK: The Dark Below.", "defeatedWispPyreEffigy": "Father of the Flame is a boss in Hollow Knight: Silksong. Defeating it rewards the Wispfire Lantern tool.", "defeatedRoachkeeperChef": "Disgraced Chef Lugoli is a boss in Hollow Knight: Silksong. Once an honoured chef of the Citadel, it now holds the Pickled Muckmaggot needed for the Wish Great Taste of Pharloom.", "defeatedSwampShaman": "Groal the Great is a boss in Hollow Knight: Silksong. Leader of the Stilkin tribe, it guards Seeker's Soul, which is required to complete the Wish Silk and Soul.", "defeatedCoralDrillerSolo": "The Raging Conchfly is a main boss in Hollow Knight: Silksong. The sole enraged Great Conchfly to survive the first battle, it now blocks the path to the Coral Tower.", "defeatedZapCoreEnemy": "Voltvyrm is a hidden boss in Hollow Knight: Silksong. Defeating it grants the blue tool Volt Filament.", "defeatedLaceTower": "Lace is a recurring NPC and boss in Hollow Knight: Silksong. This deadly fencer wields a gilded needle, and her life was spun entirely from her mother's Silk. She fights Hornet twice, in Deep Docks and the Cradle, to stop her from reaching the top of the Citadel.", "encounteredSilk": "Grand Mother Silk is the final boss of Act 2 in Hollow Knight: Silksong, and a central figure in Hornet's journey and the story of Pharloom.", "defeatedTormentedTrobbio": "Tormented Trobbio is a boss in Hollow Knight: Silksong. A later, anguish-ridden form of Trobbio, defeating him is the objective of the Wish Pain, Anguish and Misery.", "defeatedCrowCourt": "The Crawfather is an optional boss in Hollow Knight: Silksong. As the judge of the Court of Craws in Greymoor, defeating him rewards a memory of the craws.", "defeatedWhiteCloverstag": "Palestag is a boss in Hollow Knight: Silksong, said to be the ancestor of all Cloverstags in Verdania.", "defeatedCloverDancers": "The Clover Dancers are a hidden boss in Hollow Knight: Silksong. Phantasms born from the memory of the Green Prince and his late partner, they are found in their castle in Lost Verdania. Defeating them grants the Conjoined Heart, which can substitute for any Old Heart in SEEK: The Old Hearts.", "defeatedGreyWarrior": "The Watcher at the Edge is a hidden boss in Hollow Knight: Silksong. Defeating them grants the Grey Memento.", "defeatedCoralKing": "Crust King Khann is a main boss in Hollow Knight: Silksong. Inside the Coral Tower in the Sands of Karak, Hornet enters a memory of the ancient Coral Tower and fights him at its summit. Defeating him grants one of the three Old Hearts needed for SEEK: The Old Hearts.", "defeatedSeth": "Shrine Guardian Seth is a wandering NPC and boss in Hollow Knight: Silksong. He guards Nyleth's shrine and fights anyone who tries to enter. After his defeat he loses most of his memories and begins wandering Pharloom.", "defeatedAntQueen": "Skarrsinger Karmelita is an NPC and main boss in Hollow Knight: Silksong. Defeating her within her memory grants one of the three Old Hearts needed for SEEK: The Old Hearts.", "defeatedBoneFlyerGiantGolemScene": "The Savage Beastfly is a boss in Hollow Knight: Silksong. An enraged adult Beastfly with a heavy body and a hard shell mask. Two are encountered on Hornet's journey through Pharloom: one in the Chapel of the Beast and one in Far Fields.", "EncounteredLostLace": "Lost Lace is the final boss of Act 3 in Hollow Knight: Silksong. She is a Void-possessed form of Lace.", "defeatedKelpPirateCrew": "Captain Blueblood is a boss in the Sea of Sorrow. A fallen noble of the Zyke family, he united the scourers under his banner as the Bluebloods and now terrorises the Undersea's residents.", "defeatedBlueAngel": "Plasmidia is a boss in Hollow Knight: Silksong. Cursed by Plasmium into an undying creature, she lurks in the deepest reaches of the Undersea. Defeating her rewards the Deep Pearl."};
 const EN = {"bossRegion": {"低语书库": "Whispering Vaults", "兽之礼拜堂": "Chapel of the Beast", "卡拉克沙": "Sands of Karak", "悲恸之海": "Sea of Sorrow", "排气管风琴": "Exhaust Organ", "摇篮": "The Cradle", "摇篮圣所": "The Cradle", "机枢核心": "Cogwork Core", "深坞": "Deep Docks", "深渊": "The Abyss", "火灵竹林": "Wisp Thicket", "灰沼": "Greymoor", "甲木林": "Shellwood", "罪石牢狱": "The Slab", "罪途": "Sinner's Road", "翠绿地": "Verdania", "腐汁泽": "Bilewater", "苔藓石窟": "Moss Grotto", "蚀阶": "Blasted Steps", "远野": "Far Fields", "钟心镇": "Bellhart", "阿特拉织巢": "Weavenest Atla", "髓骨洞窟": "The Marrow", "高庭": "High Halls"}, "room": {"低语书库": "Whispering Vaults", "其他区域": "Other areas", "圣堡 · 圣咏殿": "The Citadel · Choral Chambers", "圣堡工厂": "Underworks", "圣堡管道": "Citadel Pipes", "室内房间": "Interior room", "忆廊": "Memorium", "悲伤之海 (DLC)": "Sea of Sorrow (DLC)", "排气管风琴": "Exhaust Organ", "摇篮": "The Cradle", "无名镇 · 地表": "Nameless Town · Surface", "机枢核心": "Cogwork Core", "梦境记忆": "Dream Memories", "深坞": "Deep Docks", "深渊": "The Abyss", "深渊终潜": "The Abyss · Last Dive", "火灵竹林": "Wisp Thicket", "灰沼": "Greymoor", "猎手小径": "Hunter's March", "甲木林": "Shellwood", "疾行者洞窟": "Sprintmaster's Cave", "白愈厅": "Whiteward", "礼拜堂": "Chapel", "织巢": "Weavenest", "罪石牢狱": "The Slab", "罪途": "Sinner's Road", "翠绿地 (记忆)": "Lost Verdania (Memory)", "腐汁泽": "Bilewater", "腐臭水渠": "Putrified Ducts", "苔栖乡": "Mosshome", "苔藓石窟": "Moss Grotto", "虫道": "Wormways", "蚀阶 / 卡拉克沙": "Blasted Steps / Sands of Karak", "费伊山": "Mount Fay", "远野": "Far Fields", "迷雾迷宫": "The Mist", "钟心神龛": "Bellshrine", "钟心镇": "Bellhart", "钟道车站": "Bellway station", "骸底镇": "Bone Bottom", "髓骨洞窟": "The Marrow", "高庭": "High Halls"}, "collect": {"Mossberry": "Mossberry", "Rosary_Set_Frayed": "Frayed Rosary String", "Quill": "Map and Quill", "Tool Metal": "Craftmetal", "Common Spine": "Spine Core", "R Bone Record": "Bone Scroll", "Dresses": "Choir Cloak", "Rosary_Set_Small": "Rosary String", "Shard Pouch": "Shard Bundle", "Crest Socket Unlocker": "Memory Locket", "Simple Key": "Simple Key", "Shell Flower": "Pollip Heart", "Pilgrim Rag": "Pilgrim Shawl", "Crow Feather": "Ragpelt", "Silk Grub": "Silkeater", "Rosary_Set_Medium": "Rosary Necklace", "Skull King Fragment": "Crown Fragment", "Rock Roller Item": "Flintgem", "Slab Key": "Slab Keys", "Rosary_Set_Large": "Heavy Rosary Necklace", "R Weaver Record": "Rune Harp", "Cog Heart Pieces": "Cogheart", "Courier Supplies Gourmand": "Courier's Rasher", "Pale_Oil": "Pale Oil", "R Psalm Cylinder": "Psalm Cylinder", "Fine Pin": "Fine Pin", "Ward Key": "White Key", "R Seal Chit": "Choral Commandment", "Materium": "Materium", "R Weaver Totem": "Weaver Effigy", "Plasmium": "Plasmium", "Fixer Idol": "Hornet Statuette", "Vintage Nectar": "Vintage Nectar", "Coral Ingredient": "Crustnut", "Snare Soul Swamp Bug": "Seeker's Soul", "Enemy Morsel Seared": "Seared Organ", "Enemy Morsel Speared": "Skewered Organ", "Enemy Morsel Shredded": "Shredded Organ", "Architect Key": "Architect's Key", "Belltown House Key": "Bellhome Key", "Silver Bellclapper": "Silver Bell", "Roach Corpse Item": "Roach Guts", "Pickled Roach Egg": "Pickled Muckmaggot", "Song Pilgrim Cloak": "Choir Cloak"}, "bossName": {"defeatedKelpPirateCrew": "Captain Blueblood", "defeatedBlueAngel": "Plasmidia"}, "subtype": {"rosary": "Rosary Strings", "record": "Records", "key": "Keys", "pouch": "Bags & Pouches", "heart": "Heart Pieces", "material": "Materials", "misc": "Misc Items"}, "equipType": {"crest": "Crests", "red": "Red Tools", "blue": "Blue Tools", "yellow": "Yellow Tools", "skill": "Silk Skills", "gear": "Gear & Upgrades"}, "equipGroup": {"crest": "Crests", "red": "Red Tools · Offensive", "blue": "Blue Tools · Utility", "yellow": "Yellow Tools · Exploration", "skill": "Silk Skills", "gear": "Tool Pouch & Crafting Kit"}, "questType": {"主线": "Main Objective", "旅者助行": "Wayfarer", "收集": "Gather", "狩猎": "Hunt", "狩王试炼": "Grand Hunt", "捐献": "Donate", "递送": "Delivery", "独特 · 研习": "Unique · Study"}, "board": {"主线": "Main", "钟心镇": "Bellhart", "髓骨洞窟": "The Marrow", "跳蚤旅团 · 穆什卡（髓骨洞窟）": "Flea Caravan · Fleamaster Mooshka (The Marrow)", "苔栖乡": "Mosshome", "苔栖乡 · 苔藓德鲁伊（Moss Druid）": "Mosshome · Moss Druid", "远野 · 织姬（Seamstress）": "Far Fields · Seamstress", "中途酒馆 · 努努（Nuu）": "Halfway Home · Nuu", "骸底镇 · 弗利克（Flick）": "Bone Bottom · Flick", "骸底镇祈愿墙": "Bone Bottom Wishwall", "壳木林 · 灰根（Greyroot）": "Shellwood · Greyroot", "钟心镇祈愿墙": "Bellhart Wishwall", "钟心镇 · 芙蕾（Frey）": "Bellhart · Frey", "灰沼": "Greymoor", "灰沼 · 中途酒馆 克雷吉（Creige）": "Greymoor · Halfway Home — Creige", "沙噬虫道 · 炼金术士奇洛托（Alchemist Zylotol）": "Wormways · Alchemist Zylotol", "圣堡 · 圣咏殿 梅尔格温（Loyal Mergwin）": "The Citadel · Choral Chambers — Loyal Mergwin", "圣歌盟地 · 看守者（Caretaker）": "Songclave · Caretaker", "圣歌盟地祈愿墙": "Songclave Wishwall", "钟心镇 · 帕沃（Pavo）": "Bellhart · Pavo", "钟心镇 · 蒂普（Tipp）": "Bellhart · Tipp", "钟心镇 · 普林尼（Pinmaster Plinney）": "Bellhart · Pinmaster Plinney", "圣歌盟地 · 谢尔玛（Sherma）": "Songclave · Sherma", "沙克拉（Shakra）": "Shakra", "腐臭水渠 · 女猎人（Huntress）": "Putrified Ducts · Huntress", "罪途 · 克鲁尔 & 班金（Crull & Benjin）": "Sinner's Road · Crull & Benjin"}, "mapLabels": {"蚀阶 / 卡拉克沙": "Blasted Steps / Sands of Karak", "悲伤之海 · 孤岛地下": "Sea of Sorrow · Island Underground", "遗失的翠绿地（无收集物）": "Lost Verdania (no collectibles)", "迷雾迷宫（无收集物）": "The Mist (no collectibles)", "梦境记忆与终局场景（无收集物）": "Dream Memories (no collectibles)"}, "quest": {"Citadel Seeker": {"d": "Main objective: leave Moss Grotto, cross the lands of Pharloom and head for the Citadel.", "q": "Reach the Citadel", "r": "Advances the main story"}, "The Threadspun Town": {"d": "Main objective: break the silk curse binding Bellhart and reclaim the town.", "q": "Defeat the source of the silk curse in Bellhart and free the town", "r": "Unlocks Bellhart services"}, "Grand Gate Bellshrines": {"d": "Main objective: ring the bells of the ancient bellshrines scattered across the land.", "q": "Awaken the ancient bells, including the Grand Gate Bellshrine", "r": "Advances the main story"}, "Citadel Investigate": {"d": "Main objective: enter the Citadel and uncover its secrets.", "q": "Explore the interior of the Citadel", "r": "Advances the main story"}, "Citadel Ascent": {"d": "Main objective: climb to the crown of the Citadel.", "q": "Ascend through the Citadel", "r": "Advances the main story"}, "Citadel Ascent Melodies": {"d": "Main objective: learn the Threefold Melody to open the way to the highest reaches of the Citadel.", "q": "Collect and perform the Threefold Melody", "r": "Opens the ascent"}, "Citadel Ascent Lift": {"d": "Main objective: activate the Citadel lift and continue upward.", "q": "Activate the lift", "r": "Advances the main story"}, "Citadel Ascent Silk Defeat": {"d": "Main objective: defeat the Pale Monarch during the ascent through the Citadel.", "q": "Defeat the Pale Monarch", "r": "Advances the main story"}, "Save the Fleas": {"d": "Fleamaster Mooshka of the Flea Caravan asks you to find the lost fleas separated from the caravan and bring them back.", "q": "Find 5 Lost Fleas scattered across Pharloom", "r": "Flea Brew (Tool)"}, "Mossberry Collection 1": {"d": "The Moss Druid of Mosshome mistakes you for a wish-granter and asks you to gather mossberries for soup.", "q": "Gather 3 Mossberries around Mosshome and Moss Grotto and hand them to the Moss Druid", "r": "Druid's Eye (Tool); handing in more Mossberries upgrades it to Druid's Eyes"}, "Brolly Get": {"d": "The Seamstress of Far Fields promises to help you fly higher: take Spine Cores from the Hokers east of her home.", "q": "Strike Hokers so they fire their spines, hit the Spine Cores pinned into the scenery, then gather 25 and hand them to the Seamstress", "r": "Drifter's Cloak: lets you glide and ride updrafts"}, "Journal": {"d": "Nuu asks you to record Pharloom's bugs in the Hunter's Journal and complete the bestiary.", "q": "Record 100 different enemies in the Hunter's Journal, then report back to Nuu", "r": "Tool Pouch upgrade"}, "Building Materials": {"d": "Do your part in rebuilding Bone Bottom.", "q": "Donate 200 Shell Shards to Bone Bottom", "r": "Bone Bottom camp repairs"}, "Building Materials (Bridge)": {"d": "The pit leading to Moss Grotto needs a bridge, and Flick is gathering materials.", "q": "Donate 300 Shell Shards to Bone Bottom", "r": "A bridge is built over the pit to Moss Grotto"}, "Rock Rollers": {"d": "Bone Bottom residents found traces of Flintbeetles in the Marrow and ask you to clear them out and bring back Flintgems.", "q": "Kill 3 Flintbeetles in the Marrow and collect 3 Flintgems", "r": "Memory Locket"}, "Pilgrim Rags": {"d": "Bone Bottom residents want to prepare shawls for the pilgrims still wandering outside.", "q": "Defeat the pilgrim enemies and collect 12 Pilgrim Shawls", "r": "Rosary Necklace"}, "Shell Flowers": {"d": "Greyroot of Shellwood needs Pollip Hearts to complete a rite.", "q": "Gather 6 Pollip Hearts from the purple flowers hidden around Shellwood and hand them to Greyroot", "r": "Pollip Pouch (Tool)"}, "Shiny Bell Goomba": {"d": "Bellhart residents want to collect the silver bells hidden in the bell veins.", "q": "Collect 8 Silver Bells from the bell veins above and below Bellhart", "r": "Rosary Necklace"}, "Save Courier Short": {"d": "Frey of Bellhart has lost contact with the courier Tipp.", "q": "Follow the clues and find Tipp (last seen in lower Shellwood)", "r": "Adds new stock to Frey's shop"}, "Crow Feathers": {"d": "Creige at the Halfway Home needs the ragged pelts from crawbugs.", "q": "Kill crawbugs in Greymoor and collect 25 Ragpelts for Creige", "r": "Crafting Kit upgrade"}, "Extractor Blue": {"d": "Alchemist Zylotol's former assistant planted Plasmium buds in the Wormways. They are nearly ripe and someone needs to extract the Plasmium for him.", "q": "Charge the Needle Phial, stab the 3 Plasmium buds in the Wormways and collect 3 Plasmium for Zylotol", "r": "Plasmium Phial (Tool; refill at Zylotol for 50 Rosaries)"}, "Skull King": {"d": "The Bone Bottom Wishwall posts a bounty on the Skull Tyrant prowling the Marrow.", "q": "Defeat the Skull Tyrant in the Marrow and bring back its Crown Fragment", "r": "Heavy Rosary Necklace"}, "Great Gourmand": {"d": "The Great Gourmand wants a feast of Pharloom's finest flavours, and Mergwin is gathering ingredients for him.", "q": "Collect 5 rare ingredients for Mergwin: Mossberry Soup, Vintage Nectar, Courier's Rasher, Crustnut and Pickled Muckmaggot", "r": "Pale Oil"}, "Songclave Donation 1": {"d": "Raise Rosaries for Songclave's expansion.", "q": "Donate 300 Rosaries to Songclave", "r": "Songclave expanded"}, "Fine Pins": {"d": "Songclave residents collect the fine pins used by the guards of the Choral Chambers.", "q": "Kill Choir enemies in the Choral Chambers and collect 10 Fine Pins", "r": "Heavy Rosary Necklace"}, "Save City Merchant": {"d": "Songclave residents are looking for the missing merchant Jubilana.", "q": "Follow the trail and find Jubilana (lower Choral Chambers)", "r": "Jubilana opens a shop in Songclave"}, "Belltown House Start": {"d": "Bellhart is in ruins, and Pavo hopes to raise Rosaries for repairs first.", "q": "Donate 250 Rosaries to Bellhart", "r": "Bellhart repairs begin"}, "Save Courier Tall": {"d": "Tipp is looking for the missing courier Pill.", "q": "Follow the clues and find Pill (last seen in lower Greymoor)", "r": "Unlocks Delivery Wishes"}, "Beastfly Hunt": {"d": "The Bellhart Wishwall posts a bounty on the Savage Beastfly causing trouble in Far Fields.", "q": "Defeat the Savage Beastfly in Far Fields and bring back the Horn Fragment", "r": "Mask Shard"}, "Belltown House Mid": {"d": "The final step of Bellhart's rebuild needs more Rosaries to restore its former glory.", "q": "Donate 400 Rosaries to Bellhart (requires Restoration of Bellhart and reaching the Citadel)", "r": "Bellhome Key"}, "Building Materials (Statue)": {"d": "Bone Bottom residents want to raise a statue to the town as a symbol of hope.", "q": "Donate 440 Shell Shards to Bone Bottom (requires entering Act 2)", "r": "Hornet Statuette"}, "A Pinsmiths Tools": {"d": "Pinmaster Plinney wants back the Pale Oil taken to the Citadel so he can keep strengthening your needle.", "q": "Retrieve the Pale Oil from the Citadel and hand it to Plinney", "r": "Needle upgrade"}, "Save Sherma": {"d": "Sherma went to the Whiteward and has not been heard from since; everyone in Songclave is worried.", "q": "Follow Sherma's trail into the Whiteward and find her", "r": "Spool Fragment"}, "Shakra Final Quest": {"d": "Shakra leaves you one last trail of throwing rings, leading through Bilewater to her and her master.", "q": "Follow the trail of throwing rings through Bilewater and find Shakra", "r": "Throwing Ring (Tool) · Achievement “Trail's End”"}, "Huntress Quest": {"d": "The Huntress must stock enough food before her children hatch, or the starving brood will eat her. She needs three kinds of organs, each prepared with a different method.", "q": "Collect 15 Seared Organs with fire or lightning, 35 Shredded Organs with saw tools, and 10 Skewered Organs with piercing damage", "r": "Longclaw (Tool)"}, "Songclave Donation 2": {"d": "To expand Songclave further and open more Wishes, the Caretaker needs more Rosaries.", "q": "Donate 500 Rosaries to Songclave (requires Building Up Songclave)", "r": "Songclave expanded; more Wishes unlocked"}, "Song Pilgrim Cloaks": {"d": "Songclave residents want to collect the white cloaks of the Choir pilgrims still roaming outside for a little extra protection.", "q": "Kill Choir enemies in the Choral Chambers and collect 15 Choir Cloaks", "r": "Heavy Rosary Necklace"}, "Save City Merchant Bridge": {"d": "Jubilana has gone missing again; she was seen near Memorium.", "q": "Find Jubilana again (near Memorium)", "r": "Adds new stock to Jubilana's shop"}, "Broodmother Hunt": {"d": "The Songclave Wishwall posts a bounty on the Broodmother lurking deep in the Slab.", "q": "Defeat the Broodmother in the Slab and bring back the Broodmother's Eye", "r": "Heavy Rosary Necklace"}, "Roach Killing": {"d": "Crull and Benjin of Sinner's Road want to buy Muckroach guts.", "q": "Kill Muckroaches on Sinner's Road and collect 10 Roach Guts for them", "r": "Tacks (Tool)"}}, "equip": {"crest:Hunter": {"d": "Stalk and strike with lethal precision. Consecutive attacks build Focus.", "s": "Starting Crest; held from the beginning of the game."}, "crest:Hunter_v2": {"d": "Stalk and strike with lethal precision. Consecutive hits build a combo that further increases attack damage.", "s": "Talk to Eva in Weavenest Atla to strengthen the Hunter Crest."}, "crest:Reaper": {"d": "Attack with heavy arcing slashes that harvest extra Silk from enemies.", "s": "Reaper's chapel in Greymoor (requires completing the chapel challenge)."}, "crest:Wanderer": {"d": "Swift, precise attacks with short reach.", "s": "Wanderer's chapel in Mosshome (requires completing the challenge)."}, "crest:Warrior": {"d": "Savagely tear into enemies. Binding enters a frenzy that drains life from your prey.", "s": "Chapel of the Beast in Hunter's March."}, "crest:Witch": {"d": "Swing and whip your needle. Steal life from enemies through twisted roots.", "s": "Obtained after dealing with the blighted sprout during the “Rite of Rebirth” Wish in Greymoor."}, "crest:Toolmaster": {"d": "Spin your needle to shred enemies. Spend Silk to craft new tools quickly.", "s": "Use the Architect's Key to open the Architect's chapel in the Underworks."}, "crest:Spell": {"d": "Fire needle energy and empower Silk Skills with potent runes.", "s": "The Ruined Chapel in Mosshome during Act 3."}, "crest:Seafarer": {"d": "Impale foes first, then unleash a rending slash. Binding briefly empowers the rending slash.", "s": "Sea of Sorrow (DLC) content."}, "crest:Vesticrest": {"d": "Grants extra tool slots independent of the Crest system; tools placed in them are not unequipped when switching Crests.", "s": "Eva in Weavenest Atla: given at 12 unlocked slots in total and upgraded at 20."}, "crest:Cloakless": {"d": "The state of having no Crest equipped (no attack bonuses; only for switching).", "s": "Built into the game; not a Crest obtained on its own."}, "red:Straight Pin": {"d": "A light throwing weapon suited to quick attacks.", "s": "In a room in the Marrow where Grindle is locked up."}, "red:Threefold Pin": {"d": "Stackable flat weapons that can be thrown as a set.", "s": "In Craw Lake in Greymoor, in the small room at the upper right (guarded by a Tallcraw)."}, "red:Sting Shard": {"d": "A deadly trap made of tightly bound blades. When triggered, it stabs nearby enemies.", "s": "Crafted by the Forge Daughter in Deep Docks (140 Rosaries + 1 Craftmetal)."}, "red:Tack": {"d": "Short tacks designed to be scattered on the floor. Their sharp heads wound enemies that step on them.", "s": "Given by Crull & Benjin after completing the Sinner's Road Wish “Roach Guts”; can be picked up directly if both are dead."}, "red:Harpoon": {"d": "A weighted needle with a heavy shaft and grip, made to pierce hard shells.", "s": "In a room above the Shellwood entrance to Bellhart, blocked by a wooden hornet hive."}, "red:Curveclaw": {"d": "A curved bone weapon used by hunters to bring down flying prey.", "s": "Sold by Mottled Skarr in Hunter's March for 140 Rosaries; can be picked up directly if he is dead."}, "red:Curvesickle": {"d": "A fan-shaped bone weapon used by high-rank hunters to bring down dangerous prey.", "s": "Act 3: in the target room above the Bellway station in Far Fields, hit every target with Curveclaw in a single throw, then hand Curveclaw to the Mottled Skarr Scout."}, "red:Shakra Ring": {"d": "The warrior Shakra's hardened throwing weapon. A blunt weapon that rebounds between enemies and hard surfaces.", "s": "Given by Shakra as a reward for completing the Wish “Trail's End”."}, "red:Pimpillo": {"d": "A cloth pouch packed with volatile material. Explodes on hitting an enemy or when lit.", "s": "In the hidden room at the upper-left of Greymoor's left half; crafted with 1 Craftmetal."}, "red:Saltpillo": {"d": "A cloth pouch filled with abyssal salt and explosive powder. Bursts on hitting an enemy or surface, releasing a corrosive agent.", "s": "Sea of Sorrow (DLC): rewarded for clearing the enemy gauntlet at Scourer's Fort."}, "red:Conch Drill": {"d": "A spiral weapon carved from a hardened conch horn. Can be thrown at an angle to ambush targets and rebounds.", "s": "In the Coral Tower in the Sands of Karak."}, "red:Silkshot": {"d": "An ancient Weaver weapon restored to its original form. Fires using stored Shell Shards and the wielder's Silk.", "s": "Repair the Broken Tool on Mount Fay (the Broken Tool is in Weavenest Murglin in Bilewater, opened with the Needolin)."}, "red:Silkshot Forge": {"d": "An ancient Weaver weapon repaired and modified by the Forge Daughter. Fires using stored Shell Shards and the wielder's Silk.", "s": "Have the Forge Daughter repair the Broken Tool in Deep Docks."}, "red:Silkshot Architect": {"d": "An ancient Weaver weapon repaired and modified by the Twelfth Architect. Fires using stored Shell Shards and the wielder's Silk.", "s": "Have the Twelfth Architect repair the Broken Tool in the Underworks."}, "red:Screw Attack": {"d": "A rotary tool used to bore through marrow and rock. Drives the user downward while the spinning bit releases a destructive impact.", "s": "On a crafting bench in the lowest part of the Underworks' far-left area."}, "red:Cogwork Saw": {"d": "A ring-shaped blade driven by a cogwork engine. Dashes forward, cutting down enemies in its path.", "s": "Crafted by the Twelfth Architect in the Underworks (360 Rosaries + 1 Craftmetal)."}, "red:Cogwork Flier": {"d": "A flying cogwork companion that automatically attacks nearby enemies.", "s": "On a crafting bench in High Halls; crafted with 1 Craftmetal."}, "red:Rosary Cannon": {"d": "A device rebuilt from a rosary-string firing mechanism. Loaded with Rosaries.", "s": "Behind the locked door to the right of The Forum in High Halls; requires a Simple Key to open."}, "red:Lightning Rod": {"d": "A charged orb that can change form. Throw it like a morning star to detonate it, or plant it like a javelin to release a beam of energy.", "s": "In the hidden room at the far right of Memorium's top floor."}, "red:Flintslate": {"d": "A needle whetstone cut and polished from Flintgem. Briefly overheats the needle, adding fire to each slash and increasing damage.", "s": "In Deep Docks, behind a door opened with a Simple Key."}, "red:Snare Setter": {"d": "A Weaver's trap-laying tool that sets contact-triggered Silk runes. Uses stored Shell Shards and the wielder's Silk.", "s": "In a hidden room of Weavenest Atla."}, "red:Flea Brew": {"d": "An invigorating drink brewed by the Flea Caravan. Briefly increases movement and attack speed.", "s": "Given by the Flea Caravan after completing the Wish “The Lost Fleas”."}, "red:Lifeblood Syringe": {"d": "A syringe bottle filled with Plasmium. Injecting it pushes health beyond its natural limit.", "s": "Given by Zylotol after completing the Wish “Alchemist's Assistant”."}, "red:Extractor": {"d": "A tool designed to extract and store liquid. Must be fully charged to pierce a target.", "s": "Provided by Zylotol during the Wishes “Alchemist's Assistant” and “Advanced Alchemy”; unobtainable otherwise."}, "red:Linecaster": {"d": "(Sea of Sorrow DLC tool)", "s": "Sea of Sorrow (DLC) content."}, "blue:Mosscreep Tool 1": {"d": "A charm made from Mossberries. When its bearer is hurt, it seeps green essence that forms Silk.", "s": "Given by the Moss Druid after completing the Wish “Berry Picking”."}, "blue:Mosscreep Tool 2": {"d": "A stronger charm made from many Mossberries. When its bearer is hurt, it seeps green essence that forms Silk.", "s": "Replaces Druid's Eye after handing four more Mossberries to the Moss Druid."}, "blue:Lava Charm": {"d": "A forged iron bell that wards off the heat of Deep Docks. Reduces fire and lava damage.", "s": "Crafted by the Forge Daughter in Deep Docks (110 Rosaries + 1 Craftmetal)."}, "blue:Bell Bind": {"d": "A holy bell engraved with a protective psalm. Protects its bearer while healing.", "s": "On a corpse in the southern passage of Far Fields."}, "blue:Poison Pouch": {"d": "A pouch of fast-acting Pollip venom. Coats equipped tools with poison.", "s": "Given by Greyroot after completing the Wish “Rite of the Pollip”."}, "blue:Fractured Mask": {"d": "A guard carved from an old bug's skull that blocks lethal damage, but shatters on impact. Repaired by resting at a bench.", "s": "Sold by Mottled Skarr in Hunter's March for 260 Rosaries."}, "blue:Multibind": {"d": "A finely etched Weaver spindle that only Silk users can operate. Lengthens binding time but strengthens healing.", "s": "Sold by Frey in Bellhart for 880 Rosaries after completing the Wish “My Missing Courier”."}, "blue:White Ring": {"d": "A glowing device made by the Weavers, its core faintly luminous. Increases Silk regeneration speed.", "s": "Obtained after defeating a pair of Moss Mothers in Weavenest Atla."}, "blue:Brolly Spike": {"d": "A toothed metal band fastened to the edge of the cloak. Swing the cloak to spin the blade and damage nearby enemies.", "s": "Crafted by the Twelfth Architect in the Underworks (230 Rosaries + 1 Craftmetal)."}, "blue:Quickbind": {"d": "A surgical needle set from the Whiteward that forces Silk deep into the shell. Speeds up binding.", "s": "Found in the Whiteward."}, "blue:Spool Extender": {"d": "A Silk-storing device the Citadel copied from Weaver relics. Stores extra Silk beyond the natural limit.", "s": "Sold by Jubilana in Songclave (720 Rosaries)."}, "blue:Reserve Bind": {"d": "An ornate Citadel relic that stores one binding's worth of Silk. Can heal when your own Silk is exhausted. Refills automatically when resting at a bench.", "s": "Obtained by defeating the Second Sentinel during the Wish “Final Audience”."}, "blue:Dazzle Bind": {"d": "A stage prop of the conceited bug. Releases a dazzling flash when binding, damaging nearby enemies.", "s": "Obtained by defeating Trobbio at The Stage."}, "blue:Dazzle Bind Upg": {"d": "Twin stage props of the conceited bug. Releases a searing burst when binding, damaging nearby enemies.", "s": "Act 3: obtained by defeating Tormented Trobbio at The Stage; replaces Claw Mirror."}, "blue:Memory Crystal": {"d": "A reflective stone with memory properties. When struck, creates a crystal memory of its bearer that bursts into spikes on touching an enemy.", "s": "In the hidden room at the lower-left of Mount Fay."}, "blue:Thief Claw": {"d": "A hooked tool for wrenching loot from bugs and shells. Use Clawline to latch onto enemies, stealing Rosaries and Shell Shards while dealing extra damage.", "s": "Sold by Grindle in the Blasted Steps (740 Rosaries)."}, "blue:Volt Filament": {"d": "A charged organ taken from Voltvyrm. Wraps around Silk threads and adds an electric charge to Silk Skills.", "s": "Obtained by defeating Voltvyrm in its lair in the Sands of Karak."}, "blue:Quick Sling": {"d": "A taut launcher made of bone and reeds that fits on an insect limb. Doubles the number of tools thrown.", "s": "Behind a destructible ceiling in Bilewater."}, "blue:Wreath of Purity": {"d": "A fragile wreath woven from reeds and leaves that repels Muckmaggots. Repaired by resting at a bench.", "s": "In a hidden passage in Putrified Ducts."}, "blue:Longneedle": {"d": "A charm modelled on the claws of a large predator. Increases needle attack range.", "s": "Obtained after completing the Wish “Broodfeast” or “Runtfeast”."}, "blue:Salt Satchel": {"d": "(Sea of Sorrow DLC tool)", "s": "Sea of Sorrow (DLC) content."}, "blue:Wisp Lantern": {"d": "A broken iron lantern holding a smouldering wispfire. Spends Silk to summon wispfire that burns enemies.", "s": "Obtained by defeating Father of the Flame in Wisp Thicket."}, "blue:Flea Charm": {"d": "A legendary image of the Flea Mother passed down by the caravan, symbolising shelter and kinship. Reduces Silk Skill cost at full health.", "s": "Given by Mooshka after finding all 30 fleas."}, "blue:Pinstress": {"d": "The emblem of the Pinstress order, symbol of Pharloom's ancient needle masters. Shortens charged-slash charge time.", "s": "Obtained by defeating the Pinstress during the Wish “Fatal Resolve”."}, "blue:Deep Pearl": {"d": "(Sea of Sorrow DLC tool)", "s": "Sea of Sorrow (DLC) content."}, "yellow:Compass": {"d": "An intricate tracking device carved from shell. When equipped, marks the bearer's position on the map.", "s": "Sold by Shakra (70 Rosaries)."}, "yellow:Bone Necklace": {"d": "A crude ornament worn by gatherers and craftsmen. Obtain more Shell Shards from defeated enemies.", "s": "In a room in the middle of the Marrow."}, "yellow:Rosary Magnet": {"d": "A holy stone engraved with a rosary prayer. Pulls loose Rosaries toward its wearer.", "s": "Sold by Pebb in Bone Bottom (120 Rosaries)."}, "yellow:Weighted Anklet": {"d": "A heavy band favoured by those with an unsteady step. Reduces how far you recoil when attacking and when hit.", "s": "Sold by Mort in Far Fields (160 Rosaries)."}, "yellow:Barbed Wire": {"d": "A cruel ornament worn by those who feel they deserve punishment. Increases damage taken while raising needle damage.", "s": "In a hidden room on Sinner's Road."}, "yellow:Dead Mans Purse": {"d": "A purse left behind by a fallen pilgrim. Lets its bearer keep some Rosaries when defeated.", "s": "Found in the Wormways."}, "yellow:Shell Satchel": {"d": "A quick-draw container remade from an old shell. Increases the number of tools you can carry.", "s": "Found in the Wormways; replaces Dead Bug's Purse in Steel Soul mode."}, "yellow:Magnetite Dice": {"d": "Gambling dice carved from magnetic material. Used in simple games and said to bring their owner luck.", "s": "Given after winning ten games in a row with Lumble the Lucky in the Blasted Steps; can also be bought from Grindle in Act 3 (300 Rosaries)."}, "yellow:Scuttlebrace": {"d": "A bionic spine that grips the shell tightly. Improves the wearer's agility for quick escapes.", "s": "Crafted by the Twelfth Architect in the Underworks (140 Rosaries + 1 Craftmetal)."}, "yellow:Wallcling": {"d": "Gilded pitons that let the user anchor themselves while climbing walls.", "s": "Sold by Jubilana in Songclave (350 Rosaries)."}, "yellow:Spider Strings": {"d": "An intricate Weaver device that amplifies performance through musical resonance. Strengthens and widens the effect of the Needolin.", "s": "Sold by Jubilana in Songclave for 320 Rosaries after completing the Wish “The Lost Merchant”."}, "yellow:Silkspeed Anklets": {"d": "Experimental anklets made by the Weavers. Spend the wearer's Silk to increase dash speed.", "s": "In Weavenest Cindril in Far Fields."}, "yellow:Thief Charm": {"d": "A mark thieves use to recognise each other. Gain extra Rosaries from defeated enemies, but lose Rosaries when hurt.", "s": "Sold by Grindle in the Blasted Steps (350 Rosaries)."}, "yellow:Trextant": {"d": "(Sea of Sorrow DLC tool)", "s": "Sea of Sorrow (DLC) content."}, "skill:Silk Spear": {"d": "Hurl your needle forward to attack, spending Silk.", "s": "Learned early in the main story."}, "skill:Thread Sphere": {"d": "Spin Silk into a storm around yourself that attacks enemies.", "s": "Learned during the main story (equipped in the Crest's Silk Skill slot)."}, "skill:Parry": {"d": "Wrap Silk around your needle to parry an enemy attack and strike back immediately.", "s": "Learned after defeating Phantom at the Exhaust Organ deep in the Mist."}, "gear:__ToolPouch": {"d": "A basic tool pouch that holds tools, traps and crafting materials. The Tool Pouch can be upgraded up to 4 times; each upgrade raises the Shell Shard cap by 100 (to 800) and increases how many red tools you can carry. The Crafting Kit strengthens crafted tools.", "s": "Starting gear; upgrades are sold by shops or given as quest rewards (such as the Wish “Bugs of Pharloom”)."}}, "guide": {"crest:Witch": "First obtain the blighted sprout in Bilewater and hand it to Greyroot in Shellwood to complete the “Rite of Rebirth”, then find Yarnaby in Greymoor for the “parasitic surgery”.", "crest:Vesticrest": "Speak to Eva in Weavenest Atla to claim it: {slots} slots are unlocked (excluding Hunter); 12 unlocks it, and at 20 it gains 1 extra blue slot.", "crest:Spell": "Act 3: deep inside the Ruined Chapel in Mosshome.", "crest:Seafarer": "Sea of Sorrow (DLC) content.", "red:Threefold Pin": "In Craw Lake in Greymoor, in the small room at the upper right (guarded by a Tallcraw).", "red:Curveclaw": "Sold by Mottled Skarr in Hunter's March for 140 Rosaries; can be picked up directly if he is dead.", "red:Pimpillo": "In the hidden room at the upper-left of Greymoor's left half; crafted with 1 Craftmetal.", "red:Silkshot": "One-of-three choice: first get the Broken Tool from Weavenest Murglin in the lower-right of Bilewater, then repair it yourself at the top of Mount Fay. You can repair it only once; the other two variants are permanently unobtainable.", "red:Silkshot Forge": "One-of-three choice: first get the Broken Tool from Weavenest Murglin in the lower-right of Bilewater, then have the Forge Daughter repair it in Deep Docks (240 Rosaries + 1 Craftmetal). You can repair it only once; the other two variants are permanently unobtainable.", "red:Silkshot Architect": "One-of-three choice: first get the Broken Tool from Weavenest Murglin in the lower-right of Bilewater, then have the Twelfth Architect repair it in the Underworks (130 Rosaries + 1 Craftmetal). You can repair it only once; the other two variants are permanently unobtainable.", "red:Curvesickle": "Act 3: in the target room above the Bellway station in Far Fields, hit all targets with Curveclaw in one throw, then hand Curveclaw to the Mottled Skarr Scout.", "red:Saltpillo": "Sea of Sorrow (DLC) content: rewarded for clearing the enemy gauntlet at Scourer's Fort.", "red:Rosary Cannon": "Behind the locked door to the right of The Forum in High Halls; requires a Simple Key to open (you currently hold {keys}).", "red:Flintslate": "In Deep Docks, behind a door opened with a Simple Key (you currently hold {keys}).", "red:Snare Setter": "In a hidden room of Weavenest Atla.", "red:Linecaster": "Sea of Sorrow (DLC) content.", "blue:Mosscreep Tool 2": "You have delivered 3 Mossberries; hand 4 more Mossberries to the Moss Druid in Mosshome to upgrade it (Mossberries grow in Moss Grotto, Bone Bottom, the Weavenests and Memorium).", "blue:Fractured Mask": "Sold by Mottled Skarr in Hunter's March for 260 Rosaries; can be picked up directly if he is dead.", "blue:Memory Crystal": "In the hidden room at the lower-left of Mount Fay.", "blue:Volt Filament": "Defeat Voltvyrm in its lair in the Sands of Karak.", "blue:Quick Sling": "Behind a destructible ceiling in Bilewater.", "blue:Wreath of Purity": "In a hidden passage in Putrified Ducts.", "blue:Reserve Bind": "Act 3: complete the Wish “Final Audience” and defeat the Second Sentinel.", "blue:Dazzle Bind Upg": "Act 3: defeat Tormented Trobbio at The Stage; replaces Claw Mirror.", "blue:Pinstress": "Act 3: defeat the Pinstress on Mount Fay during the Wish “Fatal Resolve”.", "blue:Egg of Flealia": "Given by Mooshka after rescuing all 30 fleas (currently {fleas}/30).", "blue:Salt Satchel": "Sea of Sorrow (DLC) content.", "blue:Deep Pearl": "Sea of Sorrow (DLC) content.", "yellow:Shell Satchel": "Upper-right of Wormways; only appears in Steel Soul mode, replacing Dead Bug's Purse.", "yellow:Scuttlebrace": "Crafted by the Twelfth Architect in the Underworks (140 Rosaries + 1 Craftmetal).", "yellow:Spider Strings": "After completing the active Wish “The Lost Merchant” (Memorium), buy from Jubilana in Songclave (320 Rosaries).", "yellow:Silkspeed Anklets": "In Weavenest Cindril in Far Fields.", "yellow:Trextant": "Sea of Sorrow (DLC) content."}, "itemSource": {"Quill": "Bought from Shakra for 50 Rosaries (first met in the Marrow); in Acts 2/3 also obtained by picking up Trobbio's quill at The Stage (red/purple style).", "Silk Grub": "Farmed by Styx on Sinner's Road — clear the Muckmaggots around it and it periodically produces Silk in its cocoon; also dropped from Silk cocoons atop Greymoor's tower, in the Whiteward, the Blasted Steps, the Whispering Vaults, the Cradle and elsewhere.", "Fixer Idol": "Given by Flick the Fixer after completing Bone Bottom's Wish “An Icon of Hope” (donate 440 Shell Shards to the Wishwall) — this is the Hornet Statuette.", "Architect Key": "Sold by the Twelfth Architect in the Underworks (110 Rosaries); requires at least 25 tools collected (holding the Needle Phial also counts).", "Belltown House Key": "Talk to Pavo in Bellhart after completing the Wish “Bellhart's Glory” plus any 2 of “Silver Bells”, “My Missing Courier”, “My Missing Brother” and “Savage Beastfly”.", "__ToolPouch": "Starting gear; upgrades can be bought from Mort in Far Fields, Frey in Bellhart, Jubilana in Songclave and the Twelfth Architect in the Underworks, or earned as quest rewards."}};
 
@@ -1245,7 +1305,7 @@ function equipDesc(kind, item){ return isEn() ? (equipEn(kind, item).d || '—')
 function equipSource(kind, item){ return isEn() ? (equipEn(kind, item).s || '—') : (item.source || '—'); }
 function itemSourceText(name){ return isEn() ? (EN.itemSource[name] || '') : (ITEM_SOURCE[name] || ''); }
 function sectionName(){
-  const m = { home:['首页','Home'], boss:['Boss 进度','Boss Progress'], quest:['任务','Quests'], collect:['收集物','Collectibles'], equip:['可装备','Equipment'] }[currentSection] || ['首页','Home'];
+  const m = { home:['首页','Home'], boss:['Boss 进度','Boss Progress'], quest:['任务','Quests'], collect:['收集物','Collectibles'], equip:['可装备','Equipment'], upgrade:['强化','Upgrades'] }[currentSection] || ['首页','Home'];
   return isEn() ? m[1] : m[0];
 }
 function applyStaticLang(){
@@ -1278,7 +1338,8 @@ function setLang(l){
   renderStatusNote();
   renderList();
   if(activeView === 'source' || activeView === 'map'){
-    if(currentItem) renderSource();
+    if(currentUpgrade){ /* 强化来源地图：无来源视图可重绘 */ }
+    else if(currentItem) renderSource();
     else if(currentFlea) renderFleaSource();
     if(activeView === 'map'){
       showView('map');
@@ -1520,6 +1581,7 @@ let bossMap = {};               // field -> bool 已击败
 let questMap = {};              // name -> {completed, accepted, count}
 let currentItem = null;         // 当前查看来源的物品名
 let currentFlea = null;         // 当前查看来源的跳蚤 key
+let currentUpgrade = null;      // 当前从「强化」来源跳转到地图的条目 {type, idx}
 let currentFocus = null;        // 地图聚焦的坐标
 let expandedGroups = new Set(); // 收集物栏目：已展开的分组 key
 let expandedQuests = new Set(); // 任务栏目：已展开的任务名
@@ -1528,6 +1590,9 @@ let equipTools = {};             // 存档 Tools 名称 -> { unlocked, hidden, s
 let equipCrests = {};            // 存档 ToolEquips 名称 -> { unlocked, slots }
 let expandedEquips = new Set(); // 可装备栏目：已展开的装备卡片 key
 let visitedZones = new Set();   // 存档 scenesVisited 对应的已到达地图区域
+let upgradeData = null;         // 强化：织针 / 面具碎片 / 丝线轴 / 丝心（parseUpgrades）
+let upgradePickupFlags = { mask:{}, spool:{} }; // 强化：存档逐点拾取标记（persistentBools 的 'Heart Piece' / 'Silk Spool'）
+let expandedUpgrades = new Set(); // 强化栏目：已展开的条目 key（type:idx）
 
 function isQuestItem(name){ return !!QUEST_ITEM_MAP[name]; }
 function cName(name){
@@ -1548,6 +1613,7 @@ function getRealItems(){
 
 // ============ 视图切换 ============
 function currentTitle(){
+  if(currentUpgrade) return upgradeTypeTitle(currentUpgrade.type);
   if(currentFlea){ const f=FLEA_DATA.find(x=>x.key===currentFlea); return f ? fleaTitle(f) : ''; }
   if(currentItem) return cName(currentItem);
   return '';
@@ -1571,7 +1637,9 @@ function showView(view){
     const zh = currentTitle();
     bc.innerHTML = `<span class="crumb" id="crumbTo1">${sectionZh}</span><span class="crumb-sep">›</span><span class="crumb" id="crumbTo2">${zh}</span><span class="crumb-sep">›</span><span class="crumb current">${L('地图定位','Map location')}</span>`;
     document.getElementById('crumbTo1').onclick = ()=>showView('list');
-    document.getElementById('crumbTo2').onclick = ()=>showView('source');
+    document.getElementById('crumbTo2').onclick = currentUpgrade ? (()=>showView('list')) : (()=>showView('source'));
+    const mback = document.getElementById('btnMapBack');
+    if(mback){ mback.setAttribute('data-i18n', currentUpgrade ? 'mapBackUp' : 'mapBack'); mback.textContent = currentUpgrade ? L('← 返回强化', '← Back to upgrades') : L('← 返回来源', '← Back to source'); }
   }
   if(view==='map'){ /* 聚焦逻辑由 focusCoord 处理，不再自动 fitMap 覆盖 */ }
 }
@@ -1596,6 +1664,9 @@ function renderList(){
   else if(currentSection==='equip'){
     html = renderEquipSection();
   }
+  else if(currentSection==='upgrade'){
+    html = renderUpgradeSection();
+  }
 
   container.innerHTML = html;
 
@@ -1615,6 +1686,13 @@ function renderList(){
       currentSection = 'home';
       updateSidebar();
       renderList();
+    });
+  });
+  // 强化来源：点击条目定位到地图
+  container.querySelectorAll('[data-up-jump]').forEach(row=>{
+    row.addEventListener('click', ()=>{
+      const parts = String(row.dataset.upJump || '').split(':');
+      if(parts.length === 2) openUpgradeMap(parts[0], parseInt(parts[1], 10));
     });
   });
   // 可折叠分组标题（手风琴）
@@ -1683,16 +1761,28 @@ function renderList(){
       if(open) expandedEquips.add(k); else expandedEquips.delete(k);
     });
   });
+  // 强化条目（点击展开来源详情）
+  container.querySelectorAll('.up-item').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const k = card.dataset.upKey;
+      const open = card.classList.toggle('open');
+      const detail = Array.from(container.querySelectorAll('.up-detail')).find(el=>el.dataset.updetail===k);
+      if(detail) detail.classList.toggle('open', open);
+      if(open) expandedUpgrades.add(k); else expandedUpgrades.delete(k);
+    });
+  });
   // 物品/跳蚤卡片
-  container.querySelectorAll('.item-card:not(.quest-card):not(.equip-card):not(.boss-card)').forEach(card=>{
+  container.querySelectorAll('.item-card:not(.quest-card):not(.equip-card):not(.boss-card):not(.up-item)').forEach(card=>{
     card.addEventListener('click', ()=>{
       if(card.dataset.flea){
         currentFlea = card.dataset.flea;
         currentItem = null;
+        currentUpgrade = null;
         renderFleaSource();
       } else if(card.dataset.item){
         currentItem = card.dataset.item;
         currentFlea = null;
+        currentUpgrade = null;
         renderSource();
       }
     });
@@ -1712,6 +1802,7 @@ function renderHomeSection(){
   const collHave = getRealItems().filter(i=>i.amount>0).length;
   const fleaHave = FLEA_DATA.filter(f=>fleaMap[f.key]).length;
   const eq = equipStats();
+  const ug = upgradeStats();
 
   return `
     <div class="section-card" data-section="boss">
@@ -1748,6 +1839,15 @@ function renderHomeSection(){
         <div class="sc-desc">${L('纹章、红色/蓝色/黄色工具与灵丝技能（支持剧透/非剧透）','Crests, red/blue/yellow tools and Silk Skills (Spoiler / No Spoiler supported)')}</div>
       </div>
       <div class="sc-count">${eq.have}/${eq.total}</div>
+      <span class="sc-arrow">›</span>
+    </div>
+    <div class="section-card" data-section="upgrade">
+      <div class="sc-ico" style="background:rgba(233,195,107,.12)">✨</div>
+      <div class="sc-main">
+        <div class="sc-name">${L('强化','Upgrades')}</div>
+        <div class="sc-desc">${L('织针升级、面具碎片、丝线轴与丝心','Needle upgrades, Mask Shards, Silk Spools and Silk Hearts')}</div>
+      </div>
+      <div class="sc-count">${ug.have}/${ug.total}</div>
       <span class="sc-arrow">›</span>
     </div>`;
 }
@@ -2234,6 +2334,167 @@ function renderEquipSection(){
   return out;
 }
 
+// ============ 强化栏渲染 ============
+function upgradeIcon(type){
+  const paths = {
+    nail: '<path d="M12 2l2.6 6.2L12 22 9.4 8.2z" fill="currentColor"/>',
+    mask: '<path d="M12 2l8 3.6v6c0 4.8-3.4 8.6-8 10.4-4.6-1.8-8-5.6-8-10.4v-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5c1 1.4 2.3 2.2 4 2.2s3-.8 4-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    spool: '<rect x="5" y="3.5" width="14" height="3.5" rx="1.2" fill="currentColor"/><rect x="7" y="7" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="17" width="14" height="3.5" rx="1.2" fill="currentColor"/>',
+    heart: '<path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5.5 6 5.5c2 0 3.5 1 4.5 2.5 1-1.5 2.5-2.5 4.5-2.5 3 0 5 3 3.5 6.5-2 4.3-9.5 9-9.5 9z" fill="currentColor"/>'
+  };
+  return `<svg class="up-svg" viewBox="0 0 24 24" aria-hidden="true">${paths[type] || ''}</svg>`;
+}
+function upgradeTypeTitle(type){
+  const m = { nail: ['织针升级', 'Needle Upgrades'], mask: ['面具碎片', 'Mask Shards'], spool: ['丝线轴', 'Silk Spools'], heart: ['丝心', 'Silk Hearts'] }[type] || ['强化', 'Upgrades'];
+  return L(m[0], m[1]);
+}
+function upgradeSrcNo(type, idx, it){
+  if(it && it.name) return isEn() ? it.name.en : it.name.zh;
+  return '#' + (idx + 1);
+}
+function upgradeSrcRegion(it){
+  const rm = it && it.loc && ROOM_MAP.rooms[it.loc.scene];
+  return rm ? rm.zh : (it && it.loc ? it.loc.scene : '');
+}
+// 来源状态：'got' 已获得 | 'miss' 未获得 | null 未确认（存档不逐项记录）
+function upgradeSrcState(type, idx){
+  const items = UPGRADE_SOURCES[type] || [];
+  const it = items[idx];
+  if(!it) return null;
+  const u = upgradeData || { nail:1, mask:0, spool:0, heart:0 };
+  if(type === 'nail') return idx < u.nail ? 'got' : 'miss';
+  if(type === 'heart'){ const bf = UPGRADE_SRC_BOSS[type + ':' + idx]; return bf ? (bossFieldDefeated(bf) ? 'got' : 'miss') : null; }
+  if(type === 'mask' || type === 'spool'){
+    if(it.tag === 'pickup'){
+      const sc = it.loc && it.loc.scene;
+      return (upgradePickupFlags[type] && upgradePickupFlags[type][sc]) ? 'got' : 'miss';
+    }
+    const qn = UPGRADE_SRC_QUEST[type + ':' + idx];
+    if(qn){
+      const q = questMap[qn];
+      if(!q) return null;
+      return q.completed ? 'got' : 'miss';
+    }
+  }
+  return null;
+}
+// 非剧透：该来源现阶段是否已可获取（去过所在区域 + 进度条件）
+function upgradeSrcAccessible(type, idx){
+  const it = (UPGRADE_SOURCES[type] || [])[idx];
+  if(!it) return false;
+  if(!it.loc) return type === 'nail' && idx === 0;
+  const g = UPGRADE_SRC_GATE[type + ':' + idx];
+  if(g && !g()) return false;
+  return visitedZones.has(upgradeSrcRegion(it));
+}
+function upgradeSrcVisible(type, idx){
+  return upgradeSrcState(type, idx) === 'got' || upgradeSrcAccessible(type, idx);
+}
+// 强化条目：与可装备/收集物一致的「点击展开详情」卡片（item-card + quest-detail）
+function upgradeItemHTML(type, idx){
+  const it = (UPGRADE_SOURCES[type] || [])[idx];
+  if(!it) return '';
+  const en = isEn();
+  const key = type + ':' + idx;
+  const open = expandedUpgrades.has(key);
+  const st = upgradeSrcState(type, idx);
+  const acc = upgradeSrcAccessible(type, idx);
+  const tag = UPGRADE_SRC_TAG[it.tag] || UPGRADE_SRC_TAG.start;
+  let iconKey = 'silk_heart';
+  if(type === 'nail') iconKey = 'needle_' + (idx + 1);
+  else if(type === 'mask') iconKey = 'mask_shard';
+  else if(type === 'spool') iconKey = 'spool_fragment';
+  const src = UPGRADE_ICON_IMG[iconKey] || UPGRADE_ICON_IMG[type];
+  const inner = src
+    ? `<img class="up-img" src="${src}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="up-fallback" style="display:none">${upgradeIcon(type)}</span>`
+    : upgradeIcon(type);
+  let name, sub;
+  if(type === 'nail'){ const t = NAIL_UPGRADES[idx] || { zh:'', en:'', dmg:'' }; name = en ? t.en : t.zh; sub = en ? `Damage ${t.dmg}` : `伤害 ${t.dmg}`; }
+  else if(type === 'heart'){ name = it.name ? (en ? it.name.en : it.name.zh) : '#' + (idx + 1); sub = en ? (EN.room[upgradeSrcRegion(it)] || upgradeSrcRegion(it)) : upgradeSrcRegion(it); }
+  else { name = '#' + (idx + 1); sub = en ? (EN.room[upgradeSrcRegion(it)] || upgradeSrcRegion(it)) : upgradeSrcRegion(it); }
+  const stateCls = st === 'got' ? 'green' : (st === 'miss' ? 'red' : 'gray');
+  const stateLabel = st === 'got' ? L('已获得', 'Owned') : (st === 'miss' ? L('未获得', 'Missing') : L('未确认', 'Unconfirmed'));
+  let stateWhy;
+  if(type === 'nail'){
+    stateWhy = st === 'got' ? L('存档织针等级已达到该级', 'Your save needle level is at least this tier') : L('存档织针等级尚未达到该级', 'Your save needle level has not reached this tier yet');
+  } else if(type === 'heart'){
+    const bn = it.name ? (en ? it.name.en : it.name.zh) : '';
+    const bt = bn ? (en ? ` (${bn})` : `（${bn}）`) : '';
+    stateWhy = st === 'got'
+      ? L('对应 Boss 已击败' + bt, 'The related Boss' + bt + ' has been defeated')
+      : L('对应 Boss 尚未击败' + bt, 'The related Boss' + bt + ' has not been defeated yet');
+  } else if(it.tag === 'pickup'){
+    stateWhy = st === 'got' ? L('存档中该场景的拾取点已标记为已拿', 'The save marks this scene pickup as collected') : L('存档中该场景的拾取点尚未标记为已拿', 'The save does not mark this scene pickup as collected yet');
+  } else if(UPGRADE_SRC_QUEST[key]){
+    const q = questMap[UPGRADE_SRC_QUEST[key]] || {};
+    stateWhy = st === 'got' ? L('对应祈愿已完成', 'The related wish is completed') : (q.accepted ? L('对应祈愿已接取但尚未完成', 'The related wish is accepted but not completed yet') : L('对应祈愿尚未完成', 'The related wish is not completed yet'));
+  } else if(it.tag === 'shop'){
+    stateWhy = L('商店购买不在存档中逐项记录，请按分组标题的总数核对', 'Shop purchases are not tracked item by item in the save — check the total in the group header');
+  } else {
+    stateWhy = L('存档只记录总数，不记录具体是哪一项，请按分组标题的总数核对', 'The save only stores the total, not which specific one — check the total in the group header');
+  }
+  let tags = `<span class="tag ${stateCls}">${stateLabel}</span><span class="tag ${tag[2]}">${en ? tag[1] : tag[0]}</span>`;
+  if(type === 'nail' && NAIL_UPGRADES[idx]) tags += `<span class="tag gold">${en ? 'Damage ' + NAIL_UPGRADES[idx].dmg : '伤害 ' + NAIL_UPGRADES[idx].dmg}</span>`;
+  let locRow = '';
+  if(it.loc){
+    const roomZh = upgradeSrcRegion(it);
+    const roomTxt = en ? (EN.room[roomZh] || roomZh) : roomZh;
+    const dir = calcDir(it.loc.scene, it.loc.mx, it.loc.my);
+    locRow = `<div class="source-row up-locate" data-up-jump="${key}"><span class="sr-icon">📍</span><div class="sr-main"><div class="sr-name">${roomTxt}${dir ? ' · ' + dir : ''}</div><div class="sr-dir">${it.loc.scene}</div></div><span class="sr-go">${L('定位 →', 'Locate →')}</span></div>`;
+  }
+  return `<div class="item-card up-item${open ? ' open' : ''}${(acc && st === 'miss') ? ' guide' : ''}" data-up-key="${key}">
+    <div class="ic-icon up-ic">${inner}</div>
+    <div class="ic-main">
+      <div class="ic-name">${name}</div>
+      <div class="ic-en">${sub || ''}</div>
+      <div class="ic-meta">${tags}</div>
+    </div>
+    <span class="ic-arrow q-arrow">›</span>
+  </div>
+  <div class="quest-detail up-detail${open ? ' open' : ''}" data-updetail="${key}">
+    <div class="qd-desc">${en ? it.en : it.zh}</div>
+    <div class="qd-row"><span class="qd-k">${L('类型', 'Type')}</span><span class="qd-val">${en ? tag[1] : tag[0]}</span></div>
+    <div class="qd-row"><span class="qd-k">${L('状态', 'Status')}</span><span class="qd-val">${stateLabel} · ${stateWhy}</span></div>
+    ${locRow}
+  </div>`;
+}
+function renderUpgradeSection(){
+  const u = upgradeData || { nail:1, mask:0, maskMaxHealth:5, spool:0, spoolMaxSilk:9, heart:0 };
+  const en = isEn();
+  const nospoiler = currentMode === 'nospoiler';
+  let out = `<div class="section-head"><button class="back-btn">${L('← 返回', '← Back')}</button><span class="sh-name">${L('✨ 强化', '✨ Upgrades')}</span></div>`;
+  out += `<div style="font-size:12px;color:var(--muted);margin:0 2px 8px">${nospoiler
+    ? L('非剧透模式：显示已获得的强化，以及现阶段在已去过区域可获取的未获得项（金色边框）；未到达区域 / 未接取祈愿 / 后续幕的来源不会显示，切换顶部「剧透」可查看全部。点击分组标题展开，点击任意条目可展开来源并在地图上定位。', 'No Spoiler mode: shows upgrades you own plus unowned sources obtainable at this stage in areas you have already visited (gold border). Sources from unvisited areas / unaccepted wishes / later acts are hidden — switch to Spoiler at the top to see everything. Click a group header to expand, then click any entry to reveal its source and locate it on the map.')
+    : L('剧透模式：显示全部 46 项强化来源（含未获得项）；现阶段可获取的未获得项以金色边框标出。点击分组标题展开，点击任意条目可展开来源并在地图上定位。', 'Spoiler mode: shows all 46 upgrade sources (including unowned ones); unowned sources obtainable at this stage are marked with a gold border. Click a group header to expand, then click any entry to reveal its source and locate it on the map.')}</div>`;
+  const descs = {
+    nail: L('强化大黄蜂的主武器织针，以造成更高伤害并解锁更强攻击。', "Upgrade Hornet's needle to deal more damage and unlock stronger attacks."),
+    mask: L('收集面具碎片，永久提升大黄蜂的最大生命值和生存能力（每 4 块提升 1 点生命上限）。', "Collect Mask Shards to permanently raise Hornet's maximum health (1 mask per 4 shards)."),
+    spool: L('寻找丝线轴碎片来扩充大黄蜂的丝线槽，提升战斗资源上限（每 2 块提升 1 点丝线上限）。', "Find Silk Spool fragments to expand Hornet's silk meter (1 silk capacity per 2 fragments)."),
+    heart: L('获取强大的 Boss 记忆，提升大黄蜂的丝线恢复速度。', "Obtain powerful boss memories to boost Hornet's silk regeneration speed."),
+  };
+  const notes = {
+    nail: L('升级均在钟心镇的钟匠普林尼处完成；升级所需的苍白油全游戏共 3 瓶。', 'All needle upgrades are done by Pinmaster Plinney in Bellhart; there are 3 Pale Oils in the game.'),
+    mask: L(`存档记录已收集总数 ${u.mask}/${UPGRADE_TOTAL.mask}（当前生命上限：${u.maskMaxHealth}）；逐条来源状态取存档场景拾取标记与任务完成状态，商店购买等不在存档中逐项记录，标为「未确认」，总数以分组标题为准。`, `The save stores the total collected ${u.mask}/${UPGRADE_TOTAL.mask} (current max health: ${u.maskMaxHealth}); per-source status comes from scene pickup flags and quest completion. Shop purchases are not tracked item by item, so they show as “Unconfirmed” — trust the total in the group header.`),
+    spool: L(`存档记录已收集总数 ${u.spool}/${UPGRADE_TOTAL.spool}（当前丝线上限：${u.spoolMaxSilk}）；逐条来源状态取存档场景拾取标记与任务完成状态，商店购买等不在存档中逐项记录，标为「未确认」，总数以分组标题为准。`, `The save stores the total collected ${u.spool}/${UPGRADE_TOTAL.spool} (current silk capacity: ${u.spoolMaxSilk}); per-source status comes from scene pickup flags and quest completion. Shop purchases are not tracked item by item, so they show as “Unconfirmed” — trust the total in the group header.`),
+    heart: L(`存档丝心总数 ${u.heart}/${UPGRADE_TOTAL.heart}；逐条状态按三个 Boss 的击败字段判定（钟道兽 defeatedBellBeast、失缚怨魂 wardBossDefeated、蕾丝 defeatedLaceTower），与 Boss 栏目同源。若与分组总数不一致，以分组标题的存档总数为准。`, `Silk Hearts in the save: ${u.heart}/${UPGRADE_TOTAL.heart}. Each entry is derived from its Boss defeat flag (Bell Beast defeatedBellBeast, The Unravelled wardBossDefeated, Lace defeatedLaceTower) — the same source as the Boss section. If they disagree, trust the save total in the group header.`),
+  };
+  const have = { nail: u.nail, mask: u.mask, spool: u.spool, heart: u.heart };
+  for(const t of ['nail', 'mask', 'spool', 'heart']){
+    const all = UPGRADE_SOURCES[t] || [];
+    const idxs = [];
+    for(let i = 0; i < all.length; i++) if(!nospoiler || upgradeSrcVisible(t, i)) idxs.push(i);
+    const guideN = nospoiler ? idxs.filter(i => upgradeSrcState(t, i) === 'miss').length : 0;
+    const gk = 'up-' + t;
+    const open = expandedGroups.has(gk);
+    out += `<div class="group-head${open ? ' open' : ''}" data-group="${gk}"><span class="gh-arrow">▶</span><span class="gt-name" style="color:${UPGRADE_PIN_COLOR[t] || 'var(--gold)'}">${upgradeTypeTitle(t)}</span><span class="gt-count">${have[t]}/${UPGRADE_TOTAL[t]}${guideN ? (en ? ` (${guideN} more available)` : `（还可获取 ${guideN}）`) : ''}</span><span class="gt-bar"></span></div>`;
+    out += `<div class="group-body${open ? ' open' : ''}" data-group="${gk}"><div class="up-section" data-up="${t}"><div class="up-desc">${descs[t]}</div>`;
+    if(idxs.length === 0) out += `<div class="up-note">${L('本阶段暂无可查看的来源（其余内容在「剧透」模式查看）', 'No sources available at this stage (switch to Spoiler to see the rest)')}</div>`;
+    for(const i of idxs) out += upgradeItemHTML(t, i);
+    out += `<div class="up-note">${notes[t]}</div></div></div>`;
+  }
+  return out;
+}
+
 // ============ 来源渲染 ============
 // 某场景内只属于一种收集物时，才能把场景级拾取标记归属到该收集物
 let _sceneCollectibleSet = null;
@@ -2486,9 +2747,52 @@ function openMap(mx, my, scene){
   });
 }
 
+// 从「强化」来源跳转到地图
+function openUpgradeMap(type, idx){
+  const items = UPGRADE_SOURCES[type] || [];
+  const it = items[idx];
+  if(!it || !it.loc) return;
+  currentUpgrade = { type, idx };
+  openMap(it.loc.mx, it.loc.my, it.loc.scene);
+}
+
 // 在地图上打当前物品的所有点位
 function renderMapPins(){
   mapCanvas.querySelectorAll('.pin').forEach(el=>el.remove());
+  // 强化来源：该强化类别下所有可定位条目（同一坐标的多个条目合并为一个图钉）
+  if(currentUpgrade){
+    const items = UPGRADE_SOURCES[currentUpgrade.type] || [];
+    const color = UPGRADE_PIN_COLOR[currentUpgrade.type] || 'var(--gold)';
+    const en = isEn();
+    const titleBase = upgradeTypeTitle(currentUpgrade.type);
+    const groups = [], gmap = {};
+    const nosp = currentMode === 'nospoiler';
+    items.forEach((it, i)=>{
+      if(!it.loc) return;
+      if(nosp && !upgradeSrcVisible(currentUpgrade.type, i)) return;
+      const gk = it.loc.scene + '|' + it.loc.mx + '|' + it.loc.my;
+      if(!gmap[gk]){ gmap[gk] = { loc: it.loc, idxs: [], texts: [] }; groups.push(gmap[gk]); }
+      gmap[gk].idxs.push(i);
+      gmap[gk].texts.push(en ? it.en : it.zh);
+    });
+    const frag = document.createDocumentFragment();
+    groups.forEach(g=>{
+      const el = document.createElement('div');
+      el.className = 'pin up-pin';
+      el.style.left = (g.loc.mx*SCALE)+'px';
+      el.style.top = (g.loc.my*SCALE)+'px';
+      el.style.setProperty('--pin-scale', (1/viewScale).toFixed(3));
+      el.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="${color}" stroke="#fff" stroke-width="2.5"/><circle cx="12" cy="12" r="3.5" fill="rgba(0,0,0,.35)"/></svg>`;
+      el.dataset.mx = g.loc.mx; el.dataset.my = g.loc.my; el.dataset.scene = g.loc.scene;
+      el.dataset.upPin = g.idxs[0];
+      const names = g.idxs.map(i => upgradeSrcNo(currentUpgrade.type, i, items[i])).join(' / ');
+      el.title = `${titleBase} ${names} · ${Array.from(new Set(g.texts)).join(' / ')}`;
+      el.addEventListener('click', e=>{ e.stopPropagation(); currentUpgrade.idx = g.idxs[0]; focusCoord(g.loc.mx, g.loc.my, g.loc.scene); });
+      frag.appendChild(el);
+    });
+    mapCanvas.appendChild(frag);
+    return;
+  }
   // 跳蚤：单一点位（room 坐标）
   if(currentFlea){
     const f = FLEA_DATA.find(x=>x.key===currentFlea);
@@ -2559,15 +2863,26 @@ function focusCoord(mx, my, scene){
     const d=dx*dx+dy*dy;
     if(d<bestD){bestD=d;best=p;}
   });
+  if(currentUpgrade){
+    const up = mapCanvas.querySelector(`.pin[data-up-pin="${currentUpgrade.idx}"]`);
+    if(up) best = up;
+  }
   if(best) best.classList.add('selected','focus');
   // 更新提示
   const dir = calcDir(scene, mx, my);
-  const title = currentTitle();
+  let title = currentTitle();
+  if(currentUpgrade){
+    const cur = (UPGRADE_SOURCES[currentUpgrade.type] || [])[currentUpgrade.idx];
+    if(cur) title += ' ' + upgradeSrcNo(currentUpgrade.type, currentUpgrade.idx, cur) + ' · ' + (isEn() ? cur.en : cur.zh);
+  }
   const regionZh = rm ? roomName(rm.zh) : scene;
   const pinN = mapCanvas.querySelectorAll('.pin').length;
+  const hintPins = currentUpgrade
+    ? (isEn() ? `${pinN} source location${pinN===1?'':'s'} for this upgrade on the map` : `地图上共 ${pinN} 处该强化来源位置`)
+    : (isEn() ? `${pinN} location${pinN===1?'':'s'} of this item on the map` : `地图上共 ${pinN} 处该物品位置`);
   document.getElementById('mapHint').innerHTML = isEn()
-    ? `<b>${title}</b><br>${regionZh}${dir?' · '+dir:''}<br><span style="color:var(--muted)">Focused near “${regionZh} · ${scene}” · ${pinN} location${pinN===1?'':'s'} of this item on the map</span>`
-    : `<b>${title}</b><br>${regionZh}${dir?' · '+dir:''}<br><span style="color:var(--muted)">已聚焦到「${regionZh} · ${scene}」附近 · 地图上共 ${pinN} 处该物品位置</span>`;
+    ? `<b>${title}</b><br>${regionZh}${dir?' · '+dir:''}<br><span style="color:var(--muted)">Focused near “${regionZh} · ${scene}” · ${hintPins}</span>`
+    : `<b>${title}</b><br>${regionZh}${dir?' · '+dir:''}<br><span style="color:var(--muted)">已聚焦到「${regionZh} · ${scene}」附近 · ${hintPins}</span>`;
 }
 
 function calcDir(scene, mx, my){
@@ -2627,6 +2942,40 @@ function zoomAt(f, cx, cy){
 }
 
 // ============ 统计 ============
+// 游戏完成度：直接读取存档 playerData.completionPercentage（与游戏内完成度同一字段）
+function gameCompletion(){
+  const pd = (currentData && currentData.playerData) || {};
+  const v = pd.completionPercentage;
+  return (typeof v === 'number' && isFinite(v)) ? v : null;
+}
+// 工具综合进度：把本工具五个栏目展示的已得 / 总数按条目数加权（Boss、任务、收集物、跳蚤、可装备、强化）
+// 注意：这是本工具自己的口径，不是游戏内 completionPercentage 的算法；与剧透/非剧透模式无关。
+function overallStats(){
+  const bossActive = activeBossData();
+  const bossDone = bossActive.filter(b=>bossMap[b.field]).length;
+  const mainList = visibleMainQuests();
+  const sideList = visibleSideQuests();
+  const questHave = mainList.filter(q=>q.completed).length + sideList.filter(q=>q.completed).length;
+  const questTotal = mainList.length + sideList.length;
+  const items = getRealItems();
+  const collHave = items.filter(i=>i.amount>0).length;
+  const collTotal = items.length;
+  const fleaHave = FLEA_DATA.filter(f=>fleaMap[f.key]).length;
+  const fleaTotal = FLEA_DATA.length;
+  const eq = equipStats();
+  const ug = upgradeStats();
+  const parts = [
+    { key:'boss', zh:'Boss', en:'Boss', have:bossDone, total:bossActive.length },
+    { key:'quest', zh:'任务', en:'Quests', have:questHave, total:questTotal },
+    { key:'coll', zh:'收集物', en:'Collectibles', have:collHave, total:collTotal },
+    { key:'flea', zh:'跳蚤', en:'Fleas', have:fleaHave, total:fleaTotal },
+    { key:'equip', zh:'可装备', en:'Equipment', have:eq.have, total:eq.total },
+    { key:'upgrade', zh:'强化', en:'Upgrades', have:ug.have, total:ug.total },
+  ];
+  const have = parts.reduce((a,p)=>a+p.have,0);
+  const total = parts.reduce((a,p)=>a+p.total,0);
+  return { have, total, pct: total>0 ? (have/total*100) : 0, parts };
+}
 function renderStats(){
   const bar = document.getElementById('statBar');
   if(!currentData){ bar.style.display='none'; return; }
@@ -2640,9 +2989,36 @@ function renderStats(){
   document.getElementById('sbHave').textContent = have;
   document.getElementById('sbSeen').textContent = seen;
   document.getElementById('sbUnseen').textContent = unseen;
+  // 收集物进度（仅 24 项收集物，不含 Boss / 任务 / 可装备 / 强化）
   const pct = total>0 ? (have/total*100) : 0;
   document.getElementById('sbPct').textContent = pct.toFixed(1)+'%';
+  document.getElementById('sbCollNum').textContent = `(${have}/${total})`;
   document.getElementById('progressBar').style.width = pct.toFixed(1)+'%';
+  // 游戏完成度（存档原生字段）
+  const gp = gameCompletion();
+  const gEl = document.getElementById('sbGamePct'), gBar = document.getElementById('gameBar');
+  if(gp == null){
+    gEl.textContent = '—'; gBar.style.width = '0%';
+    const tipNA = L('当前存档没有 completionPercentage 字段', 'This save has no completionPercentage field');
+    gEl.title = tipNA; gBar.title = tipNA;
+  } else {
+    const gv = Math.min(100, Math.max(0, gp));
+    gEl.textContent = gp.toFixed(1)+'%';
+    gBar.style.width = gv.toFixed(1)+'%';
+    const tip = L('直接读取存档 playerData.completionPercentage，与游戏内「游戏完成度」一致', 'Read directly from playerData.completionPercentage in the save — the same value shown in-game');
+    gEl.title = tip; gBar.title = tip;
+  }
+  // 工具综合进度（各栏目条目数加权）
+  const ov = overallStats();
+  const oPct = ov.total>0 ? (ov.have/ov.total*100) : 0;
+  document.getElementById('sbOverallPct').textContent = oPct.toFixed(1)+'%';
+  document.getElementById('sbOverallNum').textContent = `(${ov.have}/${ov.total})`;
+  document.getElementById('overallBar').style.width = oPct.toFixed(1)+'%';
+  const bd = ov.parts.map(p=>`${L(p.zh, p.en)} ${p.have}/${p.total}`).join(' · ');
+  const bdText = L('工具综合 = 各栏目已得/总数按条目数汇总（口径与游戏内完成度不同，仅供参考）', 'Tool overall = item-weighted across the sections below (not the in-game formula — for reference only)') + '：' + bd;
+  const bdEl = document.getElementById('sbBreakdown');
+  bdEl.textContent = bdText;
+  bdEl.title = bdText;
 }
 
 // ============ 解析存档 ============
@@ -2722,6 +3098,140 @@ function parseEquipment(pd){
     const d = it.Data || {};
     equipCrests[it.Name] = { unlocked: !!d.IsUnlocked, slots: d.Slots || [] };
   }
+}
+// ============ 强化数据（织针 / 面具碎片 / 丝线轴 / 丝心）============
+// 口径与游戏内成就相同：
+//   面具碎片 = (maxHealthBase - 5) * 4 + heartPieces（上限 20）
+//   丝线轴碎片 = (silkMax - 9) * 2 + silkSpoolParts（上限 18）
+//   丝心 = silkRegenMax（上限 3）
+//   织针等级 = nailUpgrades + 1（上限 5；织针、尖锐、辉光、蜂钢、苍白蜂钢）
+const NAIL_UPGRADES = [
+  { zh: '织针', en: 'Needle', dmg: 5 },
+  { zh: '尖锐织针', en: 'Sharpened Needle', dmg: 9 },
+  { zh: '辉光织针', en: 'Shining Needle', dmg: 13 },
+  { zh: '蜂钢织针', en: 'Hivesteel Needle', dmg: 17 },
+  { zh: '苍白蜂钢织针', en: 'Pale Steel Needle', dmg: 21 },
+];
+const UPGRADE_TOTAL = { nail: 5, mask: 20, spool: 18, heart: 3 };
+const UPGRADE_ICON_IMG = {
+  needle_1: 'upgrade_icons/needle_1.png',
+  needle_2: 'upgrade_icons/needle_2.png',
+  needle_3: 'upgrade_icons/needle_3.png',
+  needle_4: 'upgrade_icons/needle_4.png',
+  needle_5: 'upgrade_icons/needle_5.png',
+  mask_shard: 'upgrade_icons/mask_shard.png',
+  spool_fragment: 'upgrade_icons/spool_fragment.png',
+  silk_heart: 'upgrade_icons/silk_heart.png',
+};
+
+// 强化来源与地图定位（0 基下标与页面卡片顺序一致；mask/spool 编号沿用灰机 wiki 顺序）
+// loc: 地图坐标（与 LOCATION_DATA 同一 8055x3067 像素坐标系）+ 场景名（用于聚焦房间与方位文案）
+const UPGRADE_SOURCES = {
+  nail: [
+    { tag: 'start', zh: '初始装备，无需升级', en: 'Starting equipment — no upgrade needed', loc: null },
+    { tag: 'npc', name: { zh: '尖锐织针', en: 'Sharpened Needle' }, zh: '钟心镇 · 钟匠普林尼（免费，解救钟心镇后）', en: 'Pinmaster Plinney in Bellhart — free (once Bellhart is saved)', loc: { mx: 1427, my: 1238, scene: 'Belltown_06' } },
+    { tag: 'npc', name: { zh: '辉光织针', en: 'Shining Needle' }, zh: '钟心镇 · 钟匠普林尼（苍白油 ×1）', en: 'Pinmaster Plinney in Bellhart — 1 Pale Oil', loc: { mx: 1427, my: 1238, scene: 'Belltown_06' } },
+    { tag: 'npc', name: { zh: '蜂钢织针', en: 'Hivesteel Needle' }, zh: '钟心镇 · 钟匠普林尼（450 念珠 + 苍白油 ×1）', en: 'Pinmaster Plinney in Bellhart — 450 rosaries + 1 Pale Oil', loc: { mx: 1427, my: 1238, scene: 'Belltown_06' } },
+    { tag: 'npc', name: { zh: '苍白蜂钢织针', en: 'Pale Steel Needle' }, zh: '钟心镇 · 钟匠普林尼（680 念珠 + 苍白油 ×1）', en: 'Pinmaster Plinney in Bellhart — 680 rosaries + 1 Pale Oil', loc: { mx: 1427, my: 1238, scene: 'Belltown_06' } },
+  ],
+  mask: [
+    { tag: 'shop', zh: '骸底镇 · 佩珀的商店（300 念珠；第三幕改由蚀阶的格林德尔出售，需雪灵披风）', en: 'Pebb in Bone Bottom — 300 rosaries (Act 3: Grindle in Blasted Steps, 320 rosaries, needs Faydown Cloak)', loc: { mx: 764, my: 1545, scene: 'Bonetown' } },
+    { tag: 'pickup', zh: '虫道（沙噬虫道）· 简易钥匙门下方，打碎可破坏墙壁', en: 'Lower Wormways (via Mosshome) — behind a breakable wall in front of the Simple Key door', loc: { mx: 468.2, my: 1442.2, scene: 'Crawl_02' } },
+    { tag: 'pickup', zh: '髓骨洞窟 ↔ 深坞连接通道（上方通道；需蛛攀术或下劈飞行敌人）', en: 'Passage between the Marrow and Deep Docks, upper route (Cling Grip or enemy bounce)', loc: { mx: 1530.2, my: 1541.0, scene: 'Dock_08' } },
+    { tag: 'pickup', zh: '远野 · 织姬（女裁缝）小屋左上方房间（需飘泊者披风）', en: "Far Fields — room above the Seamstress's home (needs Drifter's Cloak)", loc: { mx: 2324.1, my: 1580.8, scene: 'Bone_East_20' } },
+    { tag: 'pickup', zh: '甲木林（壳木林）中部 · 平台跳跃挑战终点，打碎墙壁', en: 'Central Shellwood — end of a platforming challenge, behind a breakable wall', loc: { mx: 1095.9, my: 1158.3, scene: 'Shellwood_14' } },
+    { tag: 'pickup', zh: '织巢（阿特拉织巢）最右端房间左上角（需织忆弦针）', en: 'East Weavenest Atla — upper-left of the far-right room (needs Needolin)', loc: { mx: 1098.1, my: 1629.3, scene: 'Weave_05b' } },
+    { tag: 'shop', zh: '圣歌盟地 · 朱比拉娜（750 念珠；需完成祈愿「失踪商人」）', en: 'Jubilana in Songclave — 750 rosaries (complete The Wandering Merchant wish)', loc: { mx: 1991, my: 391, scene: 'Song_Enclave' } },
+    { tag: 'pickup', zh: '机枢核心最左端通道尽头（需先击败机枢舞者）', en: 'West Cogwork Core past the enemy gauntlet (after the Cogwork Dancers)', loc: { mx: 1476.6, my: 434.1, scene: 'Song_09' } },
+    { tag: 'pickup', zh: '低语书库中部房间（推动书架开辟道路）', en: 'Central Whispering Vaults — behind the moving-box puzzle', loc: { mx: 2047.8, my: 516.8, scene: 'Library_05' } },
+    { tag: 'wish', zh: '祈愿「残暴的兽蝇」奖励 → 钟心镇祈愿墙（需击败残暴的兽蝇与第四圣咏团，并到过圣歌盟地）', en: 'Savage Beastfly wish reward → Bellhart wish wall (defeat Savage Beastfly and Fourth Chorus, visit Songclave)', loc: { mx: 1379, my: 1250, scene: 'Belltown_basement' } },
+    { tag: 'pickup', zh: '远野右部 · 颅骨洞穴（需飞针冲刺）', en: "Skull Cave in east Far Fields (needs Clawline and Drifter's Cloak)", loc: { mx: 5725.5, my: 187.2, scene: 'Bone_East_LavaChallenge' } },
+    { tag: 'pickup', zh: '费伊山（雪灵山）左下角 · 长椅左侧（需雪灵披风）', en: 'Southwest Mount Fay — west of the bench (needs Faydown Cloak)', loc: { mx: 176.6, my: 484.6, scene: 'Peak_04c' } },
+    { tag: 'pickup', zh: '罪石牢狱东北部 · 平台跳跃房间（需叛教之钥 + 雪灵披风）', en: 'Northeast The Slab — platforming room (needs Key of Apostate and Faydown Cloak)', loc: { mx: 925.2, my: 330.3, scene: 'Slab_17' } },
+    { tag: 'pickup', zh: '腐汁泽东部 · 沼蛆通道尽头（需飞针冲刺）', en: 'East Bilewater — end of the Slubberlug hallway (needs Clawline)', loc: { mx: 2766.3, my: 645.4, scene: 'Shadow_13' } },
+    { tag: 'pickup', zh: '火灵竹林（火灵竹丛）最右端房间（需雪灵披风）', en: 'East Wisp Thicket (needs Faydown Cloak)', loc: { mx: 1921.4, my: 975.1, scene: 'Wisp_07' } },
+    { tag: 'pickup', zh: '蚀阶（风蚀长阶）西部 · 下部左侧房间，边境大门上方（需飞针冲刺 + 雪灵披风）', en: 'West Blasted Steps — lower-left room above the border gate (needs Clawline and Faydown Cloak)', loc: { mx: 355.9, my: 1047.0, scene: 'Coral_19b' } },
+    { tag: 'pickup', zh: '费伊山中部 · 冰晶脉窟（需灵丝升腾）', en: 'Brightvein, Mount Fay (needs Silk Soar)', loc: { mx: 5785.1, my: 210.7, scene: 'Peak_06' } },
+    { tag: 'wish', zh: '祈愿「纺络竞速冠军」奖励 → 远野最右端赛场（在飞毛腿斯威夫特的第三场比赛获胜）', en: "Fastest in Pharloom wish reward → east Far Fields arena (win Sprintmaster Swift's third race)", loc: { mx: 2807, my: 1486, scene: 'Bone_East_18b' } },
+    { tag: 'wish', zh: '祈愿「暗蚀之心」奖励 → 钟心镇祈愿墙（需完成主线「寻觅：等候终局」）', en: 'Dark Hearts wish reward → Bellhart wish wall (complete SEEK: Awaiting the End)', loc: { mx: 1379, my: 1250, scene: 'Belltown_basement' } },
+    { tag: 'wish', zh: '祈愿「隐秘猎手」奖励 → 钟心镇祈愿墙（需见过远野的斯卡尔歌后卡梅莉塔）', en: 'The Hidden Hunter wish reward → Bellhart wish wall (meet Skarrsinger Karmelita in Far Fields)', loc: { mx: 1379, my: 1250, scene: 'Belltown_basement' } },
+  ],
+  spool: [
+    { tag: 'pickup', zh: '骸底镇上方 · 被苔藓覆盖的房间（打碎可破坏墙壁）', en: 'Mossy room above Bone Bottom — behind a breakable wall', loc: { mx: 792.4, my: 1465.8, scene: 'Bone_11b' } },
+    { tag: 'pickup', zh: '深坞中部 · 熔炉之女左下方的烟岩房间（击打拉杆开启闸门）', en: 'Central Deep Docks — burning-floor room southwest of the Forge Daughter', loc: { mx: 1703.7, my: 1659.4, scene: 'Bone_East_13' } },
+    { tag: 'pickup', zh: '灰沼 · 沙克拉临时长椅上方（需蛛攀术，下劈气囊到达）', en: "Greymoor — above Shakra's bench (needs Cling Grip; balloon bounces)", loc: { mx: 2299.4, my: 1054.3, scene: 'Greymoor_02' } },
+    { tag: 'shop', zh: '钟心镇 · 芙蕾的商店（270 念珠；需完成祈愿「失踪送货员」）', en: 'Frey in Bellhart — 270 rosaries (complete My Missing Courier)', loc: { mx: 1384, my: 1265, scene: 'Belltown' } },
+    { tag: 'pickup', zh: '织巢（阿特拉织巢）中部左侧通道房间尽头（需织忆弦针）', en: 'Passage in Weavenest Atla, west side (needs Needolin)', loc: { mx: 772.3, my: 1651.9, scene: 'Weave_11' } },
+    { tag: 'pickup', zh: '罪石牢狱左端半露天房间（地图上在费伊山一侧；需蛛攀术，可经叛教之钥从圣咏殿进入）', en: 'West end of The Slab (on the Mount Fay side; needs Cling Grip, or Key of Apostate from the Choral Chambers)', loc: { mx: 763.4, my: 460.3, scene: 'Peak_01' } },
+    { tag: 'pickup', zh: '巨扉圣门顶端（击打天秤创造路径）', en: 'Top of the Grand Gate — strike the scales to tip them', loc: { mx: 1044.1, my: 747.1, scene: 'Song_19_entrance' } },
+    { tag: 'pickup', zh: '圣堡工厂中部 · 圣脉枢管站左下方房间（完成遭遇战）', en: 'Central Underworks — southwest of the Ventrica station, after an enemy gauntlet', loc: { mx: 1520.2, my: 873.6, scene: 'Under_10' } },
+    { tag: 'gift', zh: '巨扉圣门门口 · 旅团团长穆什卡赠予（找到 ≥12 只迷途跳蚤并击败末代裁决者）', en: 'Gift from Fleamaster Mooshka at the Grand Gate (12+ fleas found and Last Judge defeated)', loc: { mx: 860, my: 842, scene: 'Coral_Judge_Arena' } },
+    { tag: 'pickup', zh: '白愈厅 · 电梯井下方（需白愈钥匙）', en: 'Whiteward — bottom of the lift shaft (needs White Key)', loc: { mx: 1518.7, my: 706.6, scene: 'Ward_01' } },
+    { tag: 'pickup', zh: '机枢核心右下角', en: 'Lower-right Cogwork Core', loc: { mx: 1737.6, my: 554.7, scene: 'Cog_07' } },
+    { tag: 'pickup', zh: '圣堡工厂右下角（打碎可破坏墙壁）', en: 'Lower-right Underworks — break the wall', loc: { mx: 1808.1, my: 889.0, scene: 'Library_11b' } },
+    { tag: 'gift', zh: '白愈厅 · 完成祈愿「愈伤良方」后谢尔玛赠与（需白愈钥匙）', en: 'Given by Sherma after the Balm for the Wounded wish (needs White Key)', loc: { mx: 1643, my: 675, scene: 'Ward_03' } },
+    { tag: 'shop', zh: '圣歌盟地 · 朱比拉娜（500 念珠；需完成祈愿「再寻商人」）', en: 'Jubilana in Songclave — 500 rosaries (complete The Lost Merchant wish)', loc: { mx: 1991, my: 391, scene: 'Song_Enclave' } },
+    { tag: 'pickup', zh: '深坞东南（最右）端 · 飞针开启大门机关后的平台跳跃挑战（需蛛攀术 + 飞针冲刺）', en: 'Southeastern Deep Docks — Clawline-locked gate and platforming challenge', loc: { mx: 2153.1, my: 1654.0, scene: 'Dock_03c' } },
+    { tag: 'pickup', zh: '高庭顶端（需蛛攀术 + 飞针冲刺）', en: 'Top of the High Halls (needs Cling Grip and Clawline)', loc: { mx: 1380.8, my: 129.4, scene: 'Hang_03_top' } },
+    { tag: 'pickup', zh: '忆廊左端 · 从第四层进入（需飞针冲刺 + 雪灵披风）', en: 'Western Memorium — enter from the fourth floor (needs Clawline and Faydown Cloak)', loc: { mx: 1683.0, my: 333.9, scene: 'Arborium_09' } },
+    { tag: 'shop', zh: '蚀阶（风蚀长阶）· 格林德尔商店（680 念珠；需雪灵披风）', en: 'Grindle in Blasted Steps — 680 rosaries (needs Faydown Cloak and Cling Grip)', loc: { mx: 480, my: 859, scene: 'Coral_42' } },
+  ],
+  heart: [
+    { tag: 'boss', name: { zh: '钟道兽', en: 'Bell Beast' }, zh: '髓骨洞窟 · 击败后取得（需丝之矛）', en: 'The Marrow — after defeating the Bell Beast (needs Silkspear)', loc: { mx: 913.5, my: 1416, scene: 'Bone_05' } },
+    { tag: 'boss', name: { zh: '失缚怨魂', en: 'The Unravelled' }, zh: '白愈厅 · 击败后取得（需医师钥匙）', en: "Whiteward — after defeating The Unravelled (needs Surgeon's Key)", loc: { mx: 1383, my: 742, scene: 'Ward_02' } },
+    { tag: 'boss', name: { zh: '蕾丝', en: 'Lace' }, zh: '摇篮圣所（圣堡之巅）· 击败后取得（需三重旋律）', en: 'The Cradle — after defeating Lace (needs Threefold Melody)', loc: { mx: 3517, my: 416, scene: 'Song_Tower_01' } },
+  ],
+};
+const UPGRADE_SRC_TAG = {
+  pickup: ['拾取', 'Pickup', 'green'],
+  shop: ['商店', 'Shop', 'gold'],
+  wish: ['祈愿', 'Wish', 'purple'],
+  gift: ['赠予', 'Gift', 'blue'],
+  boss: ['Boss', 'Boss', 'red'],
+  npc: ['NPC', 'NPC', 'amber'],
+  start: ['初始', 'Starting', 'gray'],
+};
+const UPGRADE_PIN_COLOR = { nail: '#69a2ff', mask: '#e9c36b', spool: '#b799f0', heart: '#f0728e' };
+// 来源 -> 任务（internal quest name）：祈愿/赠予类来源可通过任务完成状态判断是否已获得
+const UPGRADE_SRC_QUEST = { 'mask:9': 'Beastfly Hunt', 'spool:12': 'Save Sherma' };
+// 丝心 -> 对应 Boss 击败字段（与 Boss 栏目同源；存档里可直接判定）
+const UPGRADE_SRC_BOSS = { 'heart:0': 'defeatedBellBeast', 'heart:1': 'wardBossDefeated', 'heart:2': 'defeatedLaceTower' };
+// 非剧透模式：来源在「现阶段」是否可获取（已去过区域 + 进度条件）。缺省只要求到达过所在区域
+const UPGRADE_SRC_GATE = {
+  'mask:9': ()=> !!(questMap['Beastfly Hunt'] && (questMap['Beastfly Hunt'].accepted || questMap['Beastfly Hunt'].completed)),
+  'mask:18': ()=> currentAct() >= 3,
+  'spool:8': ()=> fleaSavedCount() >= 12 && bossFieldDefeated('defeatedLastJudge'),
+};
+
+function parseUpgrades(pd){
+  if(!pd){ upgradeData = null; return; }
+  const n = v => Number.isFinite(Number(v)) ? Number(v) : 0;
+  const nailRaw = Math.max(0, Math.min(4, Math.round(n(pd.nailUpgrades))));
+  const healthBase = Math.max(5, Math.round(n(pd.maxHealthBase)));
+  const silkMaxRaw = Math.max(9, Math.round(n(pd.silkMax)));
+  upgradeData = {
+    nail: nailRaw + 1,
+    mask: Math.max(0, Math.min(UPGRADE_TOTAL.mask, (healthBase - 5) * 4 + Math.round(n(pd.heartPieces)))),
+    maskMaxHealth: healthBase,
+    spool: Math.max(0, Math.min(UPGRADE_TOTAL.spool, (silkMaxRaw - 9) * 2 + Math.round(n(pd.silkSpoolParts)))),
+    spoolMaxSilk: silkMaxRaw,
+    heart: Math.max(0, Math.min(UPGRADE_TOTAL.heart, Math.round(n(pd.silkRegenMax)))),
+  };
+}
+// 解析强化拾取点的逐点标记：persistentBools 里 ID 为 'Heart Piece' / 'Silk Spool' 的条目（true=已拾取）
+function parseUpgradePickups(data){
+  upgradePickupFlags = { mask:{}, spool:{} };
+  const list = (data && data.sceneData && data.sceneData.persistentBools && data.sceneData.persistentBools.serializedList) || [];
+  for(const p of list){
+    if(p.ID === 'Heart Piece') upgradePickupFlags.mask[p.SceneName] = !!p.Value;
+    else if(p.ID === 'Silk Spool') upgradePickupFlags.spool[p.SceneName] = !!p.Value;
+  }
+}
+function upgradeStats(){
+  const total = UPGRADE_TOTAL.nail + UPGRADE_TOTAL.mask + UPGRADE_TOTAL.spool + UPGRADE_TOTAL.heart;
+  if(!upgradeData) return { have: 0, total };
+  const u = upgradeData;
+  return { have: u.nail + u.mask + u.spool + u.heart, total };
 }
 function equipUnlocked(kind, key){
   if(kind==='gear') return true;
@@ -2859,6 +3369,8 @@ async function handleFile(file){
     parseBosses(currentData.playerData);
     parseQuests(currentData.playerData);
     parseEquipment(currentData.playerData);
+    parseUpgrades(currentData.playerData);
+    parseUpgradePickups(currentData);
     statusState = { kind:'ok', name:file.name };
     renderStatusNote();
     currentSection = 'home';
@@ -2892,10 +3404,13 @@ function updateSidebar(){
   document.getElementById('sbCollectCount').textContent = collHave+'/'+collTotal;
   const eq = equipStats();
   document.getElementById('sbEquipCount').textContent = eq.have+'/'+eq.total;
+  const ug = upgradeStats();
+  document.getElementById('sbUpgradeCount').textContent = ug.have+'/'+ug.total;
 }
 document.querySelectorAll('.side-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     currentSection = btn.dataset.section;
+    currentUpgrade = null;
     updateSidebar();
     renderList();
     showView('list');
@@ -2952,7 +3467,7 @@ document.getElementById('btnSpoiler').addEventListener('click', ()=>{
 document.getElementById('btnLangZh').addEventListener('click', ()=>setLang('zh'));
 document.getElementById('btnLangEn').addEventListener('click', ()=>setLang('en'));
 
-document.getElementById('btnMapBack').addEventListener('click', ()=>showView('source'));
+document.getElementById('btnMapBack').addEventListener('click', ()=>{ if(currentUpgrade) showView('list'); else showView('source'); });
 document.getElementById('zoomIn').addEventListener('click', ()=>zoomAt(1.3, mapArea.clientWidth/2, mapArea.clientHeight/2));
 document.getElementById('zoomOut').addEventListener('click', ()=>zoomAt(0.77, mapArea.clientWidth/2, mapArea.clientHeight/2));
 document.getElementById('zoomFit').addEventListener('click', ()=>focusCoord(currentFocus.mx, currentFocus.my, currentFocus.scene));

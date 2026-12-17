@@ -1,9 +1,9 @@
 # Silksong Progress Tracker
 
-**A local, single-page web tool that shows your *Hollow Knight: Silksong* save progress in the browser.** Import `user1.dat` and see your bosses, quests, collectibles and equipment at a glance — no install, no network, no uploads.
+**A local, single-page web tool that shows your *Hollow Knight: Silksong* save progress in the browser.** Import `user1.dat` and see your bosses, quests, collectibles, equipment and upgrades at a glance — no install, no network, no uploads.
 
 ![status](https://img.shields.io/badge/status-beta-orange)
-![version](https://img.shields.io/badge/version-v0.1.0--beta.2-blue)
+![version](https://img.shields.io/badge/version-v0.1.0--beta.3-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **This is a beta (Pre-release) build**: features and data are still being verified. Bug reports and suggestions are welcome via Issues.
@@ -14,7 +14,7 @@
 
 ## What it helps you do
 
-- **Find what you missed**: which bosses are still undefeated, which quests are not accepted / not finished, which collectibles are missing, and which equipment is still obtainable — all on one page.
+- **Find what you missed**: which bosses are still undefeated, which quests are not accepted / not finished, which collectibles are missing, which equipment is still obtainable, and which upgrades can still be collected — all on one page.
 - **Avoid spoilers**: the default "No Spoiler" mode only tells you the next main boss and what is already unlocked for the current act, without revealing the total boss count or future content. Switch to "Spoiler" mode to see everything.
 - **Know where things are**: every boss has an in-game icon and a wiki description; collectibles link to locations on the map.
 - **Share easily**: the whole package is ready to use after unzipping — send it to a friend, they just open the HTML file.
@@ -27,8 +27,10 @@
 | **Quests** | Main quests and wish side quests with completion state, rewards and collection progress |
 | **Collectibles** | 24 collectibles with state (owned / all picked up / partly picked up / seen but not taken / never seen); source page links to the map; flea rescue progress counts 27 regular spots |
 | **Equipment** | Crests, red / blue / yellow tools, silk skills, tool pouch and crafting kit: what you have and how to get the rest |
-| **Map** | Full map with 41 region labels, zoomable, and room-level focus from collectible sources |
-| **Two modes** | Default "No Spoiler" (hides the boss total; shows only the next main boss and optional bosses unlocked for the current act); switch to "Spoiler" to see everything |
+| **Upgrades** | Needle upgrades (5 levels with damage per level), 20 mask shards, 18 silk spool fragments and 3 silk hearts — 46 sources in total; collapsible groups with click-to-expand entries showing owned / not owned / unconfirmed and a "Locate →" button to jump to the map; No Spoiler mode filters by current act and visited areas |
+| **Progress bar** | Top stats bar with three separate readings: game completion (read directly from the save's `completionPercentage`), tool overall (item-weighted across sections, for reference only) and collectible progress (24 collectibles), plus a per-section breakdown |
+| **Map** | Full map with 41 region labels, zoomable, and room-level focus from upgrade and collectible sources |
+| **Two modes** | Default "No Spoiler" (hides the boss total; shows only the next main boss and optional bosses unlocked for the current act; upgrades show only owned entries plus what is obtainable at this stage); switch to "Spoiler" to see everything |
 | **Bilingual UI** | Simplified Chinese by default; switch to English with the 「中 / EN」 toggle at the top right, or open with `?lang=en` (remembered in `localStorage`) |
 
 ## Download & Usage
@@ -45,7 +47,7 @@
 
 > **Notes**
 > - The package does **not** include a save file; bring your own `user1.dat`.
-> - `silksong-tracker.html` loads its resources (`map_tiles/`, `boss_icons/`, `collect_icons/`, `equip_icons/`, `collectable_locations.json`) via relative paths. Keep them in the same folder — **do not copy the HTML file alone**, or icons and the map will fail to load.
+> - `silksong-tracker.html` loads its resources (`map_tiles/`, `boss_icons/`, `collect_icons/`, `equip_icons/`, `upgrade_icons/`, `collectable_locations.json`) via relative paths. Keep them in the same folder — **do not copy the HTML file alone**, or icons and the map will fail to load.
 > - Full guide: [`docs/使用说明.en.md`](docs/使用说明.en.md) (English) / [`docs/使用说明.md`](docs/使用说明.md) (Chinese). The package also includes both as `使用说明.md` and `使用说明.en.md`.
 
 ### Verify your download
@@ -88,10 +90,11 @@ If the hash does not match, the file was modified or the download is incomplete 
 - Some base-game bosses are not in the boss table yet.
 - Snare Soul Swamp Bug is actually a wish delivery item but still appears in the collectibles list (known leftover).
 - 2 crest icons (`Vesticrest`, `Cloakless`) are missing and fall back to category icons.
+- Shop purchases and the Muskha gift under Upgrades have no per-item flags in the save, so they show as "unconfirmed"; other upgrades (pickup spots and boss-linked silk hearts) are determined from save fields.
 
 ## Feedback & Discussion
 
-- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.2`), browser and version, OS, and reproduction steps.
+- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.3`), browser and version, OS, and reproduction steps.
 - **Ideas & discussion**: post in [Discussions](../../discussions).
 - ⚠️ **Never upload `user1.dat`, `shared.dat` or other personal save files** to Issues / Discussions, and do not post screenshots containing personal paths.
 
@@ -101,7 +104,7 @@ If the hash does not match, the file was modified or the download is incomplete 
 <summary>Blank page, or icons and map do not show?</summary>
 
 - Make sure you open it with a modern desktop Chrome / Edge, and that you **unzipped** the package first instead of clicking inside the archive.
-- Make sure `map_tiles/`, `boss_icons/`, `collect_icons/`, `equip_icons/` and `collectable_locations.json` sit in the same folder as `silksong-tracker.html`.
+- Make sure `map_tiles/`, `boss_icons/`, `collect_icons/`, `equip_icons/`, `upgrade_icons/` and `collectable_locations.json` sit in the same folder as `silksong-tracker.html`.
 - If you received the HTML via a chat app, the file may have been rewritten — download again from Releases.
 </details>
 
@@ -130,6 +133,12 @@ That's the default "No Spoiler" mode: it shows the next main boss and what is al
 Use the 「中 / EN」 toggle at the top right (Simplified Chinese is the default), or append `?lang=en` to the page URL. Your choice is remembered in `localStorage`.
 </details>
 
+<details>
+<summary>Why do some upgrades show "unconfirmed"?</summary>
+
+Mask shards / silk spool fragments bought from shops and the silk heart given by Muskha have no per-item flags in the save, so the tool cannot tell whether you already have them and shows "unconfirmed". Pickup spots and silk hearts (judged by whether the linked boss is defeated) can be determined directly and show "owned / not owned".
+</details>
+
 ## Repository Layout
 
 ```
@@ -140,6 +149,7 @@ Use the 「中 / EN」 toggle at the top right (Simplified Chinese is the defaul
 ├── boss_icons/                    Boss icons
 ├── collect_icons/                 Collectible icons
 ├── equip_icons/                   Equipment icons
+├── upgrade_icons/                 Upgrade icons (5 needle levels + mask shard + silk spool fragment + silk heart)
 ├── docs/
 │   ├── 使用说明.md                Full guide (Chinese, bundled in the package)
 │   ├── 使用说明.en.md             Full guide (English, bundled in the package)
@@ -155,15 +165,15 @@ Use the 「中 / EN」 toggle at the top right (Simplified Chinese is the defaul
 
 `.github/workflows/release.yml` runs when:
 
-- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.2 && git push origin v0.1.0-beta.2`), or
-- `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.3`).
+- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.3 && git push origin v0.1.0-beta.3`), or
+- `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.4`).
 
-It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.2`) are automatically marked **Pre-release**.
+It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.3`) are automatically marked **Pre-release**.
 
 Local build (Python 3, no third-party dependencies):
 
 ```bash
-python scripts/build-release.py v0.1.0-beta.2
+python scripts/build-release.py v0.1.0-beta.3
 ```
 
 Output goes to `dist/`: package folder, `silksong-progress-tracker.zip`, `SHA256SUMS.txt`, `RELEASE_NOTES.md`. Packaging uses fixed timestamps; compressed bytes may differ slightly across Python/zlib versions, so always verify against the `SHA256SUMS.txt` attached to the matching Release.

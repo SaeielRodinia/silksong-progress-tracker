@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 PKG_NAME = "silksong-progress-tracker"
 ZIP_NAME = PKG_NAME + ".zip"
-DEFAULT_VERSION = "v0.1.0-beta.2"
+DEFAULT_VERSION = "v0.1.0-beta.3"
 
 # 打包进分发包的文件 / 目录（相对仓库根目录）
 FILES = [
@@ -39,6 +39,7 @@ DIRS = [
     "boss_icons",
     "collect_icons",
     "equip_icons",
+    "upgrade_icons",
 ]
 GUIDE = ROOT / "docs" / "使用说明.md"
 GUIDE_EN = ROOT / "docs" / "使用说明.en.md"

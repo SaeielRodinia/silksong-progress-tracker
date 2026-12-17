@@ -2,17 +2,17 @@
 
 **简体中文** | [English](README.en.md)
 
-**在浏览器里离线查看《空洞骑士：丝之歌》存档进度的本地网页工具。** 导入 `user1.dat`，就能看到 Boss、任务、收集物与可装备的完整进度 —— 不用安装、不用联网、不上传任何数据。
+**在浏览器里离线查看《空洞骑士：丝之歌》存档进度的本地网页工具。** 导入 `user1.dat`，就能看到 Boss、任务、收集物、可装备与强化的完整进度 —— 不用安装、不用联网、不上传任何数据。
 
 ![status](https://img.shields.io/badge/status-beta-orange)
-![version](https://img.shields.io/badge/version-v0.1.0--beta.2-blue)
+![version](https://img.shields.io/badge/version-v0.1.0--beta.3-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **当前为测试版（Pre-release / Beta）**：功能与数据仍在验证中，欢迎通过 Issue 反馈 Bug 和需求。
 
 ## 它能帮你做什么
 
-- **查漏补缺**：哪些 Boss 还没打、哪些任务没接 / 没交、哪些收集物没拿、哪些装备还能拿，一页看完。
+- **查漏补缺**：哪些 Boss 还没打、哪些任务没接 / 没交、哪些收集物没拿、哪些装备还能拿、哪些强化还能升级，一页看完。
 - **不怕剧透**：默认「非剧透」模式，只告诉你下一步该做什么，不提前暴露 Boss 总数和后面才解锁的内容；想看全部再切「剧透」模式。
 - **心里有底**：每个 Boss 有游戏内图标和 wiki 导语，每个收集物能在地图上定位来源。
 - **随手分享**：整个包解压即用，转发给朋友双击 HTML 就能打开。
@@ -25,8 +25,10 @@
 | **任务** | 主线任务与祈愿支线；完成状态、奖励与收集进度 |
 | **收集物** | 24 项收集物状态（已拥有 / 已全部拾取 / 部分已拾取 / 见过未拿 / 未见过）；来源页可跳转地图定位；跳蚤救援进度按 27 个常规点位统计 |
 | **可装备** | 纹章、红 / 蓝 / 黄工具、灵丝技能、工具袋与制作匣的获取情况与获取引导 |
-| **地图** | 全图 41 个区域标签，支持缩放与按房间定位 |
-| **双模式** | 默认「非剧透」（隐藏 Boss 总数，只显示下一个主线 Boss 与当前幕已解锁的可选支线）；可切换「剧透」查看全部 |
+| **强化** | 织针升级 5 级（含各等级伤害）、面具碎片 20 块、丝线轴 18 块、丝心 3 颗，共 46 条来源；分组折叠 + 点击展开，逐条显示已获得 / 未获得 / 未确认，点击「定位 →」跳转地图；非剧透按当前幕与已去过区域过滤 |
+| **进度统计** | 顶部统计条：游戏完成度（直读存档 `completionPercentage`）、工具综合（各栏目条目加权，仅供参考）、收集物进度（24 项收集物），并列出各栏目分项 |
+| **地图** | 全图 41 个区域标签，支持缩放与按房间定位；强化来源与收集物来源均可跳转定位 |
+| **双模式** | 默认「非剧透」（隐藏 Boss 总数，只显示下一个主线 Boss 与当前幕已解锁的可选支线，强化只显示已获得与现阶段可获取项）；可切换「剧透」查看全部 |
 | **双语界面** | 默认简体中文；右上角「中 / EN」一键切换 English，也可用 `?lang=en` 直接以英文打开（选择保存在浏览器本地） |
 
 ## 下载与使用
@@ -43,7 +45,7 @@
 
 > **注意**
 > - 分发包**不含存档**，请自备 `user1.dat`。
-> - `silksong-tracker.html` 需要和 `map_tiles/`、`boss_icons/`、`collect_icons/`、`equip_icons/`、`collectable_locations.json` 放在同一目录，**不要单独把 HTML 拷走**，否则图标和地图会加载失败。
+> - `silksong-tracker.html` 需要和 `map_tiles/`、`boss_icons/`、`collect_icons/`、`equip_icons/`、`upgrade_icons/`、`collectable_locations.json` 放在同一目录，**不要单独把 HTML 拷走**，否则图标和地图会加载失败。
 > - 完整图文说明见 [`docs/使用说明.md`](docs/使用说明.md)；分发包内也带了一份 `使用说明.md`。
 
 ### 校验下载文件
@@ -86,10 +88,11 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 - 部分本体 Boss 尚未纳入 Boss 表。
 - 追寻者之魂（`Snare Soul Swamp Bug`）目前仍显示在收集物列表中（已知归类残留）。
 - 2 个纹章图标（`Vesticrest`、`Cloakless`）缺失，以回退分类图标显示。
+- 强化中的商店购买与穆什卡赠予在存档中没有逐项标记，状态显示为「未确认」；其余强化（拾取点、Boss 关联的丝心）按存档字段判定。
 
 ## 反馈与讨论
 
-- **Bug 报告**：到 [Issues](../../issues) 新建 Bug Report，请附上工具版本号（如 `v0.1.0-beta.2`）、浏览器与版本、操作系统和复现步骤。
+- **Bug 报告**：到 [Issues](../../issues) 新建 Bug Report，请附上工具版本号（如 `v0.1.0-beta.3`）、浏览器与版本、操作系统和复现步骤。
 - **需求与讨论**：到 [Discussions](../../discussions) 发帖。
 - ⚠️ **请不要在 Issue / Discussions 中上传 `user1.dat`、`shared.dat` 等个人存档文件**，也不要贴包含个人信息的存档路径截图。
 
@@ -99,7 +102,7 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 <summary>双击 HTML 是空白页 / 图标和地图不显示？</summary>
 
 - 确认是用桌面版 Chrome / Edge 打开，并且是**解压后**双击，而不是在压缩包里直接点。
-- 确认 `map_tiles/`、`boss_icons/`、`collect_icons/`、`equip_icons/`、`collectable_locations.json` 和 `silksong-tracker.html` 在同一目录。
+- 确认 `map_tiles/`、`boss_icons/`、`collect_icons/`、`equip_icons/`、`upgrade_icons/`、`collectable_locations.json` 和 `silksong-tracker.html` 在同一目录。
 - 若是通过聊天软件收到的 HTML，文件可能被二次改写，请重新从 Releases 下载。
 </details>
 
@@ -128,6 +131,12 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 点右上角的「中 / EN」按钮即可切换，默认简体中文；也可以在地址后面加 `?lang=en` 直接以英文打开。选择会保存在浏览器本地（`localStorage`）。
 </details>
 
+<details>
+<summary>为什么强化里有些条目显示「未确认」？</summary>
+
+商店购买的面具碎片 / 丝线轴与穆什卡赠予的丝心，在存档里没有逐项标记，工具无法判断是否已经拿到，因此显示「未确认」；拾取点与丝心（按对应 Boss 是否击败）可以直接判定，会显示「已获得 / 未获得」。
+</details>
+
 ## 仓库结构
 
 ```
@@ -138,6 +147,7 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 ├── boss_icons/                    Boss 图标
 ├── collect_icons/                 收集物图标
 ├── equip_icons/                   可装备图标
+├── upgrade_icons/                 强化图标（织针 5 级 + 面具碎片 + 丝线轴碎片 + 丝心）
 ├── docs/
 │   ├── 使用说明.md                面向玩家的完整说明（中文，会打进分发包）
 │   ├── 使用说明.en.md             英文版说明（会打进分发包）
@@ -153,15 +163,15 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 
 `.github/workflows/release.yml` 会在以下情况运行：
 
-- 推送形如 `v*` 的标签（例如 `git tag v0.1.0-beta.2 && git push origin v0.1.0-beta.2`）；
-- 在 Actions 页面手动运行 `workflow_dispatch`，填写标签（如 `v0.1.0-beta.3`）。
+- 推送形如 `v*` 的标签（例如 `git tag v0.1.0-beta.3 && git push origin v0.1.0-beta.3`）；
+- 在 Actions 页面手动运行 `workflow_dispatch`，填写标签（如 `v0.1.0-beta.4`）。
 
-流程会自动执行 `scripts/build-release.py`，上传构建产物，并创建 GitHub Release，附上 `silksong-progress-tracker.zip` 与 `SHA256SUMS.txt`。标签中带有 `-`（如 `-beta.2`）时自动标为 **Pre-release**。
+流程会自动执行 `scripts/build-release.py`，上传构建产物，并创建 GitHub Release，附上 `silksong-progress-tracker.zip` 与 `SHA256SUMS.txt`。标签中带有 `-`（如 `-beta.3`）时自动标为 **Pre-release**。
 
 本地构建（需要 Python 3，无第三方依赖）：
 
 ```bash
-python scripts/build-release.py v0.1.0-beta.2
+python scripts/build-release.py v0.1.0-beta.3
 ```
 
 输出在 `dist/`：分发包目录、`silksong-progress-tracker.zip`、`SHA256SUMS.txt`、`RELEASE_NOTES.md`。打包使用固定时间戳；不同 Python/zlib 版本的压缩字节可能略有差异，请以对应 Release 附带的 `SHA256SUMS.txt` 为准。
