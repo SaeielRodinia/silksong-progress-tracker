@@ -169,3 +169,21 @@ Output goes to `dist/`: package folder, `silksong-progress-tracker.zip`, `SHA256
 - **Use at your own risk**: This tool is provided "as is", without warranties of any kind regarding accuracy, completeness or fitness for a purpose. It only reads your save and never modifies it, but back up `user1.dat` before importing anyway. The author is not liable for any direct or indirect loss arising from using or being unable to use this tool.
 - This is an unofficial fan-made tool, not affiliated with Team Cherry. *Hollow Knight: Silksong* and related names and image assets belong to their respective rights holders.
 - The repository contains only the tracker code and runtime assets; it does not include the game, decompiled code or personal save files.
+
+---
+
+<a id="support"></a>
+
+## Support
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Buy%20the%20big%20fish%20a%20meal-WeChat%20Pay-07C160?style=for-the-badge&logo=wechat&logoColor=white" alt="Buy the big fish a meal">
+</p>
+
+If this tool has been useful to you, you are welcome to **buy the hard-working big fish a meal**. Tips are completely voluntary and do not affect any features or updates.
+
+<p align="center">
+  <img src="docs/assets/wechat-support.png" alt="WeChat Pay QR code: buy the big fish a meal" width="320">
+</p>
+
+<p align="center">Scan with WeChat to send a tip. Thank you for your support!</p>

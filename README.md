@@ -167,3 +167,21 @@ python scripts/build-release.py v0.1.0-beta.1
 - **使用风险自担**：本工具按“现状”提供，不对准确性、完整性或适用性作任何明示或暗示的担保。工具只读取你的存档、不会改写，但导入前仍建议自行备份 `user1.dat`；因使用或无法使用本工具产生的任何直接或间接损失，作者不承担责任。
 - 本项目为玩家自制的**非官方工具**，与 Team Cherry 无关。《空洞骑士：丝之歌》及相关名称、图像素材版权归其权利人所有。
 - 仓库仅包含跟踪器代码与运行所需资源，不包含游戏本体、反编译代码或个人存档。
+
+---
+
+<a id="support"></a>
+
+## 支持
+
+<p align="center">
+  <img src="https://img.shields.io/badge/%E8%AF%B7%E5%B7%A5%E4%BD%9C%E7%9A%84%E5%A4%A7%E8%82%A5%E9%B1%BC%E5%90%83%E9%A5%AD-%E5%BE%AE%E4%BF%A1%E6%89%AB%E4%B8%80%E6%89%AB-07C160?style=for-the-badge&logo=wechat&logoColor=white" alt="请工作的大肥鱼吃饭">
+</p>
+
+如果这个工具帮到了你，欢迎**请工作的大肥鱼吃饭**。打赏完全自愿，不影响任何功能与更新。
+
+<p align="center">
+  <img src="docs/assets/wechat-support.png" alt="微信收款码：请工作的大肥鱼吃饭" width="320">
+</p>
+
+<p align="center">微信扫一扫，请工作的大肥鱼吃顿好的。谢谢你的支持！</p>
