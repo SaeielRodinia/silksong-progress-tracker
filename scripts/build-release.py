@@ -39,6 +39,7 @@ DIRS = [
     "equip_icons",
 ]
 GUIDE = ROOT / "docs" / "使用说明.md"
+GUIDE_EN = ROOT / "docs" / "使用说明.en.md"
 
 # 固定 zip 内时间戳，保证同一份内容多次构建得到相同 SHA-256
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
@@ -95,6 +96,9 @@ def build_package_dir() -> Path:
     for d in DIRS:
         shutil.copytree(ROOT / d, pkg / d)
     shutil.copy2(GUIDE, pkg / "使用说明.md")
+    guide_en = GUIDE_EN if GUIDE_EN.exists() else None
+    if guide_en is not None:
+        shutil.copy2(guide_en, pkg / "使用说明.en.md")
     return pkg
 
 

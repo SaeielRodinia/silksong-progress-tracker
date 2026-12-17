@@ -1,5 +1,7 @@
 # 丝之歌进度跟踪器
 
+**简体中文** | [English](README.en.md)
+
 **在浏览器里离线查看《空洞骑士：丝之歌》存档进度的本地网页工具。** 导入 `user1.dat`，就能看到 Boss、任务、收集物与可装备的完整进度 —— 不用安装、不用联网、不上传任何数据。
 
 ![status](https://img.shields.io/badge/status-beta-orange)
@@ -130,7 +132,8 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 ├── collect_icons/                 收集物图标
 ├── equip_icons/                   可装备图标
 ├── docs/
-│   ├── 使用说明.md                面向玩家的完整说明（会打进分发包）
+│   ├── 使用说明.md                面向玩家的完整说明（中文，会打进分发包）
+│   ├── 使用说明.en.md             英文版说明（会打进分发包）
 │   └── RELEASE_NOTES_TEMPLATE.md  Release 说明模板
 ├── scripts/build-release.py       发布打包脚本（零第三方依赖）
 ├── .github/workflows/release.yml  推 v* 标签或手动触发时自动打包并创建 Release
