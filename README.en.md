@@ -3,14 +3,14 @@
 **A local, single-page web tool that shows your *Hollow Knight: Silksong* save progress in the browser.** Import `user1.dat` and see your bosses, quests, collectibles and equipment at a glance — no install, no network, no uploads.
 
 ![status](https://img.shields.io/badge/status-beta-orange)
-![version](https://img.shields.io/badge/version-v0.1.0--beta.1-blue)
+![version](https://img.shields.io/badge/version-v0.1.0--beta.2-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **This is a beta (Pre-release) build**: features and data are still being verified. Bug reports and suggestions are welcome via Issues.
 
 **English** | [简体中文](README.md)
 
-> Note: the tool interface is currently in **Simplified Chinese** only. An English UI is not included in this release.
+> Note: the tool interface supports **Simplified Chinese (default) and English**. Switch with the 「中 / EN」 toggle at the top right, or open the page with `?lang=en`; your choice is remembered in `localStorage`.
 
 ## What it helps you do
 
@@ -29,6 +29,7 @@
 | **Equipment** | Crests, red / blue / yellow tools, silk skills, tool pouch and crafting kit: what you have and how to get the rest |
 | **Map** | Full map with 41 region labels, zoomable, and room-level focus from collectible sources |
 | **Two modes** | Default "No Spoiler" (hides the boss total; shows only the next main boss and optional bosses unlocked for the current act); switch to "Spoiler" to see everything |
+| **Bilingual UI** | Simplified Chinese by default; switch to English with the 「中 / EN」 toggle at the top right, or open with `?lang=en` (remembered in `localStorage`) |
 
 ## Download & Usage
 
@@ -36,7 +37,7 @@
 2. Unzip it and double-click `silksong-tracker.html` (open it in a modern desktop browser such as Chrome or Edge).
 3. Import your save `user1.dat`:
    - drag and drop the file anywhere on the page, or
-   - click **「导入存档」** (Import save) at the top right and pick the file.
+   - click **Import Save** (「导入存档」 in Chinese mode) at the top right and pick the file.
 4. Default save location on Windows:
    `C:\Users\<username>\AppData\LocalLow\Team Cherry\Hollow Knight Silksong\<numeric-ID>\user1.dat`
    - Quick way: press `Win+R`, paste `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong`, hit Enter, open the numeric folder (pick the most recently modified one if there are several), then select `user1.dat`.
@@ -90,7 +91,7 @@ If the hash does not match, the file was modified or the download is incomplete 
 
 ## Feedback & Discussion
 
-- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.1`), browser and version, OS, and reproduction steps.
+- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.2`), browser and version, OS, and reproduction steps.
 - **Ideas & discussion**: post in [Discussions](../../discussions).
 - ⚠️ **Never upload `user1.dat`, `shared.dat` or other personal save files** to Issues / Discussions, and do not post screenshots containing personal paths.
 
@@ -123,6 +124,12 @@ No. Nothing is uploaded, the save file is not modified, and the tool does not co
 That's the default "No Spoiler" mode: it shows the next main boss and what is already unlocked for the current act. Switch to "Spoiler" mode for the full list.
 </details>
 
+<details>
+<summary>How do I switch the interface to English?</summary>
+
+Use the 「中 / EN」 toggle at the top right (Simplified Chinese is the default), or append `?lang=en` to the page URL. Your choice is remembered in `localStorage`.
+</details>
+
 ## Repository Layout
 
 ```
@@ -148,15 +155,15 @@ That's the default "No Spoiler" mode: it shows the next main boss and what is al
 
 `.github/workflows/release.yml` runs when:
 
-- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.1 && git push origin v0.1.0-beta.1`), or
-- `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.2`).
+- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.2 && git push origin v0.1.0-beta.2`), or
+- `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.3`).
 
-It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.1`) are automatically marked **Pre-release**.
+It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.2`) are automatically marked **Pre-release**.
 
 Local build (Python 3, no third-party dependencies):
 
 ```bash
-python scripts/build-release.py v0.1.0-beta.1
+python scripts/build-release.py v0.1.0-beta.2
 ```
 
 Output goes to `dist/`: package folder, `silksong-progress-tracker.zip`, `SHA256SUMS.txt`, `RELEASE_NOTES.md`. Packaging uses fixed timestamps; compressed bytes may differ slightly across Python/zlib versions, so always verify against the `SHA256SUMS.txt` attached to the matching Release.

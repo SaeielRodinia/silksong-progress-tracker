@@ -347,33 +347,50 @@
   .sb-label { font-size: 12px; color: var(--muted); }
   .sb-value { font-size: 17px; font-weight: 700; }
   .sb-value small { font-size: 12px; color: var(--muted); font-weight: 400; }
+  /* ===== 语言切换 & 英文排版 ===== */
+  .lang-group .mode-btn { padding: 6px 9px; font-size: 12px; min-width: 34px; }
+  html[lang="en"] .topbar .sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 470px; }
+  html[lang="en"] .status-note { max-width: 210px; }
+  html[lang="en"] #statBar .sb-item:last-child { min-width: 260px !important; }
+  html[lang="en"] .sidebar { width: 204px; }
+  html[lang="en"] .qjump { white-space: normal; text-align: left; }
+  html[lang="en"] .qd-k { flex: 0 0 64px; }
+  html[lang="en"] .eg-kind { width: 86px; }
+  html[lang="en"] .map-label .ml-zh { font-size: 23px; letter-spacing: 1.2px; font-family: Georgia, "Times New Roman", serif; }
+  html[lang="en"] .map-label.panel .ml-zh { font-size: 21px; letter-spacing: .8px; }
+  html[lang="en"] .map-canvas.lbl-dense .ml-zh { font-size: 18px; letter-spacing: 0; }
+  @media (max-width: 1280px) { html[lang="en"] .topbar .sub { display: none; } }
 </style>
 </head>
 <body>
   <div class="topbar">
-    <span class="logo">丝之歌进度跟踪器</span>
-    <span class="sub">拖入存档 · 查看未收集物品 · 点来源定位地图</span>
+    <span class="logo" data-i18n="logo">丝之歌进度跟踪器</span>
+    <span class="sub" data-i18n="sub">拖入存档 · 查看未收集物品 · 点来源定位地图</span>
     <div class="spacer"></div>
     <div class="mode-group" id="modeGroup">
-      <button class="mode-btn active" id="btnNoSpoiler">非剧透</button>
-      <button class="mode-btn" id="btnSpoiler">剧透</button>
+      <button class="mode-btn active" id="btnNoSpoiler" data-i18n="noSpoiler">非剧透</button>
+      <button class="mode-btn" id="btnSpoiler" data-i18n="spoiler">剧透</button>
     </div>
-    <button class="btn primary" id="btnImport">导入存档</button>
+    <div class="mode-group lang-group" id="langGroup">
+      <button class="mode-btn active" id="btnLangZh" title="简体中文">中</button>
+      <button class="mode-btn" id="btnLangEn" title="English">EN</button>
+    </div>
+    <button class="btn primary" id="btnImport" data-i18n="importSave">导入存档</button>
     <input type="file" id="fileInput" accept=".dat" class="hidden">
     <span class="status-note" id="statusNote"></span>
   </div>
 
   <div class="breadcrumb" id="breadcrumb">
-    <span class="crumb current" id="crumbList">未收集物</span>
+    <span class="crumb current" id="crumbList" data-i18n="uncollected">未收集物</span>
   </div>
 
   <div class="stat-bar" id="statBar" style="display:none">
-    <div class="sb-item"><span class="sb-label">总收集物</span><span class="sb-value" id="sbTotal">0</span></div>
-    <div class="sb-item"><span class="sb-label">已拥有</span><span class="sb-value" id="sbHave" style="color:var(--green)">0</span></div>
-    <div class="sb-item"><span class="sb-label">见过未拿</span><span class="sb-value" id="sbSeen" style="color:var(--amber)">0</span></div>
-    <div class="sb-item"><span class="sb-label">未见过</span><span class="sb-value" id="sbUnseen" style="color:var(--red)">0</span></div>
+    <div class="sb-item"><span class="sb-label" data-i18n="totalItems">总收集物</span><span class="sb-value" id="sbTotal">0</span></div>
+    <div class="sb-item"><span class="sb-label" data-i18n="owned">已拥有</span><span class="sb-value" id="sbHave" style="color:var(--green)">0</span></div>
+    <div class="sb-item"><span class="sb-label" data-i18n="seenNotTaken">见过未拿</span><span class="sb-value" id="sbSeen" style="color:var(--amber)">0</span></div>
+    <div class="sb-item"><span class="sb-label" data-i18n="notSeen">未见过</span><span class="sb-value" id="sbUnseen" style="color:var(--red)">0</span></div>
     <div class="sb-item" style="flex:1;min-width:160px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>收集进度</span><span id="sbPct">0%</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span data-i18n="progress">收集进度</span><span id="sbPct">0%</span></div>
       <div class="progress-wrap" style="margin-top:4px"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
     </div>
   </div>
@@ -381,35 +398,35 @@
   <div class="main">
     <!-- 侧边栏：快捷跳转 -->
     <div class="sidebar" id="sidebar">
-      <div class="side-title">快捷跳转</div>
+      <div class="side-title" data-i18n="quickJump">快捷跳转</div>
       <div class="side-btn active" data-section="boss">
-        <span class="sb-ico">⚔️</span><span>Boss 进度</span><span class="sb-count" id="sbBossCount"></span>
+        <span class="sb-ico">⚔️</span><span data-i18n="bossNav">Boss 进度</span><span class="sb-count" id="sbBossCount"></span>
       </div>
       <div class="side-btn" data-section="quest">
-        <span class="sb-ico">📋</span><span>任务</span><span class="sb-count" id="sbQuestCount"></span>
+        <span class="sb-ico">📋</span><span data-i18n="questNav">任务</span><span class="sb-count" id="sbQuestCount"></span>
       </div>
       <div class="side-btn" data-section="collect">
-        <span class="sb-ico">🧭</span><span>收集物</span><span class="sb-count" id="sbCollectCount"></span>
+        <span class="sb-ico">🧭</span><span data-i18n="collectNav">收集物</span><span class="sb-count" id="sbCollectCount"></span>
       </div>
       <div class="side-btn" data-section="equip">
-        <span class="sb-ico">⚙️</span><span>可装备</span><span class="sb-count" id="sbEquipCount"></span>
+        <span class="sb-ico">⚙️</span><span data-i18n="equipNav">可装备</span><span class="sb-count" id="sbEquipCount"></span>
       </div>
     </div>
 
     <!-- 视图1：栏目内容列表 -->
     <div class="list-view" id="listView">
       <div class="empty-state" id="listEmpty">
-        <div class="es-title">尚未导入存档</div>
-        <div class="es-sub">导入丝之歌存档 <code>user1.dat</code>，即可查看 Boss、任务与收集物进度</div>
+        <div class="es-title" data-i18n="noSaveTitle">尚未导入存档</div>
+        <div class="es-sub" data-i18n="noSaveSub">导入丝之歌存档 <code>user1.dat</code>，即可查看 Boss、任务与收集物进度</div>
         <div class="save-guide">
-          <div class="sg-row"><span class="sg-step">方式一</span><span>把存档文件 <code>user1.dat</code> 直接<b>拖进本页面</b>，拖到窗口任意位置后松开鼠标即可。</span></div>
-          <div class="sg-row"><span class="sg-step">方式二</span><span>点击右上角 <b>「导入存档」</b>，在文件选择窗口里找到并选中 <code>user1.dat</code>。</span></div>
+          <div class="sg-row"><span class="sg-step" data-i18n="opt1Label">方式一</span><span data-i18n="opt1Text">把存档文件 <code>user1.dat</code> 直接<b>拖进本页面</b>，拖到窗口任意位置后松开鼠标即可。</span></div>
+          <div class="sg-row"><span class="sg-step" data-i18n="opt2Label">方式二</span><span data-i18n="opt2Text">点击右上角 <b>「导入存档」</b>，在文件选择窗口里找到并选中 <code>user1.dat</code>。</span></div>
           <div class="sg-loc">
-            <div class="sg-loc-title">存档的具体位置（Windows）</div>
-            <code class="sg-path" id="savePathWin">C:\Users\&lt;用户名&gt;\AppData\LocalLow\Team Cherry\Hollow Knight Silksong\&lt;数字ID&gt;\user1.dat</code>
-            <div class="sg-tip">最快的找法：按 <kbd>Win</kbd>+<kbd>R</kbd> 打开「运行」，粘贴下面这行并回车：<br><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong</code><br>回车后进入以数字命名的文件夹（Steam 用户 ID，有多个时选<b>修改时间最新</b>的那个），里面的 <code>user1.dat</code> 就是主存档（同目录的 <code>shared.dat</code> 是共享数据，不用选）。<br>提示：<code>AppData</code> 在资源管理器里默认是隐藏文件夹，直接在窗口顶部地址栏粘贴路径即可打开。</div>
+            <div class="sg-loc-title" data-i18n="saveLocTitle">存档的具体位置（Windows）</div>
+            <code class="sg-path" id="savePathWin" data-i18n="savePathWin">C:\Users\&lt;用户名&gt;\AppData\LocalLow\Team Cherry\Hollow Knight Silksong\&lt;数字ID&gt;\user1.dat</code>
+            <div class="sg-tip" data-i18n="saveTip">最快的找法：按 <kbd>Win</kbd>+<kbd>R</kbd> 打开「运行」，粘贴下面这行并回车：<br><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong</code><br>回车后进入以数字命名的文件夹（Steam 用户 ID，有多个时选<b>修改时间最新</b>的那个），里面的 <code>user1.dat</code> 就是主存档（同目录的 <code>shared.dat</code> 是共享数据，不用选）。<br>提示：<code>AppData</code> 在资源管理器里默认是隐藏文件夹，直接在窗口顶部地址栏粘贴路径即可打开。</div>
           </div>
-          <div class="sg-alt">macOS：<code>~/Library/Application Support/Team Cherry/Hollow Knight Silksong/&lt;数字ID&gt;/user1.dat</code>（访达按 <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> 粘贴路径前往）。存档仅在本机浏览器内解密，不会上传。</div>
+          <div class="sg-alt" data-i18n="saveAlt">macOS：<code>~/Library/Application Support/Team Cherry/Hollow Knight Silksong/&lt;数字ID&gt;/user1.dat</code>（访达按 <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> 粘贴路径前往）。存档仅在本机浏览器内解密，不会上传。</div>
         </div>
       </div>
       <div id="listContent" class="hidden"></div>
@@ -421,20 +438,20 @@
     <!-- 视图3：地图 -->
     <div class="map-view hidden" id="mapView">
       <div class="map-canvas" id="mapCanvas"></div>
-      <button class="btn map-back" id="btnMapBack">← 返回来源</button>
+      <button class="btn map-back" id="btnMapBack" data-i18n="mapBack">← 返回来源</button>
       <div class="map-hint" id="mapHint"></div>
       <div class="map-controls">
-        <button class="ctrl" id="zoomIn" title="放大">+</button>
-        <button class="ctrl" id="zoomOut" title="缩小">−</button>
-        <button class="ctrl" id="zoomFit" title="复位">⤢</button>
+        <button class="ctrl" id="zoomIn" title="放大" data-i18n="zoomIn" data-i18n-attr="title">+</button>
+        <button class="ctrl" id="zoomOut" title="缩小" data-i18n="zoomOut" data-i18n-attr="title">−</button>
+        <button class="ctrl" id="zoomFit" title="复位" data-i18n="zoomFit" data-i18n-attr="title">⤢</button>
       </div>
     </div>
   </div>
 
   <div class="drop-overlay" id="dropOverlay">
     <div class="do-box">
-      <div class="do-title">松开鼠标导入存档</div>
-      <div class="do-sub">支持 user1.dat · 仅在本机浏览器内解密，不会上传</div>
+      <div class="do-title" data-i18n="dropTitle">松开鼠标导入存档</div>
+      <div class="do-sub" data-i18n="dropSub">支持 user1.dat · 仅在本机浏览器内解密，不会上传</div>
     </div>
   </div>
 
@@ -482,10 +499,10 @@ function base64ToBytes(b64){const bin=atob(b64),bytes=new Uint8Array(bin.length)
 async function decryptSave(fileBuffer){
   const data=new Uint8Array(fileBuffer);
   const b64Bytes=extractStringFromBinaryFormatter(data);
-  if(!b64Bytes)throw new Error("未找到加密数据");
+  if(!b64Bytes)throw new Error(L("未找到加密数据","No encrypted data found"));
   const b64=new TextDecoder().decode(b64Bytes);
   const encrypted=base64ToBytes(b64);
-  if(encrypted.length%16!==0)throw new Error("密文长度异常");
+  if(encrypted.length%16!==0)throw new Error(L("密文长度异常","Invalid encrypted data length"));
   const plainBytes=aesEcbDecrypt(KEY_BYTES,encrypted);
   const pad=plainBytes[plainBytes.length-1];let len=plainBytes.length;
   if(pad>=1&&pad<=16)len-=pad;
@@ -1194,6 +1211,84 @@ const QUEST_NAME_MAP = {
  }
 };
 
+// ============ 英文本地化（显示层：界面文案 / 名称 / 长文本；内部键与存档字段保持不变）============
+const I18N_STATIC = {"logo": ["丝之歌进度跟踪器", "Silksong Progress Tracker"], "sub": ["拖入存档 · 查看未收集物品 · 点来源定位地图", "Drop your save · See what you're missing · Click a source to locate it on the map"], "noSpoiler": ["非剧透", "No Spoiler"], "spoiler": ["剧透", "Spoiler"], "importSave": ["导入存档", "Import Save"], "uncollected": ["未收集物", "Uncollected"], "totalItems": ["总收集物", "Total"], "owned": ["已拥有", "Owned"], "seenNotTaken": ["见过未拿", "Seen, not taken"], "notSeen": ["未见过", "Not seen"], "progress": ["收集进度", "Collection progress"], "quickJump": ["快捷跳转", "Quick Jump"], "bossNav": ["Boss 进度", "Boss Progress"], "questNav": ["任务", "Quests"], "collectNav": ["收集物", "Collectibles"], "equipNav": ["可装备", "Equipment"], "noSaveTitle": ["尚未导入存档", "No save loaded yet"], "noSaveSub": ["导入丝之歌存档 <code>user1.dat<\/code>，即可查看 Boss、任务与收集物进度", "Import your Silksong save <code>user1.dat<\/code> to see your Boss, Quest and Collectible progress."], "opt1Label": ["方式一", "Option 1"], "opt1Text": ["把存档文件 <code>user1.dat<\/code> 直接<b>拖进本页面<\/b>，拖到窗口任意位置后松开鼠标即可。", "Drag <code>user1.dat<\/code> straight <b>into this page<\/b> — drop it anywhere in the window."], "opt2Label": ["方式二", "Option 2"], "opt2Text": ["点击右上角 <b>「导入存档」<\/b>，在文件选择窗口里找到并选中 <code>user1.dat<\/code>。", "Click <b>Import Save<\/b> at the top right, then pick <code>user1.dat<\/code> in the file dialog."], "saveLocTitle": ["存档的具体位置（Windows）", "Where to find your save (Windows)"], "savePathWin": ["C:\\Users\\&lt;用户名&gt;\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\\&lt;数字ID&gt;\\user1.dat", "C:\\Users\\&lt;username&gt;\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\\&lt;SteamID&gt;\\user1.dat"], "saveTip": ["最快的找法：按 <kbd>Win<\/kbd>+<kbd>R<\/kbd> 打开「运行」，粘贴下面这行并回车：<br><code>%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong<\/code><br>回车后进入以数字命名的文件夹（Steam 用户 ID，有多个时选<b>修改时间最新<\/b>的那个），里面的 <code>user1.dat<\/code> 就是主存档（同目录的 <code>shared.dat<\/code> 是共享数据，不用选）。<br>提示：<code>AppData<\/code> 在资源管理器里默认是隐藏文件夹，直接在窗口顶部地址栏粘贴路径即可打开。", "Fastest way: press <kbd>Win<\/kbd>+<kbd>R<\/kbd> to open Run, paste the line below and press Enter:<br><code>%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong<\/code><br>Then open the folder named with digits (your Steam user ID — if there are several, pick the <b>most recently modified<\/b> one). The <code>user1.dat<\/code> inside is your main save (<code>shared.dat<\/code> in the same folder is shared data — you don't need it).<br>Tip: <code>AppData<\/code> is hidden by default in File Explorer; just paste the path into the address bar."], "saveAlt": ["macOS：<code>~/Library/Application Support/Team Cherry/Hollow Knight Silksong/&lt;数字ID&gt;/user1.dat<\/code>（访达按 <kbd>⌘<\/kbd>+<kbd>Shift<\/kbd>+<kbd>G<\/kbd> 粘贴路径前往）。存档仅在本机浏览器内解密，不会上传。", "macOS: <code>~/Library/Application Support/Team Cherry/Hollow Knight Silksong/&lt;SteamID&gt;/user1.dat<\/code> (in Finder press <kbd>⌘<\/kbd>+<kbd>Shift<\/kbd>+<kbd>G<\/kbd> and paste the path). Saves are decrypted locally in your browser and are never uploaded."], "mapBack": ["← 返回来源", "← Back to source"], "zoomIn": ["放大", "Zoom in"], "zoomOut": ["缩小", "Zoom out"], "zoomFit": ["复位", "Reset view"], "dropTitle": ["松开鼠标导入存档", "Release to import your save"], "dropSub": ["支持 user1.dat · 仅在本机浏览器内解密，不会上传", "Accepts user1.dat · Decrypted locally in your browser · Never uploaded"]};
+const BOSS_DESC_EN = {"defeatedMossMother": "Moss Mother is the first boss in Hollow Knight: Silksong. A fully grown Mossmir, she has a fully developed stinger and a hardened hide.", "defeatedBellBeast": "The Bell Beast is a main boss and NPC in Hollow Knight: Silksong. She is a huge hardbone bug that lives within the Bellways of Pharloom; once freed and defeated, she can be used as transport across the kingdom.", "defeatedLace1": "Lace is a recurring NPC and boss in Hollow Knight: Silksong. This deadly fencer wields a gilded needle, and her life was spun entirely from her mother's Silk. She fights Hornet twice, in Deep Docks and the Cradle, to stop her from reaching the top of the Citadel.", "defeatedSongGolem": "Fourth Chorus is a boss in Hollow Knight: Silksong. The towering automaton built by the Citadel reactivates when Hornet obtains the Drifter's Cloak and attacks her.", "defeatedVampireGnatBoss": "Moorwing is a boss in Hollow Knight: Silksong. A giant winged mite-beast, it blocks the entrance to Bellhart from Greymoor. If it is still alive in Act 2, it moves near the Bellway station in Greymoor.", "defeatedSplinterQueen": "Sister Splinter is a boss in Hollow Knight: Silksong. Defeating her opens the way to the Cling Grip ability at the north end of Shellwood.", "defeatedBlackWidow": "Widow is a main boss in Hollow Knight: Silksong. Defeating her grants the Needolin and completes the objective SAVE: The Threadspun Town.", "defeatedBoneFlyerGiant": "The Savage Beastfly is a boss in Hollow Knight: Silksong. An enraged adult Beastfly with a heavy body and a hard shell mask. Two are encountered on Hornet's journey through Pharloom: one in the Chapel of the Beast and one in Far Fields.", "defeatedMossEvolver": "Moss Mother is the first boss in Hollow Knight: Silksong. A fully grown Mossmir, she has a fully developed stinger and a hardened hide.", "defeatedCoralDrillers": "The Great Conchflies are a dual boss in Hollow Knight: Silksong. The pair guards the path to the Pinstress's hut and the Sands of Karak.", "defeatedLastJudge": "The Last Judge is a main boss in Hollow Knight: Silksong, found in the Blasted Steps. They guard a passage into the Grand Gate and are one of two optional final bosses of Act 1 (the other being Phantom).", "defeatedPhantom": "Phantom is a boss in Hollow Knight: Silksong, found at the Exhaust Organ. It guards a path into the Underworks and is one of two optional final bosses of Act 1 (the other being the Last Judge).", "skullKingDefeated": "Skull Tyrant is a boss in Hollow Knight: Silksong. A rare giant Skull Scuttler, it is the objective of the Wish The Terrible Tyrant; after that Wish is completed, another Skull Tyrant may ambush Bone Bottom.", "defeatedCogworkDancers": "The Cogwork Dancers are a main boss in Hollow Knight: Silksong. Twin automaton dancers, they serve as the final trial for those who wish to reach the peak of Pharloom.", "defeatedSongChevalierBoss": "The Second Sentinel is an NPC and boss in Hollow Knight: Silksong. Once tasked with defending the Citadel's pilgrims, it is sealed away after its Cogheart is taken; it can be reactivated once the Cogheart is restored. Defeating it is the objective of the Wish Final Audience, which rewards Reserve Bind.", "defeatedTrobbio": "Trobbio is a boss in Hollow Knight: Silksong. Defeating him opens the way to the Administrator's Melody. In Act 3 he returns as the more tormented Tormented Trobbio.", "defeatedFirstWeaver": "The First Sinner is a boss in Hollow Knight: Silksong. An ancient Weaver condemned and imprisoned in the Slab, defeating her lets Hornet bind her and her skill Rune Rage.", "defeatedBroodMother": "The Broodmother is a boss in Hollow Knight: Silksong. Defeating her is the objective of the Wish The Wailing Mother.", "defeatedDockForemen": "Forebrothers Signis & Gron are a pair of bosses in Hollow Knight: Silksong. They oversee all labourers in Deep Docks and guard the way to the key item needed to complete SEEK: The Dark Below.", "defeatedWispPyreEffigy": "Father of the Flame is a boss in Hollow Knight: Silksong. Defeating it rewards the Wispfire Lantern tool.", "defeatedRoachkeeperChef": "Disgraced Chef Lugoli is a boss in Hollow Knight: Silksong. Once an honoured chef of the Citadel, it now holds the Pickled Muckmaggot needed for the Wish Great Taste of Pharloom.", "defeatedSwampShaman": "Groal the Great is a boss in Hollow Knight: Silksong. Leader of the Stilkin tribe, it guards Seeker's Soul, which is required to complete the Wish Silk and Soul.", "defeatedCoralDrillerSolo": "The Raging Conchfly is a main boss in Hollow Knight: Silksong. The sole enraged Great Conchfly to survive the first battle, it now blocks the path to the Coral Tower.", "defeatedZapCoreEnemy": "Voltvyrm is a hidden boss in Hollow Knight: Silksong. Defeating it grants the blue tool Volt Filament.", "defeatedLaceTower": "Lace is a recurring NPC and boss in Hollow Knight: Silksong. This deadly fencer wields a gilded needle, and her life was spun entirely from her mother's Silk. She fights Hornet twice, in Deep Docks and the Cradle, to stop her from reaching the top of the Citadel.", "encounteredSilk": "Grand Mother Silk is the final boss of Act 2 in Hollow Knight: Silksong, and a central figure in Hornet's journey and the story of Pharloom.", "defeatedTormentedTrobbio": "Tormented Trobbio is a boss in Hollow Knight: Silksong. A later, anguish-ridden form of Trobbio, defeating him is the objective of the Wish Pain, Anguish and Misery.", "defeatedCrowCourt": "The Crawfather is an optional boss in Hollow Knight: Silksong. As the judge of the Court of Craws in Greymoor, defeating him rewards a memory of the craws.", "defeatedWhiteCloverstag": "Palestag is a boss in Hollow Knight: Silksong, said to be the ancestor of all Cloverstags in Verdania.", "defeatedCloverDancers": "The Clover Dancers are a hidden boss in Hollow Knight: Silksong. Phantasms born from the memory of the Green Prince and his late partner, they are found in their castle in Lost Verdania. Defeating them grants the Conjoined Heart, which can substitute for any Old Heart in SEEK: The Old Hearts.", "defeatedGreyWarrior": "The Watcher at the Edge is a hidden boss in Hollow Knight: Silksong. Defeating them grants the Grey Memento.", "defeatedCoralKing": "Crust King Khann is a main boss in Hollow Knight: Silksong. Inside the Coral Tower in the Sands of Karak, Hornet enters a memory of the ancient Coral Tower and fights him at its summit. Defeating him grants one of the three Old Hearts needed for SEEK: The Old Hearts.", "defeatedSeth": "Shrine Guardian Seth is a wandering NPC and boss in Hollow Knight: Silksong. He guards Nyleth's shrine and fights anyone who tries to enter. After his defeat he loses most of his memories and begins wandering Pharloom.", "defeatedAntQueen": "Skarrsinger Karmelita is an NPC and main boss in Hollow Knight: Silksong. Defeating her within her memory grants one of the three Old Hearts needed for SEEK: The Old Hearts.", "defeatedBoneFlyerGiantGolemScene": "The Savage Beastfly is a boss in Hollow Knight: Silksong. An enraged adult Beastfly with a heavy body and a hard shell mask. Two are encountered on Hornet's journey through Pharloom: one in the Chapel of the Beast and one in Far Fields.", "EncounteredLostLace": "Lost Lace is the final boss of Act 3 in Hollow Knight: Silksong. She is a Void-possessed form of Lace.", "defeatedKelpPirateCrew": "Captain Blueblood is a boss in the Sea of Sorrow. A fallen noble of the Zyke family, he united the scourers under his banner as the Bluebloods and now terrorises the Undersea's residents.", "defeatedBlueAngel": "Plasmidia is a boss in Hollow Knight: Silksong. Cursed by Plasmium into an undying creature, she lurks in the deepest reaches of the Undersea. Defeating her rewards the Deep Pearl."};
+const EN = {"bossRegion": {"低语书库": "Whispering Vaults", "兽之礼拜堂": "Chapel of the Beast", "卡拉克沙": "Sands of Karak", "悲恸之海": "Sea of Sorrow", "排气管风琴": "Exhaust Organ", "摇篮": "The Cradle", "摇篮圣所": "The Cradle", "机枢核心": "Cogwork Core", "深坞": "Deep Docks", "深渊": "The Abyss", "火灵竹林": "Wisp Thicket", "灰沼": "Greymoor", "甲木林": "Shellwood", "罪石牢狱": "The Slab", "罪途": "Sinner's Road", "翠绿地": "Verdania", "腐汁泽": "Bilewater", "苔藓石窟": "Moss Grotto", "蚀阶": "Blasted Steps", "远野": "Far Fields", "钟心镇": "Bellhart", "阿特拉织巢": "Weavenest Atla", "髓骨洞窟": "The Marrow", "高庭": "High Halls"}, "room": {"低语书库": "Whispering Vaults", "其他区域": "Other areas", "圣堡 · 圣咏殿": "The Citadel · Choral Chambers", "圣堡工厂": "Underworks", "圣堡管道": "Citadel Pipes", "室内房间": "Interior room", "忆廊": "Memorium", "悲伤之海 (DLC)": "Sea of Sorrow (DLC)", "排气管风琴": "Exhaust Organ", "摇篮": "The Cradle", "无名镇 · 地表": "Nameless Town · Surface", "机枢核心": "Cogwork Core", "梦境记忆": "Dream Memories", "深坞": "Deep Docks", "深渊": "The Abyss", "深渊终潜": "The Abyss · Last Dive", "火灵竹林": "Wisp Thicket", "灰沼": "Greymoor", "猎手小径": "Hunter's March", "甲木林": "Shellwood", "疾行者洞窟": "Sprintmaster's Cave", "白愈厅": "Whiteward", "礼拜堂": "Chapel", "织巢": "Weavenest", "罪石牢狱": "The Slab", "罪途": "Sinner's Road", "翠绿地 (记忆)": "Lost Verdania (Memory)", "腐汁泽": "Bilewater", "腐臭水渠": "Putrified Ducts", "苔栖乡": "Mosshome", "苔藓石窟": "Moss Grotto", "虫道": "Wormways", "蚀阶 / 卡拉克沙": "Blasted Steps / Sands of Karak", "费伊山": "Mount Fay", "远野": "Far Fields", "迷雾迷宫": "The Mist", "钟心神龛": "Bellshrine", "钟心镇": "Bellhart", "钟道车站": "Bellway station", "骸底镇": "Bone Bottom", "髓骨洞窟": "The Marrow", "高庭": "High Halls"}, "collect": {"Mossberry": "Mossberry", "Rosary_Set_Frayed": "Frayed Rosary String", "Quill": "Map and Quill", "Tool Metal": "Craftmetal", "Common Spine": "Spine Core", "R Bone Record": "Bone Scroll", "Dresses": "Choir Cloak", "Rosary_Set_Small": "Rosary String", "Shard Pouch": "Shard Bundle", "Crest Socket Unlocker": "Memory Locket", "Simple Key": "Simple Key", "Shell Flower": "Pollip Heart", "Pilgrim Rag": "Pilgrim Shawl", "Crow Feather": "Ragpelt", "Silk Grub": "Silkeater", "Rosary_Set_Medium": "Rosary Necklace", "Skull King Fragment": "Crown Fragment", "Rock Roller Item": "Flintgem", "Slab Key": "Slab Keys", "Rosary_Set_Large": "Heavy Rosary Necklace", "R Weaver Record": "Rune Harp", "Cog Heart Pieces": "Cogheart", "Courier Supplies Gourmand": "Courier's Rasher", "Pale_Oil": "Pale Oil", "R Psalm Cylinder": "Psalm Cylinder", "Fine Pin": "Fine Pin", "Ward Key": "White Key", "R Seal Chit": "Choral Commandment", "Materium": "Materium", "R Weaver Totem": "Weaver Effigy", "Plasmium": "Plasmium", "Fixer Idol": "Hornet Statuette", "Vintage Nectar": "Vintage Nectar", "Coral Ingredient": "Crustnut", "Snare Soul Swamp Bug": "Seeker's Soul", "Enemy Morsel Seared": "Seared Organ", "Enemy Morsel Speared": "Skewered Organ", "Enemy Morsel Shredded": "Shredded Organ", "Architect Key": "Architect's Key", "Belltown House Key": "Bellhome Key", "Silver Bellclapper": "Silver Bell", "Roach Corpse Item": "Roach Guts", "Pickled Roach Egg": "Pickled Muckmaggot", "Song Pilgrim Cloak": "Choir Cloak"}, "bossName": {"defeatedKelpPirateCrew": "Captain Blueblood", "defeatedBlueAngel": "Plasmidia"}, "subtype": {"rosary": "Rosary Strings", "record": "Records", "key": "Keys", "pouch": "Bags & Pouches", "heart": "Heart Pieces", "material": "Materials", "misc": "Misc Items"}, "equipType": {"crest": "Crests", "red": "Red Tools", "blue": "Blue Tools", "yellow": "Yellow Tools", "skill": "Silk Skills", "gear": "Gear & Upgrades"}, "equipGroup": {"crest": "Crests", "red": "Red Tools · Offensive", "blue": "Blue Tools · Utility", "yellow": "Yellow Tools · Exploration", "skill": "Silk Skills", "gear": "Tool Pouch & Crafting Kit"}, "questType": {"主线": "Main Objective", "旅者助行": "Wayfarer", "收集": "Gather", "狩猎": "Hunt", "狩王试炼": "Grand Hunt", "捐献": "Donate", "递送": "Delivery", "独特 · 研习": "Unique · Study"}, "board": {"主线": "Main", "钟心镇": "Bellhart", "髓骨洞窟": "The Marrow", "跳蚤旅团 · 穆什卡（髓骨洞窟）": "Flea Caravan · Fleamaster Mooshka (The Marrow)", "苔栖乡": "Mosshome", "苔栖乡 · 苔藓德鲁伊（Moss Druid）": "Mosshome · Moss Druid", "远野 · 织姬（Seamstress）": "Far Fields · Seamstress", "中途酒馆 · 努努（Nuu）": "Halfway Home · Nuu", "骸底镇 · 弗利克（Flick）": "Bone Bottom · Flick", "骸底镇祈愿墙": "Bone Bottom Wishwall", "壳木林 · 灰根（Greyroot）": "Shellwood · Greyroot", "钟心镇祈愿墙": "Bellhart Wishwall", "钟心镇 · 芙蕾（Frey）": "Bellhart · Frey", "灰沼": "Greymoor", "灰沼 · 中途酒馆 克雷吉（Creige）": "Greymoor · Halfway Home — Creige", "沙噬虫道 · 炼金术士奇洛托（Alchemist Zylotol）": "Wormways · Alchemist Zylotol", "圣堡 · 圣咏殿 梅尔格温（Loyal Mergwin）": "The Citadel · Choral Chambers — Loyal Mergwin", "圣歌盟地 · 看守者（Caretaker）": "Songclave · Caretaker", "圣歌盟地祈愿墙": "Songclave Wishwall", "钟心镇 · 帕沃（Pavo）": "Bellhart · Pavo", "钟心镇 · 蒂普（Tipp）": "Bellhart · Tipp", "钟心镇 · 普林尼（Pinmaster Plinney）": "Bellhart · Pinmaster Plinney", "圣歌盟地 · 谢尔玛（Sherma）": "Songclave · Sherma", "沙克拉（Shakra）": "Shakra", "腐臭水渠 · 女猎人（Huntress）": "Putrified Ducts · Huntress", "罪途 · 克鲁尔 & 班金（Crull & Benjin）": "Sinner's Road · Crull & Benjin"}, "mapLabels": {"蚀阶 / 卡拉克沙": "Blasted Steps / Sands of Karak", "悲伤之海 · 孤岛地下": "Sea of Sorrow · Island Underground", "遗失的翠绿地（无收集物）": "Lost Verdania (no collectibles)", "迷雾迷宫（无收集物）": "The Mist (no collectibles)", "梦境记忆与终局场景（无收集物）": "Dream Memories (no collectibles)"}, "quest": {"Citadel Seeker": {"d": "Main objective: leave Moss Grotto, cross the lands of Pharloom and head for the Citadel.", "q": "Reach the Citadel", "r": "Advances the main story"}, "The Threadspun Town": {"d": "Main objective: break the silk curse binding Bellhart and reclaim the town.", "q": "Defeat the source of the silk curse in Bellhart and free the town", "r": "Unlocks Bellhart services"}, "Grand Gate Bellshrines": {"d": "Main objective: ring the bells of the ancient bellshrines scattered across the land.", "q": "Awaken the ancient bells, including the Grand Gate Bellshrine", "r": "Advances the main story"}, "Citadel Investigate": {"d": "Main objective: enter the Citadel and uncover its secrets.", "q": "Explore the interior of the Citadel", "r": "Advances the main story"}, "Citadel Ascent": {"d": "Main objective: climb to the crown of the Citadel.", "q": "Ascend through the Citadel", "r": "Advances the main story"}, "Citadel Ascent Melodies": {"d": "Main objective: learn the Threefold Melody to open the way to the highest reaches of the Citadel.", "q": "Collect and perform the Threefold Melody", "r": "Opens the ascent"}, "Citadel Ascent Lift": {"d": "Main objective: activate the Citadel lift and continue upward.", "q": "Activate the lift", "r": "Advances the main story"}, "Citadel Ascent Silk Defeat": {"d": "Main objective: defeat the Pale Monarch during the ascent through the Citadel.", "q": "Defeat the Pale Monarch", "r": "Advances the main story"}, "Save the Fleas": {"d": "Fleamaster Mooshka of the Flea Caravan asks you to find the lost fleas separated from the caravan and bring them back.", "q": "Find 5 Lost Fleas scattered across Pharloom", "r": "Flea Brew (Tool)"}, "Mossberry Collection 1": {"d": "The Moss Druid of Mosshome mistakes you for a wish-granter and asks you to gather mossberries for soup.", "q": "Gather 3 Mossberries around Mosshome and Moss Grotto and hand them to the Moss Druid", "r": "Druid's Eye (Tool); handing in more Mossberries upgrades it to Druid's Eyes"}, "Brolly Get": {"d": "The Seamstress of Far Fields promises to help you fly higher: take Spine Cores from the Hokers east of her home.", "q": "Strike Hokers so they fire their spines, hit the Spine Cores pinned into the scenery, then gather 25 and hand them to the Seamstress", "r": "Drifter's Cloak: lets you glide and ride updrafts"}, "Journal": {"d": "Nuu asks you to record Pharloom's bugs in the Hunter's Journal and complete the bestiary.", "q": "Record 100 different enemies in the Hunter's Journal, then report back to Nuu", "r": "Tool Pouch upgrade"}, "Building Materials": {"d": "Do your part in rebuilding Bone Bottom.", "q": "Donate 200 Shell Shards to Bone Bottom", "r": "Bone Bottom camp repairs"}, "Building Materials (Bridge)": {"d": "The pit leading to Moss Grotto needs a bridge, and Flick is gathering materials.", "q": "Donate 300 Shell Shards to Bone Bottom", "r": "A bridge is built over the pit to Moss Grotto"}, "Rock Rollers": {"d": "Bone Bottom residents found traces of Flintbeetles in the Marrow and ask you to clear them out and bring back Flintgems.", "q": "Kill 3 Flintbeetles in the Marrow and collect 3 Flintgems", "r": "Memory Locket"}, "Pilgrim Rags": {"d": "Bone Bottom residents want to prepare shawls for the pilgrims still wandering outside.", "q": "Defeat the pilgrim enemies and collect 12 Pilgrim Shawls", "r": "Rosary Necklace"}, "Shell Flowers": {"d": "Greyroot of Shellwood needs Pollip Hearts to complete a rite.", "q": "Gather 6 Pollip Hearts from the purple flowers hidden around Shellwood and hand them to Greyroot", "r": "Pollip Pouch (Tool)"}, "Shiny Bell Goomba": {"d": "Bellhart residents want to collect the silver bells hidden in the bell veins.", "q": "Collect 8 Silver Bells from the bell veins above and below Bellhart", "r": "Rosary Necklace"}, "Save Courier Short": {"d": "Frey of Bellhart has lost contact with the courier Tipp.", "q": "Follow the clues and find Tipp (last seen in lower Shellwood)", "r": "Adds new stock to Frey's shop"}, "Crow Feathers": {"d": "Creige at the Halfway Home needs the ragged pelts from crawbugs.", "q": "Kill crawbugs in Greymoor and collect 25 Ragpelts for Creige", "r": "Crafting Kit upgrade"}, "Extractor Blue": {"d": "Alchemist Zylotol's former assistant planted Plasmium buds in the Wormways. They are nearly ripe and someone needs to extract the Plasmium for him.", "q": "Charge the Needle Phial, stab the 3 Plasmium buds in the Wormways and collect 3 Plasmium for Zylotol", "r": "Plasmium Phial (Tool; refill at Zylotol for 50 Rosaries)"}, "Skull King": {"d": "The Bone Bottom Wishwall posts a bounty on the Skull Tyrant prowling the Marrow.", "q": "Defeat the Skull Tyrant in the Marrow and bring back its Crown Fragment", "r": "Heavy Rosary Necklace"}, "Great Gourmand": {"d": "The Great Gourmand wants a feast of Pharloom's finest flavours, and Mergwin is gathering ingredients for him.", "q": "Collect 5 rare ingredients for Mergwin: Mossberry Soup, Vintage Nectar, Courier's Rasher, Crustnut and Pickled Muckmaggot", "r": "Pale Oil"}, "Songclave Donation 1": {"d": "Raise Rosaries for Songclave's expansion.", "q": "Donate 300 Rosaries to Songclave", "r": "Songclave expanded"}, "Fine Pins": {"d": "Songclave residents collect the fine pins used by the guards of the Choral Chambers.", "q": "Kill Choir enemies in the Choral Chambers and collect 10 Fine Pins", "r": "Heavy Rosary Necklace"}, "Save City Merchant": {"d": "Songclave residents are looking for the missing merchant Jubilana.", "q": "Follow the trail and find Jubilana (lower Choral Chambers)", "r": "Jubilana opens a shop in Songclave"}, "Belltown House Start": {"d": "Bellhart is in ruins, and Pavo hopes to raise Rosaries for repairs first.", "q": "Donate 250 Rosaries to Bellhart", "r": "Bellhart repairs begin"}, "Save Courier Tall": {"d": "Tipp is looking for the missing courier Pill.", "q": "Follow the clues and find Pill (last seen in lower Greymoor)", "r": "Unlocks Delivery Wishes"}, "Beastfly Hunt": {"d": "The Bellhart Wishwall posts a bounty on the Savage Beastfly causing trouble in Far Fields.", "q": "Defeat the Savage Beastfly in Far Fields and bring back the Horn Fragment", "r": "Mask Shard"}, "Belltown House Mid": {"d": "The final step of Bellhart's rebuild needs more Rosaries to restore its former glory.", "q": "Donate 400 Rosaries to Bellhart (requires Restoration of Bellhart and reaching the Citadel)", "r": "Bellhome Key"}, "Building Materials (Statue)": {"d": "Bone Bottom residents want to raise a statue to the town as a symbol of hope.", "q": "Donate 440 Shell Shards to Bone Bottom (requires entering Act 2)", "r": "Hornet Statuette"}, "A Pinsmiths Tools": {"d": "Pinmaster Plinney wants back the Pale Oil taken to the Citadel so he can keep strengthening your needle.", "q": "Retrieve the Pale Oil from the Citadel and hand it to Plinney", "r": "Needle upgrade"}, "Save Sherma": {"d": "Sherma went to the Whiteward and has not been heard from since; everyone in Songclave is worried.", "q": "Follow Sherma's trail into the Whiteward and find her", "r": "Spool Fragment"}, "Shakra Final Quest": {"d": "Shakra leaves you one last trail of throwing rings, leading through Bilewater to her and her master.", "q": "Follow the trail of throwing rings through Bilewater and find Shakra", "r": "Throwing Ring (Tool) · Achievement “Trail's End”"}, "Huntress Quest": {"d": "The Huntress must stock enough food before her children hatch, or the starving brood will eat her. She needs three kinds of organs, each prepared with a different method.", "q": "Collect 15 Seared Organs with fire or lightning, 35 Shredded Organs with saw tools, and 10 Skewered Organs with piercing damage", "r": "Longclaw (Tool)"}, "Songclave Donation 2": {"d": "To expand Songclave further and open more Wishes, the Caretaker needs more Rosaries.", "q": "Donate 500 Rosaries to Songclave (requires Building Up Songclave)", "r": "Songclave expanded; more Wishes unlocked"}, "Song Pilgrim Cloaks": {"d": "Songclave residents want to collect the white cloaks of the Choir pilgrims still roaming outside for a little extra protection.", "q": "Kill Choir enemies in the Choral Chambers and collect 15 Choir Cloaks", "r": "Heavy Rosary Necklace"}, "Save City Merchant Bridge": {"d": "Jubilana has gone missing again; she was seen near Memorium.", "q": "Find Jubilana again (near Memorium)", "r": "Adds new stock to Jubilana's shop"}, "Broodmother Hunt": {"d": "The Songclave Wishwall posts a bounty on the Broodmother lurking deep in the Slab.", "q": "Defeat the Broodmother in the Slab and bring back the Broodmother's Eye", "r": "Heavy Rosary Necklace"}, "Roach Killing": {"d": "Crull and Benjin of Sinner's Road want to buy Muckroach guts.", "q": "Kill Muckroaches on Sinner's Road and collect 10 Roach Guts for them", "r": "Tacks (Tool)"}}, "equip": {"crest:Hunter": {"d": "Stalk and strike with lethal precision. Consecutive attacks build Focus.", "s": "Starting Crest; held from the beginning of the game."}, "crest:Hunter_v2": {"d": "Stalk and strike with lethal precision. Consecutive hits build a combo that further increases attack damage.", "s": "Talk to Eva in Weavenest Atla to strengthen the Hunter Crest."}, "crest:Reaper": {"d": "Attack with heavy arcing slashes that harvest extra Silk from enemies.", "s": "Reaper's chapel in Greymoor (requires completing the chapel challenge)."}, "crest:Wanderer": {"d": "Swift, precise attacks with short reach.", "s": "Wanderer's chapel in Mosshome (requires completing the challenge)."}, "crest:Warrior": {"d": "Savagely tear into enemies. Binding enters a frenzy that drains life from your prey.", "s": "Chapel of the Beast in Hunter's March."}, "crest:Witch": {"d": "Swing and whip your needle. Steal life from enemies through twisted roots.", "s": "Obtained after dealing with the blighted sprout during the “Rite of Rebirth” Wish in Greymoor."}, "crest:Toolmaster": {"d": "Spin your needle to shred enemies. Spend Silk to craft new tools quickly.", "s": "Use the Architect's Key to open the Architect's chapel in the Underworks."}, "crest:Spell": {"d": "Fire needle energy and empower Silk Skills with potent runes.", "s": "The Ruined Chapel in Mosshome during Act 3."}, "crest:Seafarer": {"d": "Impale foes first, then unleash a rending slash. Binding briefly empowers the rending slash.", "s": "Sea of Sorrow (DLC) content."}, "crest:Vesticrest": {"d": "Grants extra tool slots independent of the Crest system; tools placed in them are not unequipped when switching Crests.", "s": "Eva in Weavenest Atla: given at 12 unlocked slots in total and upgraded at 20."}, "crest:Cloakless": {"d": "The state of having no Crest equipped (no attack bonuses; only for switching).", "s": "Built into the game; not a Crest obtained on its own."}, "red:Straight Pin": {"d": "A light throwing weapon suited to quick attacks.", "s": "In a room in the Marrow where Grindle is locked up."}, "red:Threefold Pin": {"d": "Stackable flat weapons that can be thrown as a set.", "s": "In Craw Lake in Greymoor, in the small room at the upper right (guarded by a Tallcraw)."}, "red:Sting Shard": {"d": "A deadly trap made of tightly bound blades. When triggered, it stabs nearby enemies.", "s": "Crafted by the Forge Daughter in Deep Docks (140 Rosaries + 1 Craftmetal)."}, "red:Tack": {"d": "Short tacks designed to be scattered on the floor. Their sharp heads wound enemies that step on them.", "s": "Given by Crull & Benjin after completing the Sinner's Road Wish “Roach Guts”; can be picked up directly if both are dead."}, "red:Harpoon": {"d": "A weighted needle with a heavy shaft and grip, made to pierce hard shells.", "s": "In a room above the Shellwood entrance to Bellhart, blocked by a wooden hornet hive."}, "red:Curveclaw": {"d": "A curved bone weapon used by hunters to bring down flying prey.", "s": "Sold by Mottled Skarr in Hunter's March for 140 Rosaries; can be picked up directly if he is dead."}, "red:Curvesickle": {"d": "A fan-shaped bone weapon used by high-rank hunters to bring down dangerous prey.", "s": "Act 3: in the target room above the Bellway station in Far Fields, hit every target with Curveclaw in a single throw, then hand Curveclaw to the Mottled Skarr Scout."}, "red:Shakra Ring": {"d": "The warrior Shakra's hardened throwing weapon. A blunt weapon that rebounds between enemies and hard surfaces.", "s": "Given by Shakra as a reward for completing the Wish “Trail's End”."}, "red:Pimpillo": {"d": "A cloth pouch packed with volatile material. Explodes on hitting an enemy or when lit.", "s": "In the hidden room at the upper-left of Greymoor's left half; crafted with 1 Craftmetal."}, "red:Saltpillo": {"d": "A cloth pouch filled with abyssal salt and explosive powder. Bursts on hitting an enemy or surface, releasing a corrosive agent.", "s": "Sea of Sorrow (DLC): rewarded for clearing the enemy gauntlet at Scourer's Fort."}, "red:Conch Drill": {"d": "A spiral weapon carved from a hardened conch horn. Can be thrown at an angle to ambush targets and rebounds.", "s": "In the Coral Tower in the Sands of Karak."}, "red:Silkshot": {"d": "An ancient Weaver weapon restored to its original form. Fires using stored Shell Shards and the wielder's Silk.", "s": "Repair the Broken Tool on Mount Fay (the Broken Tool is in Weavenest Murglin in Bilewater, opened with the Needolin)."}, "red:Silkshot Forge": {"d": "An ancient Weaver weapon repaired and modified by the Forge Daughter. Fires using stored Shell Shards and the wielder's Silk.", "s": "Have the Forge Daughter repair the Broken Tool in Deep Docks."}, "red:Silkshot Architect": {"d": "An ancient Weaver weapon repaired and modified by the Twelfth Architect. Fires using stored Shell Shards and the wielder's Silk.", "s": "Have the Twelfth Architect repair the Broken Tool in the Underworks."}, "red:Screw Attack": {"d": "A rotary tool used to bore through marrow and rock. Drives the user downward while the spinning bit releases a destructive impact.", "s": "On a crafting bench in the lowest part of the Underworks' far-left area."}, "red:Cogwork Saw": {"d": "A ring-shaped blade driven by a cogwork engine. Dashes forward, cutting down enemies in its path.", "s": "Crafted by the Twelfth Architect in the Underworks (360 Rosaries + 1 Craftmetal)."}, "red:Cogwork Flier": {"d": "A flying cogwork companion that automatically attacks nearby enemies.", "s": "On a crafting bench in High Halls; crafted with 1 Craftmetal."}, "red:Rosary Cannon": {"d": "A device rebuilt from a rosary-string firing mechanism. Loaded with Rosaries.", "s": "Behind the locked door to the right of The Forum in High Halls; requires a Simple Key to open."}, "red:Lightning Rod": {"d": "A charged orb that can change form. Throw it like a morning star to detonate it, or plant it like a javelin to release a beam of energy.", "s": "In the hidden room at the far right of Memorium's top floor."}, "red:Flintslate": {"d": "A needle whetstone cut and polished from Flintgem. Briefly overheats the needle, adding fire to each slash and increasing damage.", "s": "In Deep Docks, behind a door opened with a Simple Key."}, "red:Snare Setter": {"d": "A Weaver's trap-laying tool that sets contact-triggered Silk runes. Uses stored Shell Shards and the wielder's Silk.", "s": "In a hidden room of Weavenest Atla."}, "red:Flea Brew": {"d": "An invigorating drink brewed by the Flea Caravan. Briefly increases movement and attack speed.", "s": "Given by the Flea Caravan after completing the Wish “The Lost Fleas”."}, "red:Lifeblood Syringe": {"d": "A syringe bottle filled with Plasmium. Injecting it pushes health beyond its natural limit.", "s": "Given by Zylotol after completing the Wish “Alchemist's Assistant”."}, "red:Extractor": {"d": "A tool designed to extract and store liquid. Must be fully charged to pierce a target.", "s": "Provided by Zylotol during the Wishes “Alchemist's Assistant” and “Advanced Alchemy”; unobtainable otherwise."}, "red:Linecaster": {"d": "(Sea of Sorrow DLC tool)", "s": "Sea of Sorrow (DLC) content."}, "blue:Mosscreep Tool 1": {"d": "A charm made from Mossberries. When its bearer is hurt, it seeps green essence that forms Silk.", "s": "Given by the Moss Druid after completing the Wish “Berry Picking”."}, "blue:Mosscreep Tool 2": {"d": "A stronger charm made from many Mossberries. When its bearer is hurt, it seeps green essence that forms Silk.", "s": "Replaces Druid's Eye after handing four more Mossberries to the Moss Druid."}, "blue:Lava Charm": {"d": "A forged iron bell that wards off the heat of Deep Docks. Reduces fire and lava damage.", "s": "Crafted by the Forge Daughter in Deep Docks (110 Rosaries + 1 Craftmetal)."}, "blue:Bell Bind": {"d": "A holy bell engraved with a protective psalm. Protects its bearer while healing.", "s": "On a corpse in the southern passage of Far Fields."}, "blue:Poison Pouch": {"d": "A pouch of fast-acting Pollip venom. Coats equipped tools with poison.", "s": "Given by Greyroot after completing the Wish “Rite of the Pollip”."}, "blue:Fractured Mask": {"d": "A guard carved from an old bug's skull that blocks lethal damage, but shatters on impact. Repaired by resting at a bench.", "s": "Sold by Mottled Skarr in Hunter's March for 260 Rosaries."}, "blue:Multibind": {"d": "A finely etched Weaver spindle that only Silk users can operate. Lengthens binding time but strengthens healing.", "s": "Sold by Frey in Bellhart for 880 Rosaries after completing the Wish “My Missing Courier”."}, "blue:White Ring": {"d": "A glowing device made by the Weavers, its core faintly luminous. Increases Silk regeneration speed.", "s": "Obtained after defeating a pair of Moss Mothers in Weavenest Atla."}, "blue:Brolly Spike": {"d": "A toothed metal band fastened to the edge of the cloak. Swing the cloak to spin the blade and damage nearby enemies.", "s": "Crafted by the Twelfth Architect in the Underworks (230 Rosaries + 1 Craftmetal)."}, "blue:Quickbind": {"d": "A surgical needle set from the Whiteward that forces Silk deep into the shell. Speeds up binding.", "s": "Found in the Whiteward."}, "blue:Spool Extender": {"d": "A Silk-storing device the Citadel copied from Weaver relics. Stores extra Silk beyond the natural limit.", "s": "Sold by Jubilana in Songclave (720 Rosaries)."}, "blue:Reserve Bind": {"d": "An ornate Citadel relic that stores one binding's worth of Silk. Can heal when your own Silk is exhausted. Refills automatically when resting at a bench.", "s": "Obtained by defeating the Second Sentinel during the Wish “Final Audience”."}, "blue:Dazzle Bind": {"d": "A stage prop of the conceited bug. Releases a dazzling flash when binding, damaging nearby enemies.", "s": "Obtained by defeating Trobbio at The Stage."}, "blue:Dazzle Bind Upg": {"d": "Twin stage props of the conceited bug. Releases a searing burst when binding, damaging nearby enemies.", "s": "Act 3: obtained by defeating Tormented Trobbio at The Stage; replaces Claw Mirror."}, "blue:Memory Crystal": {"d": "A reflective stone with memory properties. When struck, creates a crystal memory of its bearer that bursts into spikes on touching an enemy.", "s": "In the hidden room at the lower-left of Mount Fay."}, "blue:Thief Claw": {"d": "A hooked tool for wrenching loot from bugs and shells. Use Clawline to latch onto enemies, stealing Rosaries and Shell Shards while dealing extra damage.", "s": "Sold by Grindle in the Blasted Steps (740 Rosaries)."}, "blue:Volt Filament": {"d": "A charged organ taken from Voltvyrm. Wraps around Silk threads and adds an electric charge to Silk Skills.", "s": "Obtained by defeating Voltvyrm in its lair in the Sands of Karak."}, "blue:Quick Sling": {"d": "A taut launcher made of bone and reeds that fits on an insect limb. Doubles the number of tools thrown.", "s": "Behind a destructible ceiling in Bilewater."}, "blue:Wreath of Purity": {"d": "A fragile wreath woven from reeds and leaves that repels Muckmaggots. Repaired by resting at a bench.", "s": "In a hidden passage in Putrified Ducts."}, "blue:Longneedle": {"d": "A charm modelled on the claws of a large predator. Increases needle attack range.", "s": "Obtained after completing the Wish “Broodfeast” or “Runtfeast”."}, "blue:Salt Satchel": {"d": "(Sea of Sorrow DLC tool)", "s": "Sea of Sorrow (DLC) content."}, "blue:Wisp Lantern": {"d": "A broken iron lantern holding a smouldering wispfire. Spends Silk to summon wispfire that burns enemies.", "s": "Obtained by defeating Father of the Flame in Wisp Thicket."}, "blue:Flea Charm": {"d": "A legendary image of the Flea Mother passed down by the caravan, symbolising shelter and kinship. Reduces Silk Skill cost at full health.", "s": "Given by Mooshka after finding all 30 fleas."}, "blue:Pinstress": {"d": "The emblem of the Pinstress order, symbol of Pharloom's ancient needle masters. Shortens charged-slash charge time.", "s": "Obtained by defeating the Pinstress during the Wish “Fatal Resolve”."}, "blue:Deep Pearl": {"d": "(Sea of Sorrow DLC tool)", "s": "Sea of Sorrow (DLC) content."}, "yellow:Compass": {"d": "An intricate tracking device carved from shell. When equipped, marks the bearer's position on the map.", "s": "Sold by Shakra (70 Rosaries)."}, "yellow:Bone Necklace": {"d": "A crude ornament worn by gatherers and craftsmen. Obtain more Shell Shards from defeated enemies.", "s": "In a room in the middle of the Marrow."}, "yellow:Rosary Magnet": {"d": "A holy stone engraved with a rosary prayer. Pulls loose Rosaries toward its wearer.", "s": "Sold by Pebb in Bone Bottom (120 Rosaries)."}, "yellow:Weighted Anklet": {"d": "A heavy band favoured by those with an unsteady step. Reduces how far you recoil when attacking and when hit.", "s": "Sold by Mort in Far Fields (160 Rosaries)."}, "yellow:Barbed Wire": {"d": "A cruel ornament worn by those who feel they deserve punishment. Increases damage taken while raising needle damage.", "s": "In a hidden room on Sinner's Road."}, "yellow:Dead Mans Purse": {"d": "A purse left behind by a fallen pilgrim. Lets its bearer keep some Rosaries when defeated.", "s": "Found in the Wormways."}, "yellow:Shell Satchel": {"d": "A quick-draw container remade from an old shell. Increases the number of tools you can carry.", "s": "Found in the Wormways; replaces Dead Bug's Purse in Steel Soul mode."}, "yellow:Magnetite Dice": {"d": "Gambling dice carved from magnetic material. Used in simple games and said to bring their owner luck.", "s": "Given after winning ten games in a row with Lumble the Lucky in the Blasted Steps; can also be bought from Grindle in Act 3 (300 Rosaries)."}, "yellow:Scuttlebrace": {"d": "A bionic spine that grips the shell tightly. Improves the wearer's agility for quick escapes.", "s": "Crafted by the Twelfth Architect in the Underworks (140 Rosaries + 1 Craftmetal)."}, "yellow:Wallcling": {"d": "Gilded pitons that let the user anchor themselves while climbing walls.", "s": "Sold by Jubilana in Songclave (350 Rosaries)."}, "yellow:Spider Strings": {"d": "An intricate Weaver device that amplifies performance through musical resonance. Strengthens and widens the effect of the Needolin.", "s": "Sold by Jubilana in Songclave for 320 Rosaries after completing the Wish “The Lost Merchant”."}, "yellow:Silkspeed Anklets": {"d": "Experimental anklets made by the Weavers. Spend the wearer's Silk to increase dash speed.", "s": "In Weavenest Cindril in Far Fields."}, "yellow:Thief Charm": {"d": "A mark thieves use to recognise each other. Gain extra Rosaries from defeated enemies, but lose Rosaries when hurt.", "s": "Sold by Grindle in the Blasted Steps (350 Rosaries)."}, "yellow:Trextant": {"d": "(Sea of Sorrow DLC tool)", "s": "Sea of Sorrow (DLC) content."}, "skill:Silk Spear": {"d": "Hurl your needle forward to attack, spending Silk.", "s": "Learned early in the main story."}, "skill:Thread Sphere": {"d": "Spin Silk into a storm around yourself that attacks enemies.", "s": "Learned during the main story (equipped in the Crest's Silk Skill slot)."}, "skill:Parry": {"d": "Wrap Silk around your needle to parry an enemy attack and strike back immediately.", "s": "Learned after defeating Phantom at the Exhaust Organ deep in the Mist."}, "gear:__ToolPouch": {"d": "A basic tool pouch that holds tools, traps and crafting materials. The Tool Pouch can be upgraded up to 4 times; each upgrade raises the Shell Shard cap by 100 (to 800) and increases how many red tools you can carry. The Crafting Kit strengthens crafted tools.", "s": "Starting gear; upgrades are sold by shops or given as quest rewards (such as the Wish “Bugs of Pharloom”)."}}, "guide": {"crest:Witch": "First obtain the blighted sprout in Bilewater and hand it to Greyroot in Shellwood to complete the “Rite of Rebirth”, then find Yarnaby in Greymoor for the “parasitic surgery”.", "crest:Vesticrest": "Speak to Eva in Weavenest Atla to claim it: {slots} slots are unlocked (excluding Hunter); 12 unlocks it, and at 20 it gains 1 extra blue slot.", "crest:Spell": "Act 3: deep inside the Ruined Chapel in Mosshome.", "crest:Seafarer": "Sea of Sorrow (DLC) content.", "red:Threefold Pin": "In Craw Lake in Greymoor, in the small room at the upper right (guarded by a Tallcraw).", "red:Curveclaw": "Sold by Mottled Skarr in Hunter's March for 140 Rosaries; can be picked up directly if he is dead.", "red:Pimpillo": "In the hidden room at the upper-left of Greymoor's left half; crafted with 1 Craftmetal.", "red:Silkshot": "One-of-three choice: first get the Broken Tool from Weavenest Murglin in the lower-right of Bilewater, then repair it yourself at the top of Mount Fay. You can repair it only once; the other two variants are permanently unobtainable.", "red:Silkshot Forge": "One-of-three choice: first get the Broken Tool from Weavenest Murglin in the lower-right of Bilewater, then have the Forge Daughter repair it in Deep Docks (240 Rosaries + 1 Craftmetal). You can repair it only once; the other two variants are permanently unobtainable.", "red:Silkshot Architect": "One-of-three choice: first get the Broken Tool from Weavenest Murglin in the lower-right of Bilewater, then have the Twelfth Architect repair it in the Underworks (130 Rosaries + 1 Craftmetal). You can repair it only once; the other two variants are permanently unobtainable.", "red:Curvesickle": "Act 3: in the target room above the Bellway station in Far Fields, hit all targets with Curveclaw in one throw, then hand Curveclaw to the Mottled Skarr Scout.", "red:Saltpillo": "Sea of Sorrow (DLC) content: rewarded for clearing the enemy gauntlet at Scourer's Fort.", "red:Rosary Cannon": "Behind the locked door to the right of The Forum in High Halls; requires a Simple Key to open (you currently hold {keys}).", "red:Flintslate": "In Deep Docks, behind a door opened with a Simple Key (you currently hold {keys}).", "red:Snare Setter": "In a hidden room of Weavenest Atla.", "red:Linecaster": "Sea of Sorrow (DLC) content.", "blue:Mosscreep Tool 2": "You have delivered 3 Mossberries; hand 4 more Mossberries to the Moss Druid in Mosshome to upgrade it (Mossberries grow in Moss Grotto, Bone Bottom, the Weavenests and Memorium).", "blue:Fractured Mask": "Sold by Mottled Skarr in Hunter's March for 260 Rosaries; can be picked up directly if he is dead.", "blue:Memory Crystal": "In the hidden room at the lower-left of Mount Fay.", "blue:Volt Filament": "Defeat Voltvyrm in its lair in the Sands of Karak.", "blue:Quick Sling": "Behind a destructible ceiling in Bilewater.", "blue:Wreath of Purity": "In a hidden passage in Putrified Ducts.", "blue:Reserve Bind": "Act 3: complete the Wish “Final Audience” and defeat the Second Sentinel.", "blue:Dazzle Bind Upg": "Act 3: defeat Tormented Trobbio at The Stage; replaces Claw Mirror.", "blue:Pinstress": "Act 3: defeat the Pinstress on Mount Fay during the Wish “Fatal Resolve”.", "blue:Egg of Flealia": "Given by Mooshka after rescuing all 30 fleas (currently {fleas}/30).", "blue:Salt Satchel": "Sea of Sorrow (DLC) content.", "blue:Deep Pearl": "Sea of Sorrow (DLC) content.", "yellow:Shell Satchel": "Upper-right of Wormways; only appears in Steel Soul mode, replacing Dead Bug's Purse.", "yellow:Scuttlebrace": "Crafted by the Twelfth Architect in the Underworks (140 Rosaries + 1 Craftmetal).", "yellow:Spider Strings": "After completing the active Wish “The Lost Merchant” (Memorium), buy from Jubilana in Songclave (320 Rosaries).", "yellow:Silkspeed Anklets": "In Weavenest Cindril in Far Fields.", "yellow:Trextant": "Sea of Sorrow (DLC) content."}, "itemSource": {"Quill": "Bought from Shakra for 50 Rosaries (first met in the Marrow); in Acts 2/3 also obtained by picking up Trobbio's quill at The Stage (red/purple style).", "Silk Grub": "Farmed by Styx on Sinner's Road — clear the Muckmaggots around it and it periodically produces Silk in its cocoon; also dropped from Silk cocoons atop Greymoor's tower, in the Whiteward, the Blasted Steps, the Whispering Vaults, the Cradle and elsewhere.", "Fixer Idol": "Given by Flick the Fixer after completing Bone Bottom's Wish “An Icon of Hope” (donate 440 Shell Shards to the Wishwall) — this is the Hornet Statuette.", "Architect Key": "Sold by the Twelfth Architect in the Underworks (110 Rosaries); requires at least 25 tools collected (holding the Needle Phial also counts).", "Belltown House Key": "Talk to Pavo in Bellhart after completing the Wish “Bellhart's Glory” plus any 2 of “Silver Bells”, “My Missing Courier”, “My Missing Brother” and “Savage Beastfly”.", "__ToolPouch": "Starting gear; upgrades can be bought from Mort in Far Fields, Frey in Bellhart, Jubilana in Songclave and the Twelfth Architect in the Underworks, or earned as quest rewards."}};
+
+// ===== 语言状态 =====
+// 默认中文；URL 加 ?lang=en 或点右上角「EN」切换，选择会写入 localStorage（ss_lang）
+let LANG = 'zh';
+try {
+  const qLang = new URLSearchParams(location.search).get('lang');
+  const sLang = localStorage.getItem('ss_lang');
+  if(qLang === 'en' || qLang === 'zh') LANG = qLang;
+  else if(sLang === 'en') LANG = 'en';
+} catch(e) { LANG = 'zh'; }
+let currentView = 'list';
+function isEn(){ return LANG === 'en'; }
+function L(zh, en){ return LANG === 'en' ? en : zh; }
+function bossName(b){ return isEn() ? (EN.bossName[b.field] || b.en) : b.zh; }
+function roomName(zh){ return isEn() ? (EN.room[zh] || zh) : zh; }
+function bossRegionName(b){ return (!b.region || b.region === '-') ? '' : (isEn() ? (EN.bossRegion[b.region] || b.region) : b.region); }
+function subtypeName(st){ return isEn() ? (EN.subtype[st.key] || st.zh) : st.zh; }
+function questTypeName(t){ return isEn() ? (EN.questType[t] || t) : t; }
+function boardName(b){ return isEn() ? (EN.board[b] || b) : b; }
+function fleaTitle(f){ return isEn() ? ('Flea in ' + (EN.room[f.zh] || f.zh)) : (f.zh + ' 的跳蚤'); }
+function questEn(q){ return EN.quest[q.name] || {}; }
+function questDesc(q){ return isEn() ? (questEn(q).d || '') : (q.desc || ''); }
+function questReq(q){ return isEn() ? (questEn(q).q || '') : (q.req || ''); }
+function questReward(q){ return isEn() ? (questEn(q).r || '') : (q.reward || ''); }
+function questDisplayName(q){ return isEn() ? q.en : q.zh; }
+function equipEn(kind, item){ return EN.equip[kind + ':' + item.key] || {}; }
+function equipDesc(kind, item){ return isEn() ? (equipEn(kind, item).d || '—') : (item.desc || '—'); }
+function equipSource(kind, item){ return isEn() ? (equipEn(kind, item).s || '—') : (item.source || '—'); }
+function itemSourceText(name){ return isEn() ? (EN.itemSource[name] || '') : (ITEM_SOURCE[name] || ''); }
+function sectionName(){
+  const m = { home:['首页','Home'], boss:['Boss 进度','Boss Progress'], quest:['任务','Quests'], collect:['收集物','Collectibles'], equip:['可装备','Equipment'] }[currentSection] || ['首页','Home'];
+  return isEn() ? m[1] : m[0];
+}
+function applyStaticLang(){
+  const en = isEn();
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  document.title = en ? I18N_STATIC.logo[1] : I18N_STATIC.logo[0];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const pair = I18N_STATIC[el.dataset.i18n];
+    if(!pair) return;
+    const v = en ? pair[1] : pair[0];
+    if(el.dataset.i18nAttr) el.setAttribute(el.dataset.i18nAttr, v);
+    else el.innerHTML = v;
+  });
+  const bz = document.getElementById('btnLangZh'), be = document.getElementById('btnLangEn');
+  if(bz) bz.classList.toggle('active', !en);
+  if(be) be.classList.toggle('active', en);
+}
+// 切换语言：只重绘显示层，不改变任何存档状态与筛选状态
+function setLang(l){
+  if(l !== 'en' && l !== 'zh') l = 'zh';
+  if(l === LANG) return;
+  LANG = l;
+  try { localStorage.setItem('ss_lang', l); } catch(e) {}
+  const activeView = currentView;
+  applyStaticLang();
+  renderMapBase();
+  renderMapPins();
+  renderStats();
+  updateSidebar();
+  renderStatusNote();
+  renderList();
+  if(activeView === 'source' || activeView === 'map'){
+    if(currentItem) renderSource();
+    else if(currentFlea) renderFleaSource();
+    if(activeView === 'map'){
+      showView('map');
+      if(currentFocus) focusCoord(currentFocus.mx, currentFocus.my, currentFocus.scene);
+    }
+  } else if(currentData){
+    showView('list');
+  }
+}
+
 // Boss 图标
 function bossSVG(done, size=24){
   const c = done ? '#5cd0a3' : '#f0728e';
@@ -1212,17 +1307,18 @@ function bossIconHTML(b, done){
 // 同一场内部阶段数标签（避免被误读为还要再打一场）
 function bossPhaseTag(b){
   if(!b.phases) return '';
+  if(isEn()) return `<span class="tag gray">Same fight · ${b.phases} phase${b.phases>1?'s':''}</span>`;
   const CN = ['零','一','二','三','四','五','六'];
   const n = CN[b.phases] || b.phases;
   return `<span class="tag gray">同一场·${n}阶段</span>`;
 }
 // DLC 内容标注
 function bossDlcTag(b){
-  return b.dlc ? '<span class="tag dlc">DLC 内容</span>' : '';
+  return b.dlc ? `<span class="tag dlc">${L('DLC 内容','DLC Content')}</span>` : '';
 }
 // 主线 / 可选支线类型标签
 function bossTypeTag(b){
-  return `<span class="tag gray">${(b.type==='main'||b.required)?'主线 Boss':'可选支线 Boss'}</span>`;
+  return `<span class="tag gray">${(b.type==='main'||b.required)?L('主线 Boss','Main Boss'):L('可选支线 Boss','Optional Boss')}</span>`;
 }
 // 读取 playerData 任意布尔字段（大小写不敏感；字段缺失=默认 false）
 function pdFlag(name){
@@ -1276,10 +1372,11 @@ function activeBossData(){
 // Boss 详情（wiki 蓝框导语，点击卡片展开）
 function bossDetailHTML(b){
   const open = expandedBosses.has(b.field);
-  const d = BOSS_DESC[b.field] || '';
+  const en = isEn();
+  const d = en ? (BOSS_DESC_EN[b.field] || '') : (BOSS_DESC[b.field] || '');
   return `<div class="boss-detail${open?' open':''}" data-bdetail="${b.field}">
-    <div class="bd-desc">${d || '灰机 wiki 暂未收录该 Boss 的导语。'}</div>
-    <div class="bd-note">导语来源：灰机 wiki「${b.zh}」词条</div>
+    <div class="bd-desc">${d || L('灰机 wiki 暂未收录该 Boss 的导语。', 'The wiki has no intro text for this Boss yet.')}</div>
+    <div class="bd-note">${en ? `Source: Hollow Knight Wiki — “${bossName(b)}”` : `导语来源：灰机 wiki「${b.zh}」词条`}</div>
   </div>`;
 }
 function bossCardHTML(b, meta, opts){
@@ -1293,8 +1390,8 @@ function bossCardHTML(b, meta, opts){
   return `<div class="item-card boss-card${open?' open':''}" data-boss="${b.field}"${st}>
     <div class="ic-icon${hasImg?' ic-has-img':''}">${opts.icon===false ? bossSVG(false, 24) : bossIconHTML(b, !!bossMap[b.field])}</div>
     <div class="ic-main">
-      <div class="ic-name">${b.zh}</div>
-      <div class="ic-en">${b.en}${b.region!=='-'?' · '+b.region:''}</div>
+      <div class="ic-name">${bossName(b)}</div>
+      <div class="ic-en">${isEn() ? bossRegionName(b) : (b.en + (b.region!=='-'?' · '+b.region:''))}</div>
       <div class="ic-meta">${meta}</div>
     </div>
     <span class="ic-arrow q-arrow"${opts.next?' style="color:var(--gold)"':''}>›</span>
@@ -1318,36 +1415,60 @@ function nextRequiredBosses(activeBosses, act){
   return [first];
 }
 function bossGuideHTML(act, activeBosses, nextReq, optTodo, nospoiler){
-  const ACT_NAMES = {1:'第一幕',2:'第二幕',3:'第三幕'};
-  const actName = ACT_NAMES[act] || '未知幕';
-  let html = `<div class="boss-guide"><div><span class="bg-act">当前进度：${actName}</span></div>`;
+  const en = isEn();
+  const ACT_NAMES = en ? {1:'Act 1',2:'Act 2',3:'Act 3'} : {1:'第一幕',2:'第二幕',3:'第三幕'};
+  const actName = ACT_NAMES[act] || (en ? 'Unknown act' : '未知幕');
+  let html = `<div class="boss-guide"><div><span class="bg-act">${en ? 'Current progress: ' + actName : '当前进度：' + actName}</span></div>`;
   if(nextReq.length){
-    const names = nextReq.map(b=>b.zh).join(' / ');
+    const names = nextReq.map(b=>bossName(b)).join(' / ');
     const isEither = nextReq.length>1 && nextReq.every(b=>b.eitherGroup && b.eitherGroup===nextReq[0].eitherGroup);
-    let reason = isEither ? '主线优先：同一主线的二选一路线，击败其中任意一个即可推进主线' : '主线优先：主线强制 Boss，击败后推进主线';
-    if(nextReq.some(b=>b.field==='encounteredSilk')) reason = '主线优先：击败后触发幕间过渡，进入第三幕';
-    else if(nextReq.every(b=>b.eitherGroup==='act1-final')) reason = '主线优先：第一幕终局二选一，击败任意一个后进入第二幕';
-    html += `<div>下一步：<span class="bg-next">${names}</span>${isEither?'（二选一）':''}</div><div class="bg-side">理由：${reason}。</div>`;
+    let reason = en
+      ? (isEither ? 'Main path first: two alternative routes for the same main objective — defeat either one to advance the main story' : 'Main path first: a required main Boss — defeating it advances the main story')
+      : (isEither ? '主线优先：同一主线的二选一路线，击败其中任意一个即可推进主线' : '主线优先：主线强制 Boss，击败后推进主线');
+    if(nextReq.some(b=>b.field==='encounteredSilk')) reason = en
+      ? 'Main path first: defeating it triggers the interlude and begins Act 3'
+      : '主线优先：击败后触发幕间过渡，进入第三幕';
+    else if(nextReq.every(b=>b.eitherGroup==='act1-final')) reason = en
+      ? 'Main path first: Act 1 finale with two alternatives — defeat either one to enter Act 2'
+      : '主线优先：第一幕终局二选一，击败任意一个后进入第二幕';
+    html += en
+      ? `<div>Next: <span class="bg-next">${names}</span>${isEither?' (either one)':''}</div><div class="bg-side">Why: ${reason}.</div>`
+      : `<div>下一步：<span class="bg-next">${names}</span>${isEither?'（二选一）':''}</div><div class="bg-side">理由：${reason}。</div>`;
   } else if(act===2 && pdFlag('encounteredSilk') && !pdFlag('act3_wokeUp')){
-    html += `<div>下一步：<span class="bg-next">完成第三幕开场（幕间过渡）</span></div><div class="bg-side">理由：崇高圣母灵丝已击败，但存档尚未标记进入第三幕；完成觉醒/醒来的剧情过渡后才会解锁第三幕主线与可选支线 Boss。</div>`;
+    html += en
+      ? `<div>Next: <span class="bg-next">Complete the Act 3 opening (interlude)</span></div><div class="bg-side">Why: Grand Mother Silk has been defeated, but the save has not yet flagged Act 3 as begun; the Act 3 main story and optional side Bosses unlock only after the awakening / waking interlude.</div>`
+      : `<div>下一步：<span class="bg-next">完成第三幕开场（幕间过渡）</span></div><div class="bg-side">理由：崇高圣母灵丝已击败，但存档尚未标记进入第三幕；完成觉醒/醒来的剧情过渡后才会解锁第三幕主线与可选支线 Boss。</div>`;
   } else {
-    const doneTxt = act===3 ? '第三幕主线已全部击败，可清理剩余可选支线' : '当前幕主线已推进完毕';
-    html += `<div>下一步：<span class="bg-next">${doneTxt}</span></div><div class="bg-side">理由：当前幕没有待挑战的主线强制 Boss${act<3?'，请完成幕间过渡以进入下一幕':''}。</div>`;
+    const doneTxt = en
+      ? (act===3 ? 'All Act 3 main Bosses are defeated — clear up any remaining optional side Bosses' : 'Main story progress for the current act is complete')
+      : (act===3 ? '第三幕主线已全部击败，可清理剩余可选支线' : '当前幕主线已推进完毕');
+    const why = en
+      ? `Current act has no required main Boss left to challenge${act<3?'; complete the interlude to enter the next act':''}.`
+      : `当前幕没有待挑战的主线强制 Boss${act<3?'，请完成幕间过渡以进入下一幕':''}。`;
+    html += en
+      ? `<div>Next: <span class="bg-next">${doneTxt}</span></div><div class="bg-side">Why: ${why}</div>`
+      : `<div>下一步：<span class="bg-next">${doneTxt}</span></div><div class="bg-side">理由：${why}</div>`;
   }
   if(optTodo.length){
-    const names = optTodo.slice(0,3).map(b=>b.zh).join('、');
-    html += `<div class="bg-side">支线可选：${names}${optTodo.length>3?' 等':''}，共 ${optTodo.length} 个可挑战；不影响幕推进，计入 Boss 完成度统计。</div>`;
+    const names = optTodo.slice(0,3).map(b=>bossName(b)).join(en ? ', ' : '、');
+    html += en
+      ? `<div class="bg-side">Optional side Bosses: ${names}${optTodo.length>3?' and more':''} — ${optTodo.length} available to challenge; they do not affect act progression and count toward Boss completion.</div>`
+      : `<div class="bg-side">支线可选：${names}${optTodo.length>3?' 等':''}，共 ${optTodo.length} 个可挑战；不影响幕推进，计入 Boss 完成度统计。</div>`;
   } else {
-    html += `<div class="bg-side">支线可选：当前没有已解锁的可选支线 Boss；支线不影响幕推进。</div>`;
+    html += en
+      ? `<div class="bg-side">Optional side Bosses: none unlocked yet; side Bosses do not affect act progression.</div>`
+      : `<div class="bg-side">支线可选：当前没有已解锁的可选支线 Boss；支线不影响幕推进。</div>`;
   }
-  if(nospoiler) html += `<div class="bg-side">后续幕或尚未满足前置条件的可选支线 Boss 暂不显示。</div>`;
+  if(nospoiler) html += en
+    ? `<div class="bg-side">Optional side Bosses from later acts, or whose prerequisites are not met yet, are hidden for now.</div>`
+    : `<div class="bg-side">后续幕或尚未满足前置条件的可选支线 Boss 暂不显示。</div>`;
   html += '</div>';
   return html;
 }
 function bossEndingTag(b){
   if(!b.endingLabel) return '';
   const ls = Array.isArray(b.endingLabel) ? b.endingLabel : [b.endingLabel];
-  return ls.map(l=>`<span class="tag ending">结局：${l}</span>`).join('');
+  return ls.map(l=>`<span class="tag ending">${L('结局：','Ending: ')}${l}</span>`).join('');
 }
 
 // ============ 真收集物白名单 + 子类型分组 ============
@@ -1409,7 +1530,10 @@ let expandedEquips = new Set(); // 可装备栏目：已展开的装备卡片 ke
 let visitedZones = new Set();   // 存档 scenesVisited 对应的已到达地图区域
 
 function isQuestItem(name){ return !!QUEST_ITEM_MAP[name]; }
-function cName(name){ return COLLECT_MAP[name] || name; }
+function cName(name){
+  if(isEn()) return EN.collect[name] || name;
+  return COLLECT_MAP[name] || name;
+}
 
 // 获取 28 个真收集物（白名单，剔除任务物品）
 function getRealItems(){
@@ -1424,18 +1548,19 @@ function getRealItems(){
 
 // ============ 视图切换 ============
 function currentTitle(){
-  if(currentFlea){ const f=FLEA_DATA.find(x=>x.key===currentFlea); return f? (f.zh+' 的跳蚤') : ''; }
+  if(currentFlea){ const f=FLEA_DATA.find(x=>x.key===currentFlea); return f ? fleaTitle(f) : ''; }
   if(currentItem) return cName(currentItem);
   return '';
 }
 
 function showView(view){
+  currentView = view;
   document.getElementById('listView').classList.toggle('hidden', view!=='list');
   document.getElementById('sourceView').classList.toggle('hidden', view!=='source');
   document.getElementById('mapView').classList.toggle('hidden', view!=='map');
   // 面包屑
   const bc = document.getElementById('breadcrumb');
-  const sectionZh = { home:'首页', boss:'Boss 进度', quest:'任务', collect:'收集物', equip:'可装备' }[currentSection] || '首页';
+  const sectionZh = sectionName();
   if(view==='list'){
     bc.innerHTML = `<span class="crumb current" id="crumbList">${sectionZh}</span>`;
   } else if(view==='source'){
@@ -1444,7 +1569,7 @@ function showView(view){
     document.getElementById('crumbTo1').onclick = ()=>showView('list');
   } else if(view==='map'){
     const zh = currentTitle();
-    bc.innerHTML = `<span class="crumb" id="crumbTo1">${sectionZh}</span><span class="crumb-sep">›</span><span class="crumb" id="crumbTo2">${zh}</span><span class="crumb-sep">›</span><span class="crumb current">地图定位</span>`;
+    bc.innerHTML = `<span class="crumb" id="crumbTo1">${sectionZh}</span><span class="crumb-sep">›</span><span class="crumb" id="crumbTo2">${zh}</span><span class="crumb-sep">›</span><span class="crumb current">${L('地图定位','Map location')}</span>`;
     document.getElementById('crumbTo1').onclick = ()=>showView('list');
     document.getElementById('crumbTo2').onclick = ()=>showView('source');
   }
@@ -1592,8 +1717,8 @@ function renderHomeSection(){
     <div class="section-card" data-section="boss">
       <div class="sc-ico" style="background:rgba(240,114,142,.12)">⚔️</div>
       <div class="sc-main">
-        <div class="sc-name">Boss 进度</div>
-        <div class="sc-desc">已击败、下一个主线强制 Boss 与当前幕可选支线 Boss（非剧透默认）</div>
+        <div class="sc-name">${L('Boss 进度','Boss Progress')}</div>
+        <div class="sc-desc">${L('已击败、下一个主线强制 Boss 与当前幕可选支线 Boss（非剧透默认）','Defeated bosses, the next required main Boss and optional side Bosses in the current act (No Spoiler by default)')}</div>
       </div>
       <div class="sc-count">${currentMode==='nospoiler' ? bossDone : bossDone+'/'+bossActive.length}</div>
       <span class="sc-arrow">›</span>
@@ -1601,8 +1726,8 @@ function renderHomeSection(){
     <div class="section-card" data-section="quest">
       <div class="sc-ico" style="background:rgba(105,162,255,.12)">📋</div>
       <div class="sc-main">
-        <div class="sc-name">任务</div>
-        <div class="sc-desc">主线与支线任务完成进度，含祈愿收集进度</div>
+        <div class="sc-name">${L('任务','Quests')}</div>
+        <div class="sc-desc">${L('主线与支线任务完成进度，含祈愿收集进度','Main and side quest progress, including wish collection progress')}</div>
       </div>
       <div class="sc-count">${mainDone}/${mainQuests.length} · ${sideDone}/${sideQuests}</div>
       <span class="sc-arrow">›</span>
@@ -1610,17 +1735,17 @@ function renderHomeSection(){
     <div class="section-card" data-section="collect">
       <div class="sc-ico" style="background:rgba(92,208,163,.12)">🧭</div>
       <div class="sc-main">
-        <div class="sc-name">收集物</div>
-        <div class="sc-desc">跳蚤救援与各类收集物（念珠串、音筒、钥匙等）</div>
+        <div class="sc-name">${L('收集物','Collectibles')}</div>
+        <div class="sc-desc">${L('跳蚤救援与各类收集物（念珠串、音筒、钥匙等）','Flea rescues and collectibles (rosary strings, records, keys and more)')}</div>
       </div>
-      <div class="sc-count">${collHave}/${collTotal} · 跳蚤${fleaHave}/${FLEA_TOTAL}</div>
+      <div class="sc-count">${collHave}/${collTotal} · ${L('跳蚤','Fleas ')}${fleaHave}/${FLEA_TOTAL}</div>
       <span class="sc-arrow">›</span>
     </div>
     <div class="section-card" data-section="equip">
       <div class="sc-ico" style="background:rgba(240,160,200,.12)">⚙️</div>
       <div class="sc-main">
-        <div class="sc-name">可装备</div>
-        <div class="sc-desc">纹章、红色/蓝色/黄色工具与灵丝技能（支持剧透/非剧透）</div>
+        <div class="sc-name">${L('可装备','Equipment')}</div>
+        <div class="sc-desc">${L('纹章、红色/蓝色/黄色工具与灵丝技能（支持剧透/非剧透）','Crests, red/blue/yellow tools and Silk Skills (Spoiler / No Spoiler supported)')}</div>
       </div>
       <div class="sc-count">${eq.have}/${eq.total}</div>
       <span class="sc-arrow">›</span>
@@ -1630,6 +1755,7 @@ function renderHomeSection(){
 // ============ 收集物栏渲染（跳蚤 + 分组） ============
 function renderCollectSection(){
   const items = getRealItems();
+  const en = isEn();
   // 按模式过滤
   let visible;
   if(currentMode==='nospoiler'){
@@ -1644,7 +1770,7 @@ function renderCollectSection(){
     return ITEM_SUBTYPE[a.name].localeCompare(ITEM_SUBTYPE[b.name]);
   });
 
-  let html = `<div class="section-head"><button class="back-btn">← 返回</button><span class="sh-name">收集物</span></div>`;
+  let html = `<div class="section-head"><button class="back-btn">${L('← 返回','← Back')}</button><span class="sh-name">${L('收集物','Collectibles')}</span></div>`;
 
   const byType = {};
   for(const it of visible){ (byType[it.subtype]=byType[it.subtype]||[]).push(it); }
@@ -1653,18 +1779,18 @@ function renderCollectSection(){
   const fleaHave = FLEA_DATA.filter(f=>fleaMap[f.key]).length;
   const fleaList = FLEA_DATA.slice().sort((a,b)=>(fleaMap[a.key]?1:0)-(fleaMap[b.key]?1:0));
   const fleaOpen = expandedGroups.has('flea');
-  html += `<div class="group-head${fleaOpen?' open':''}" data-group="flea"><span class="gh-arrow">▶</span><span class="gt-name" style="color:${FLEA_COLOR}">跳蚤收集 · 救援</span><span class="gt-count">${fleaHave}/${FLEA_TOTAL}</span><span class="gt-bar"></span></div>`;
+  html += `<div class="group-head${fleaOpen?' open':''}" data-group="flea"><span class="gh-arrow">▶</span><span class="gt-name" style="color:${FLEA_COLOR}">${L('跳蚤收集 · 救援','Flea Rescues')}</span><span class="gt-count">${fleaHave}/${FLEA_TOTAL}</span><span class="gt-bar"></span></div>`;
   html += `<div class="group-body${fleaOpen?' open':''}" data-group="flea">`;
   html += `<div class="progress-wrap"><div class="progress-bar" style="width:${FLEA_TOTAL?(fleaHave/FLEA_TOTAL*100):0}%;background:${FLEA_COLOR}"></div></div>`;
   for(const f of fleaList){
     const saved = fleaMap[f.key];
-    const statusTag = saved ? '<span class="tag green">已收集</span>' : '<span class="tag red">未收集</span>';
+    const statusTag = saved ? `<span class="tag green">${L('已收集','Rescued')}</span>` : `<span class="tag red">${L('未收集','Not rescued')}</span>`;
     html += `<div class="item-card" data-flea="${f.key}">
       <div class="ic-icon">${fleaSVG(24)}</div>
       <div class="ic-main">
-        <div class="ic-name">${f.zh} 的跳蚤</div>
-        <div class="ic-en">Flea · ${f.scene}</div>
-        <div class="ic-meta">${statusTag}<span class="tag gray">救援点</span></div>
+        <div class="ic-name">${fleaTitle(f)}</div>
+        ${en ? '' : `<div class="ic-en">Flea · ${f.scene}</div>`}
+        <div class="ic-meta">${statusTag}<span class="tag gray">${L('救援点','Rescue point')}</span></div>
       </div>
       <span class="ic-arrow">›</span>
     </div>`;
@@ -1677,12 +1803,12 @@ function renderCollectSection(){
     const have = list.filter(i=>i.amount>0).length;
     const gk = 'st-'+st.key;
     const open = expandedGroups.has(gk);
-    html += `<div class="group-head${open?' open':''}" data-group="${gk}"><span class="gh-arrow">▶</span><span class="gt-name">${st.zh}</span><span class="gt-count">${have}/${list.length}</span><span class="gt-bar"></span></div>`;
+    html += `<div class="group-head${open?' open':''}" data-group="${gk}"><span class="gh-arrow">▶</span><span class="gt-name">${subtypeName(st)}</span><span class="gt-count">${have}/${list.length}</span><span class="gt-bar"></span></div>`;
     html += `<div class="group-body${open?' open':''}" data-group="${gk}">`;
     for(const it of list){
       const statusTag = itemStatusTag(it.name, it);
       const locCount = (LOCATION_DATA.items[it.name]||[]).length;
-      const locTag = locCount>0 ? `<span class="tag gray">${locCount} 处位置</span>` : (ITEM_SOURCE[it.name] ? `<span class="tag gray">可查看来源</span>` : `<span class="tag gray">获取方式待补全</span>`);
+      const locTag = locCount>0 ? `<span class="tag gray">${en ? locCount + (locCount===1?' location':' locations') : locCount + ' 处位置'}</span>` : (ITEM_SOURCE[it.name] ? `<span class="tag gray">${L('可查看来源','Source info')}</span>` : `<span class="tag gray">${L('获取方式待补全','Acquisition unknown')}</span>`);
       const icoImg = COLLECT_ICON_IMG[it.name];
       const iconInner = icoImg
         ? `<img class="ic-ico-img" src="collect_icons/${icoImg}" alt="" onerror="this.remove()">`
@@ -1691,7 +1817,7 @@ function renderCollectSection(){
         <div class="ic-icon${icoImg?' ic-has-img':''}">${iconInner}</div>
         <div class="ic-main">
           <div class="ic-name">${it.zh}</div>
-          <div class="ic-en">${it.name}</div>
+          ${en ? '' : `<div class="ic-en">${it.name}</div>`}
           <div class="ic-meta">${statusTag}${locTag}</div>
         </div>
         <span class="ic-arrow">›</span>
@@ -1701,7 +1827,7 @@ function renderCollectSection(){
   }
 
   if(!html){
-    html = `<div class="empty-state"><div class="es-title">暂无数据</div><div class="es-sub">导入存档后即可查看</div></div>`;
+    html = `<div class="empty-state"><div class="es-title">${L('暂无数据','No data')}</div><div class="es-sub">${L('导入存档后即可查看','Import a save to view this section')}</div></div>`;
   }
   return html;
 }
@@ -1725,69 +1851,69 @@ function renderBossSection(){
   const optTodoAll = pendingAll.filter(b=>!b.required);
   const optTodo = nospoiler ? optTodoAll.filter(b=>bossUnlockMet(b, act)) : optTodoAll;
 
-  let out = `<div class="section-head"><button class="back-btn">← 返回</button><span class="sh-name">⚔️ Boss 进度</span></div>`;
+  let out = `<div class="section-head"><button class="back-btn">${L('← 返回','← Back')}</button><span class="sh-name">${L('⚔️ Boss 进度','⚔️ Boss Progress')}</span></div>`;
   out += bossGuideHTML(act, activeBosses, nextReq, optTodo, nospoiler);
 
   // ---- 已击败（可折叠分组；非剧透不显示 Boss 总数）----
   const doneOpen = expandedGroups.has('boss-done');
   const doneCount = nospoiler ? `${done.length}` : `${done.length}/${activeBosses.length}`;
-  out += `<div class="group-head${doneOpen?' open':''}" data-group="boss-done"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--green)">已击败</span><span class="gt-count">${doneCount}</span><span class="gt-bar"></span></div>`;
+  out += `<div class="group-head${doneOpen?' open':''}" data-group="boss-done"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--green)">${L('已击败','Defeated')}</span><span class="gt-count">${doneCount}</span><span class="gt-bar"></span></div>`;
   out += `<div class="group-body${doneOpen?' open':''}" data-group="boss-done">`;
-  if(done.length===0) out += `<div style="font-size:12px;color:var(--muted);padding:4px 2px 8px">暂无已击败的 Boss</div>`;
+  if(done.length===0) out += `<div style="font-size:12px;color:var(--muted);padding:4px 2px 8px">${L('暂无已击败的 Boss','No Bosses defeated yet')}</div>`;
   for(const b of done){
-    const meta = `<span class="tag green">已击败</span>${bossTypeTag(b)}${bossEndingTag(b)}${bossDlcTag(b)}${bossPhaseTag(b)}${bossQuestChip(b)}`;
+    const meta = `<span class="tag green">${L('已击败','Defeated')}</span>${bossTypeTag(b)}${bossEndingTag(b)}${bossDlcTag(b)}${bossPhaseTag(b)}${bossQuestChip(b)}`;
     out += bossCardHTML(b, meta);
   }
   out += `</div>`;
 
   // ---- 主线待挑战（可折叠分组，排在原「待挑战」位置）----
   const mainOpen = expandedGroups.has('boss-todo');
-  out += `<div class="group-head${mainOpen?' open':''}" data-group="boss-todo"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--red)">主线待挑战</span><span class="gt-count">${mainTodo.length}</span><span class="gt-bar"></span></div>`;
+  out += `<div class="group-head${mainOpen?' open':''}" data-group="boss-todo"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--red)">${L('主线待挑战','Main · To Defeat')}</span><span class="gt-count">${mainTodo.length}</span><span class="gt-bar"></span></div>`;
   out += `<div class="group-body${mainOpen?' open':''}" data-group="boss-todo">`;
   if(mainTodo.length===0){
     const emptyMain = nospoiler
-      ? ((act===2 && pdFlag('encounteredSilk') && !pdFlag('act3_wokeUp')) ? '第二幕主线已完成，等待第三幕开场过渡。' : '主线强制 Boss 已全部击败。')
-      : '暂无待挑战的主线 Boss';
+      ? ((act===2 && pdFlag('encounteredSilk') && !pdFlag('act3_wokeUp')) ? L('第二幕主线已完成，等待第三幕开场过渡。','Act 2 main story complete — waiting for the Act 3 opening interlude.') : L('主线强制 Boss 已全部击败。','All required main Bosses have been defeated.'))
+      : L('暂无待挑战的主线 Boss','No main Bosses left to challenge');
     out += `<div style="font-size:12px;color:${nospoiler?'var(--green)':'var(--muted)'};padding:4px 2px 8px">${emptyMain}</div>`;
   } else {
     if(nospoiler && nextReq.length>1){
       if(nextIsEither){
-        out += `<div style="font-size:12px;color:var(--amber);margin:4px 2px 8px;line-height:1.6">主线路线二选一：以下 ${nextReq.length} 个 Boss 为同一主线的不同路线，击败其中任意一个即可推进主线：${nextReq.map(b=>b.zh).join(' / ')}</div>`;
+        out += `<div style="font-size:12px;color:var(--amber);margin:4px 2px 8px;line-height:1.6">${L(`主线路线二选一：以下 ${nextReq.length} 个 Boss 为同一主线的不同路线，击败其中任意一个即可推进主线：${nextReq.map(b=>b.zh).join(' / ')}`, `Main path — alternative routes: the ${nextReq.length} Bosses below are different routes for the same main objective; defeat any one of them to advance: ${nextReq.map(b=>bossName(b)).join(' / ')}`)}</div>`;
       } else {
-        out += `<div style="font-size:12px;color:var(--amber);margin:4px 2px 8px;line-height:1.6">多结局分支：以下 ${nextReq.length} 个 Boss 为不同结局的主线 Boss，已同时列出：${nextReq.map(b=>`${b.zh}（${Array.isArray(b.endingLabel)?b.endingLabel.join('/'):(b.endingLabel||'结局')}）`).join('、')}</div>`;
+        out += `<div style="font-size:12px;color:var(--amber);margin:4px 2px 8px;line-height:1.6">${L(`多结局分支：以下 ${nextReq.length} 个 Boss 为不同结局的主线 Boss，已同时列出：${nextReq.map(b=>`${b.zh}（${Array.isArray(b.endingLabel)?b.endingLabel.join('/'):(b.endingLabel||'结局')}）`).join('、')}`, `Multiple ending branches: the ${nextReq.length} Bosses below are main Bosses tied to different endings; all are listed: ${nextReq.map(b=>`${bossName(b)} (${Array.isArray(b.endingLabel)?b.endingLabel.join('/'):(b.endingLabel||'Ending')})`).join(', ')}`)}</div>`;
       }
     }
     for(const b of mainTodo){
       const isNext = nospoiler && nextReqFields.has(b.field);
-      const nextLabel = nextIsEither ? '下一个主线 Boss（二选一）' : '下一个主线 Boss';
+      const nextLabel = nextIsEither ? L('下一个主线 Boss（二选一）','Next main Boss (either one)') : L('下一个主线 Boss','Next main Boss');
       const meta = (isNext?`<span class="tag gold">${nextLabel}</span>`:'')
-        + '<span class="tag red">未击败</span>'
+        + `<span class="tag red">${L('未击败','Not defeated')}</span>`
         + (isNext ? '' : bossTypeTag(b))
         + bossEndingTag(b) + bossDlcTag(b) + bossPhaseTag(b) + bossQuestChip(b);
       out += bossCardHTML(b, meta, { next: isNext });
     }
   }
   if(nospoiler && mainTodo.length>0 && hiddenMain>0){
-    out += `<div style="font-size:12px;color:var(--muted);margin:4px 2px 10px">后续主线强制 Boss 已隐藏（切换「剧透」可查看全部）。</div>`;
+    out += `<div style="font-size:12px;color:var(--muted);margin:4px 2px 10px">${L('后续主线强制 Boss 已隐藏（切换「剧透」可查看全部）。','Later required main Bosses are hidden (switch to Spoiler to see all).')}</div>`;
   }
   out += `</div>`;
 
   // ---- 可选待挑战（可折叠分组；非剧透仅显示当前幕已解锁的支线，剧透显示全部）----
   const optOpen = expandedGroups.has('boss-option');
-  out += `<div class="group-head${optOpen?' open':''}" data-group="boss-option"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--amber)">可选待挑战</span><span class="gt-count">${optTodo.length}</span><span class="gt-bar"></span></div>`;
+  out += `<div class="group-head${optOpen?' open':''}" data-group="boss-option"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--amber)">${L('可选待挑战','Optional · To Defeat')}</span><span class="gt-count">${optTodo.length}</span><span class="gt-bar"></span></div>`;
   out += `<div class="group-body${optOpen?' open':''}" data-group="boss-option">`;
   if(optTodo.length===0){
-    out += `<div style="font-size:12px;color:var(--muted);padding:4px 2px 8px">暂无可选支线 Boss 待挑战。</div>`;
+    out += `<div style="font-size:12px;color:var(--muted);padding:4px 2px 8px">${L('暂无可选支线 Boss 待挑战。','No optional side Bosses left to challenge.')}</div>`;
   } else {
     for(const b of optTodo){
-      const meta = `${bossTypeTag(b)}<span class="tag red">未击败</span>`
+      const meta = `${bossTypeTag(b)}<span class="tag red">${L('未击败','Not defeated')}</span>`
         + bossEndingTag(b) + bossDlcTag(b) + bossPhaseTag(b) + bossQuestChip(b);
       out += bossCardHTML(b, meta);
     }
     if(nospoiler){
       const optNote = optTodoAll.length > optTodo.length
-        ? '以上为当前幕已解锁的可选支线 Boss；后续幕或尚未满足前置条件的可选支线 Boss 已隐藏（切换「剧透」可查看全部）。'
-        : '以上为当前幕已解锁的可选支线 Boss。';
+        ? L('以上为当前幕已解锁的可选支线 Boss；后续幕或尚未满足前置条件的可选支线 Boss 已隐藏（切换「剧透」可查看全部）。','Optional side Bosses shown above are the ones unlocked in the current act; those from later acts or with unmet prerequisites are hidden (switch to Spoiler to see all).')
+        : L('以上为当前幕已解锁的可选支线 Boss。','Optional side Bosses shown above are the ones unlocked in the current act.');
       out += `<div style="font-size:12px;color:var(--muted);margin:4px 2px 10px">${optNote}</div>`;
     }
   }
@@ -1796,10 +1922,10 @@ function renderBossSection(){
   // 黑化替换版：原版已击败则不出现（仅剧透模式展示说明，不计入待挑战）
   if(!nospoiler){
     for(const b of absent){
-      out += bossCardHTML(b, `<span class="tag gray">本档不出现</span>${bossPhaseTag(b)}`, { dim:true, icon:false });
+      out += bossCardHTML(b, `<span class="tag gray">${L('本档不出现','Not in this save')}</span>${bossPhaseTag(b)}`, { dim:true, icon:false });
     }
     if(absent.length){
-      out += `<div style="font-size:12px;color:var(--muted);margin:4px 2px 10px">${absent.map(b=>`原版 Boss 已击败，黑化替换版「${b.zh}」本周目不会出现，不计入待挑战。`).join('')}</div>`;
+      out += `<div style="font-size:12px;color:var(--muted);margin:4px 2px 10px">${absent.map(b=>L(`原版 Boss 已击败，黑化替换版「${b.zh}」本周目不会出现，不计入待挑战。`, `The original Boss has been defeated, so the darkened variant “${bossName(b)}” will not appear in this playthrough and is not counted as pending.`)).join('')}</div>`;
     }
   }
   return out;
@@ -1843,27 +1969,33 @@ function questCollectProgress(q){
 
 function questDetailHTML(q){
   const cp = questCollectProgress(q);
+  const en = isEn();
   let h = `<div class="quest-detail${expandedQuests.has(q.name)?' open':''}" data-qdetail="${q.name}">`;
-  if(q.desc) h += `<div class="qd-desc">${q.desc}</div>`;
-  h += `<div class="qd-row"><span class="qd-k">类型</span><span class="qd-val">${q.type}${q.board && q.board!==q.type && q.type!=='主线' ? ' · '+q.board : ''}</span></div>`;
-  if(q.req) h += `<div class="qd-row"><span class="qd-k">要求</span><span class="qd-val">${q.req}</span></div>`;
-  if(q.reward) h += `<div class="qd-row"><span class="qd-k">奖励</span><span class="qd-val qd-reward">${q.reward}</span></div>`;
+  const exDesc = questDesc(q);
+  if(exDesc) h += `<div class="qd-desc">${exDesc}</div>`;
+  h += `<div class="qd-row"><span class="qd-k">${L('类型','Type')}</span><span class="qd-val">${questTypeName(q.type)}${q.board && q.board!==q.type && q.type!=='主线' ? ' · '+boardName(q.board) : ''}</span></div>`;
+  const exReq = questReq(q);
+  if(exReq) h += `<div class="qd-row"><span class="qd-k">${L('要求','Requires')}</span><span class="qd-val">${exReq}</span></div>`;
+  const exReward = questReward(q);
+  if(exReward) h += `<div class="qd-row"><span class="qd-k">${L('奖励','Reward')}</span><span class="qd-val qd-reward">${exReward}</span></div>`;
   if(cp){
     const pct = cp.total ? (cp.done / cp.total * 100) : 0;
     const full = cp.done >= cp.total;
     h += `<div class="qd-collect">
-      <div class="qd-collect-head"><span class="qdc-title">收集进度</span><span class="qdc-num">${cp.done}/${cp.total}</span></div>
+      <div class="qd-collect-head"><span class="qdc-title">${L('收集进度','Collected')}</span><span class="qdc-num">${cp.done}/${cp.total}</span></div>
       <div class="progress-wrap" style="margin-top:4px"><div class="progress-bar" style="width:${pct.toFixed(1)}%;background:${full?'var(--green)':'var(--gold)'}"></div></div>
       <div class="qd-items">`;
     for(const it of cp.items){
       const ok = it.cur >= it.need;
+      const nm = en ? (it.en || it.name) : it.name;
+      const sub = en ? '' : `<span class="qi-en">${it.en||''}</span>`;
       h += `<div class="qd-item${ok?' done':''}">
         <span class="qi-ico">${ok?'✔':'○'}</span>
-        <span class="qi-name">${it.name}<span class="qi-en">${it.en||''}</span></span>
+        <span class="qi-name">${nm}${sub}</span>
         <span class="qi-num">${it.cur}/${it.need}</span>
       </div>`;
     }
-    h += `</div><div class="qd-collect-tip">此类祈愿收集物没有固定拾取地点，会随任务进程在指定区域刷取，或通过对应 NPC 交付取得；这里只记录收集进度。</div></div>`;
+    h += `</div><div class="qd-collect-tip">${L('此类祈愿收集物没有固定拾取地点，会随任务进程在指定区域刷取，或通过对应 NPC 交付取得；这里只记录收集进度。','These wish items have no fixed pickup spots: they are farmed in specific areas as the quest progresses, or handed in to the matching NPC. Only collection progress is tracked here.')}</div></div>`;
   }
   h += `</div>`;
   return h;
@@ -1874,15 +2006,17 @@ function questCardHTML(q, isMain){
   const st = questMap[q.name];
   const completed = !!(st && st.completed);
   const accepted = !!(st && st.accepted);
-  const tag = completed ? '<span class="tag green">已完成</span>' : (accepted ? '<span class="tag amber">进行中</span>' : '<span class="tag gray">未接取</span>');
+  const tag = completed ? `<span class="tag green">${L('已完成','Completed')}</span>` : (accepted ? `<span class="tag amber">${L('进行中','In progress')}</span>` : `<span class="tag gray">${L('未接取','Not accepted')}</span>`);
   const cp = questCollectProgress(q);
   const icoBg = isMain ? 'rgba(233,195,107,.12)' : 'rgba(105,162,255,.12)';
+  const hasBoard = q.board && q.board!=='-' && q.type!=='主线';
+  const enLine = isEn() ? (hasBoard ? `<div class="ic-en">${boardName(q.board)}</div>` : '') : `<div class="ic-en">${q.en}${hasBoard ? ' · '+q.board : ''}</div>`;
   let card = `<div class="item-card quest-card${open?' open':''}" data-quest="${q.name}">
     <div class="ic-icon" style="background:${icoBg}">${questTypeIcon(q.type)}</div>
     <div class="ic-main">
-      <div class="ic-name">${q.zh}</div>
-      <div class="ic-en">${q.en}${q.board && q.board!=='-' && q.type!=='主线' ? ' · '+q.board : ''}</div>
-      <div class="ic-meta">${tag}<span class="tag gray">${q.type}</span>${cp && (cp.done>0 || accepted) ? `<span class="tag gold">收集 ${cp.done}/${cp.total}</span>` : ''}</div>
+      <div class="ic-name">${questDisplayName(q)}</div>
+      ${enLine}
+      <div class="ic-meta">${tag}<span class="tag gray">${questTypeName(q.type)}</span>${cp && (cp.done>0 || accepted) ? `<span class="tag gold">${L('收集','Collected')} ${cp.done}/${cp.total}</span>` : ''}</div>
     </div>
     <span class="ic-arrow q-arrow">›</span>
   </div>`;
@@ -1925,8 +2059,11 @@ function questJumpChip(questName){
   const q = QUEST_NAME_MAP[questName];
   if(!q) return '';
   const st = questMap[questName];
-  const state = (st && st.completed) ? '已完成' : ((st && st.accepted) ? '进行中' : '未接取');
-  return `<button type="button" class="qjump" data-jump-quest="${questName}" title="跳转到任务「${q.zh}」（${q.type} · ${state}）"><span>📋 关联支线：${q.zh}</span><span class="qj-arrow">›</span></button>`;
+  const en = isEn();
+  const state = (st && st.completed) ? L('已完成','Completed') : ((st && st.accepted) ? L('进行中','In progress') : L('未接取','Not accepted'));
+  const title = en ? `Jump to quest “${q.en}” (${questTypeName(q.type)} · ${state})` : `跳转到任务「${q.zh}」（${q.type} · ${state}）`;
+  const label = en ? `📋 Related quest: ${q.en}` : `📋 关联支线：${q.zh}`;
+  return `<button type="button" class="qjump" data-jump-quest="${questName}" title="${title}"><span>${label}</span><span class="qj-arrow">›</span></button>`;
 }
 function jumpToQuest(questName){
   const q = QUEST_NAME_MAP[questName];
@@ -1952,12 +2089,12 @@ function renderQuestSection(){
   mainQuests.sort(sortFn);
   sideQuests.sort(sortFn);
 
-  let out = `<div class="section-head"><button class="back-btn">← 返回</button><span class="sh-name">📋 任务</span></div>`;
+  let out = `<div class="section-head"><button class="back-btn">${L('← 返回','← Back')}</button><span class="sh-name">${L('📋 任务','📋 Quests')}</span></div>`;
 
   // ---- 主线任务 ----
   const mainDone = mainQuests.filter(q=>q.completed).length;
   const mainOpen = expandedGroups.has('quest-main');
-  out += `<div class="group-head${mainOpen?' open':''}" data-group="quest-main"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--gold)">🎯 主线任务</span><span class="gt-count">${mainDone}/${mainQuests.length}</span><span class="gt-bar"></span></div>`;
+  out += `<div class="group-head${mainOpen?' open':''}" data-group="quest-main"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--gold)">${L('🎯 主线任务','🎯 Main Quests')}</span><span class="gt-count">${mainDone}/${mainQuests.length}</span><span class="gt-bar"></span></div>`;
   out += `<div class="group-body${mainOpen?' open':''}" data-group="quest-main">`;
   for(const q of mainQuests){
     out += questCardHTML(q, true);
@@ -1967,7 +2104,7 @@ function renderQuestSection(){
   // ---- 支线任务（祈愿 Wishes）----
   const sideDone = sideQuests.filter(q=>q.completed).length;
   const sideOpen = expandedGroups.has('quest-side');
-  out += `<div class="group-head${sideOpen?' open':''}" data-group="quest-side"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--blue)">📋 支线任务（祈愿）</span><span class="gt-count">${sideDone}/${sideQuests.length}</span><span class="gt-bar"></span></div>`;
+  out += `<div class="group-head${sideOpen?' open':''}" data-group="quest-side"><span class="gh-arrow">▶</span><span class="gt-name" style="color:var(--blue)">${L('📋 支线任务（祈愿）','📋 Side Quests (Wishes)')}</span><span class="gt-count">${sideDone}/${sideQuests.length}</span><span class="gt-bar"></span></div>`;
   out += `<div class="group-body${sideOpen?' open':''}" data-group="quest-side">`;
   let shown = 0;
   for(const q of sideQuests){
@@ -1975,7 +2112,7 @@ function renderQuestSection(){
     out += questCardHTML(q, false);
     shown++;
   }
-  if(shown===0) out += `<div class="empty-state"><div class="es-sub">当前模式下没有可显示的支线任务</div></div>`;
+  if(shown===0) out += `<div class="empty-state"><div class="es-sub">${L('当前模式下没有可显示的支线任务','No side quests to show in the current mode')}</div></div>`;
   out += `</div>`;
   return out;
 }
@@ -1985,62 +2122,67 @@ const EQUIP_COLOR = { crest:'#e9c36b', red:'#f0728e', blue:'#69a2ff', yellow:'#e
 const EQUIP_ICON  = { crest:'🛡️', red:'⚔️', blue:'🔷', yellow:'🧭', skill:'✨', gear:'🎒' };
 const EQUIP_ICON_IMG = {"Hunter": "hunter.png", "Hunter_v2": "hunter_v2.png", "Reaper": "reaper.png", "Wanderer": "wanderer.png", "Warrior": "warrior.png", "Witch": "witch.png", "Toolmaster": "toolmaster.png", "Spell": "spell.png", "Seafarer": "seafarer.png", "Straight Pin": "straight_pin.png", "Threefold Pin": "threefold_pin.png", "Sting Shard": "sting_shard.png", "Tack": "tack.png", "Harpoon": "harpoon.png", "Curveclaw": "curveclaw.png", "Curvesickle": "curvesickle.png", "Shakra Ring": "shakra_ring.png", "Pimpillo": "pimpillo.png", "Saltpillo": "saltpillo.png", "Conch Drill": "conch_drill.png", "Silkshot": "silkshot.png", "Silkshot Forge": "silkshot_forge.png", "Silkshot Architect": "silkshot_architect.png", "Screw Attack": "screw_attack.png", "Cogwork Saw": "cogwork_saw.png", "Cogwork Flier": "cogwork_flier.png", "Rosary Cannon": "rosary_cannon.png", "Lightning Rod": "lightning_rod.png", "Flintslate": "flintslate.png", "Snare Setter": "snare_setter.png", "Flea Brew": "flea_brew.png", "Lifeblood Syringe": "lifeblood_syringe.png", "Extractor": "extractor.png", "Linecaster": "linecaster.png", "Mosscreep Tool 1": "mosscreep_tool_1.png", "Mosscreep Tool 2": "mosscreep_tool_2.png", "Lava Charm": "lava_charm.png", "Bell Bind": "bell_bind.png", "Poison Pouch": "poison_pouch.png", "Fractured Mask": "fractured_mask.png", "Multibind": "multibind.png", "White Ring": "white_ring.png", "Brolly Spike": "brolly_spike.png", "Quickbind": "quickbind.png", "Spool Extender": "spool_extender.png", "Reserve Bind": "reserve_bind.png", "Dazzle Bind": "dazzle_bind.png", "Dazzle Bind Upg": "dazzle_bind_upg.png", "Memory Crystal": "memory_crystal.png", "Thief Claw": "thief_claw.png", "Volt Filament": "volt_filament.png", "Quick Sling": "quick_sling.png", "Wreath of Purity": "wreath_of_purity.png", "Longneedle": "longneedle.png", "Salt Satchel": "salt_satchel.png", "Wisp Lantern": "wisp_lantern.png", "Flea Charm": "flea_charm.png", "Pinstress": "pinstress.png", "Deep Pearl": "deep_pearl.png", "Compass": "compass.png", "Bone Necklace": "bone_necklace.png", "Rosary Magnet": "rosary_magnet.png", "Weighted Anklet": "weighted_anklet.png", "Barbed Wire": "barbed_wire.png", "Dead Mans Purse": "dead_mans_purse.png", "Shell Satchel": "shell_satchel.png", "Magnetite Dice": "magnetite_dice.png", "Scuttlebrace": "scuttlebrace.png", "Wallcling": "wallcling.png", "Spider Strings": "spider_strings.png", "Silkspeed Anklets": "silkspeed_anklets.png", "Thief Charm": "thief_charm.png", "Trextant": "trextant.png", "Silk Spear": "silk_spear.png", "Thread Sphere": "thread_sphere.png", "Parry": "parry.png", "__ToolPouch": "toolpouch.png"};
 const EQUIP_TYPE_ZH = { crest:'纹章', red:'红色工具', blue:'蓝色工具', yellow:'黄色工具', skill:'灵丝技能', gear:'装备 · 容量' };
+function equipTypeName(kind){ return isEn() ? (EN.equipType[kind] || kind) : (EQUIP_TYPE_ZH[kind] || ''); }
 
 function equipCardHTML(kind, item){
   const key = item.key;
+  const en = isEn();
   const open = expandedEquips.has(key);
   const unlocked = equipUnlocked(kind, key);
   const color = EQUIP_COLOR[kind] || 'var(--gold)';
-  const typeZh = EQUIP_TYPE_ZH[kind] || '';
+  const typeZh = equipTypeName(kind);
   const ico = EQUIP_ICON[kind] || '⚙️';
   const guide = unlocked ? null : equipGuideOf(kind, item);
   const lockedNote = (!unlocked && !guide) ? equipLockedNote(kind, key) : '';
-  let tags = unlocked ? '<span class="tag green">已获得</span>' : '<span class="tag red">未获得</span>';
-  if(lockedNote) tags += '<span class="tag gray">本周目不可获得</span>';
+  let tags = unlocked ? `<span class="tag green">${L('已获得','Owned')}</span>` : `<span class="tag red">${L('未获得','Not owned')}</span>`;
+  if(lockedNote) tags += `<span class="tag gray">${L('本周目不可获得','Unavailable this playthrough')}</span>`;
   tags += `<span class="tag gray">${typeZh}</span>`;
   const st = kind==='crest' ? equipCrests[key] : equipTools[key];
-  if(unlocked && kind!=='crest' && kind!=='gear' && st && st.amount>0) tags += `<span class="tag gold">剩余 ${st.amount}</span>`;
+  if(unlocked && kind!=='crest' && kind!=='gear' && st && st.amount>0) tags += `<span class="tag gold">${L('剩余 '+st.amount, st.amount+' left')}</span>`;
   let extra = '';
   if(kind==='crest' && unlocked && st && st.slots && st.slots.length){
     const sl = st.slots, unl = sl.filter(x=>x.IsUnlocked).length;
-    extra = `<div class="qd-row"><span class="qd-k">槽位</span><span class="qd-val">共 ${sl.length} 个槽位（纪念盒解锁 ${unl} 个），当前装备 ${sl.filter(x=>x.EquippedTool).length} 件工具</span></div>`;
+    extra = `<div class="qd-row"><span class="qd-k">${L('槽位','Slots')}</span><span class="qd-val">${L(`共 ${sl.length} 个槽位（纪念盒解锁 ${unl} 个），当前装备 ${sl.filter(x=>x.EquippedTool).length} 件工具`, `${sl.length} slots total (${unl} unlocked with Memory Lockets), ${sl.filter(x=>x.EquippedTool).length} tools equipped`)}</span></div>`;
   }
   if(kind==='gear'){
     const pd = (currentData && currentData.playerData) || {};
-    extra = `<div class="qd-row"><span class="qd-k">强化</span><span class="qd-val">工具袋强化 ${pd.ToolPouchUpgrades||0}/4 · 制作匣强化 ${pd.ToolKitUpgrades||0}/4</span></div>`;
+    extra = `<div class="qd-row"><span class="qd-k">${L('强化','Upgrades')}</span><span class="qd-val">${L(`工具袋强化 ${pd.ToolPouchUpgrades||0}/4 · 制作匣强化 ${pd.ToolKitUpgrades||0}/4`, `Tool Pouch upgrades ${pd.ToolPouchUpgrades||0}/4 · Crafting Kit upgrades ${pd.ToolKitUpgrades||0}/4`)}</span></div>`;
   }
   const imgFile = EQUIP_ICON_IMG[key];
   const iconInner = imgFile
     ? `<img class="eq-ico-img" src="equip_icons/${imgFile}" alt="" onerror="this.parentNode.textContent='${ico}'">`
     : ico;
+  const desc = equipDesc(kind, item);
+  const src = equipSource(kind, item);
   return `<div class="item-card equip-card${open?' open':''}${guide?' guide':''}" data-equip="${key}" data-kind="${kind}">
     <div class="ic-icon eq-icon" style="background:${color}22;color:${color};font-size:19px">${iconInner}</div>
     <div class="ic-main">
-      <div class="ic-name">${item.zh}</div>
-      <div class="ic-en">${item.en}</div>
+      <div class="ic-name">${en ? item.en : item.zh}</div>
+      ${en ? '' : `<div class="ic-en">${item.en}</div>`}
       <div class="ic-meta">${tags}</div>
     </div>
     <span class="ic-arrow q-arrow">›</span>
   </div>
   <div class="quest-detail equip-detail${open?' open':''}" data-edetail="${key}">
-    <div class="qd-desc">${item.desc||'—'}</div>
-    <div class="qd-row"><span class="qd-k">类型</span><span class="qd-val">${typeZh}</span></div>
-    <div class="qd-row"><span class="qd-k">来源</span><span class="qd-val">${item.source||'—'}</span></div>
-    ${(guide && guide.hint && guide.hint!==(item.source||'')) ? `<div class="qd-row"><span class="qd-k" style="color:var(--gold)">引导</span><span class="qd-val">${guide.hint}</span></div>` : ''}
-    ${lockedNote ? `<div class="qd-row"><span class="qd-k">提示</span><span class="qd-val">${lockedNote}</span></div>` : ''}
+    <div class="qd-desc">${desc}</div>
+    <div class="qd-row"><span class="qd-k">${L('类型','Type')}</span><span class="qd-val">${typeZh}</span></div>
+    <div class="qd-row"><span class="qd-k">${L('来源','Source')}</span><span class="qd-val">${src}</span></div>
+    ${(guide && guide.hint && guide.hint!==src) ? `<div class="qd-row"><span class="qd-k" style="color:var(--gold)">${L('引导','Guide')}</span><span class="qd-val">${guide.hint}</span></div>` : ''}
+    ${lockedNote ? `<div class="qd-row"><span class="qd-k">${L('提示','Note')}</span><span class="qd-val">${lockedNote}</span></div>` : ''}
     ${extra}
   </div>`;
 }
 
 function renderEquipSection(){
   const nospoiler = currentMode==='nospoiler';
+  const en = isEn();
   const groups = [
-    { gk:'eq-crest',  title:'纹章',                 kind:'crest',  list:EQUIP_CRESTS },
-    { gk:'eq-red',    title:'红色工具 · 攻击消耗',   kind:'red',    list:EQUIP_RED },
-    { gk:'eq-blue',   title:'蓝色工具 · 战斗辅助',   kind:'blue',   list:EQUIP_BLUE },
-    { gk:'eq-yellow', title:'黄色工具 · 探索收集',   kind:'yellow', list:EQUIP_YELLOW },
-    { gk:'eq-skill',  title:'灵丝技能',             kind:'skill',  list:EQUIP_SKILLS },
-    { gk:'eq-gear',   title:'工具袋 & 制作匣',       kind:'gear',   list:EQUIP_GEAR },
+    { gk:'eq-crest',  title:L('纹章', EN.equipGroup.crest),               kind:'crest',  list:EQUIP_CRESTS },
+    { gk:'eq-red',    title:L('红色工具 · 攻击消耗', EN.equipGroup.red),   kind:'red',    list:EQUIP_RED },
+    { gk:'eq-blue',   title:L('蓝色工具 · 战斗辅助', EN.equipGroup.blue),  kind:'blue',   list:EQUIP_BLUE },
+    { gk:'eq-yellow', title:L('黄色工具 · 探索收集', EN.equipGroup.yellow), kind:'yellow', list:EQUIP_YELLOW },
+    { gk:'eq-skill',  title:L('灵丝技能', EN.equipGroup.skill),           kind:'skill',  list:EQUIP_SKILLS },
+    { gk:'eq-gear',   title:L('工具袋 & 制作匣', EN.equipGroup.gear),      kind:'gear',   list:EQUIP_GEAR },
   ];
 
   // 汇总本阶段可获取的未获得装备
@@ -2052,10 +2194,10 @@ function renderEquipSection(){
     }
   }
 
-  let out = `<div class="section-head"><button class="back-btn">← 返回</button><span class="sh-name">⚙️ 可装备</span></div>`;
+  let out = `<div class="section-head"><button class="back-btn">${L('← 返回','← Back')}</button><span class="sh-name">${L('⚙️ 可装备','⚙️ Equipment')}</span></div>`;
   out += `<div style="font-size:12px;color:var(--muted);margin:0 2px 8px">${nospoiler
-    ? '非剧透模式：显示已获得的装备，以及现阶段在已去过区域可获取的未获得装备（金色边框），完整清单见页面底部（点击展开）。其余未到达区域 / 第三幕 / DLC / 未满足进度锁定的内容不会显示，切换顶部「剧透」可查看全部。'
-    : '剧透模式：显示全部纹章、工具与灵丝技能（含未获得项）；现阶段可获取的未获得装备以金色边框标出，完整清单见页面底部（点击展开）。点击卡片可展开详情与来源。'}</div>`;
+    ? L('非剧透模式：显示已获得的装备，以及现阶段在已去过区域可获取的未获得装备（金色边框），完整清单见页面底部（点击展开）。其余未到达区域 / 第三幕 / DLC / 未满足进度锁定的内容不会显示，切换顶部「剧透」可查看全部。', 'No Spoiler mode: shows owned equipment, plus unowned equipment obtainable at this stage in areas you have already visited (gold border); the full list is at the bottom of the page (click to expand). Content from unvisited areas / Act 3 / DLC / unmet progress locks is hidden — switch to Spoiler at the top to see everything.')
+    : L('剧透模式：显示全部纹章、工具与灵丝技能（含未获得项）；现阶段可获取的未获得装备以金色边框标出，完整清单见页面底部（点击展开）。点击卡片可展开详情与来源。', 'Spoiler mode: shows every Crest, Tool and Silk Skill (including unowned ones); unowned equipment obtainable at this stage is marked with a gold border, and the full list is at the bottom of the page (click to expand). Click any card to expand its details and source.')}</div>`;
 
   for(const g of groups){
     const color = EQUIP_COLOR[g.kind] || 'var(--gold)';
@@ -2066,9 +2208,9 @@ function renderEquipSection(){
     const have = g.list.filter(it=>equipUnlocked(g.kind, it.key)).length;
     const guideN = nospoiler ? list.length - have : 0;
     const open = expandedGroups.has(g.gk);
-    out += `<div class="group-head${open?' open':''}" data-group="${g.gk}"><span class="gh-arrow">▶</span><span class="gt-name" style="color:${color}">${g.title}</span><span class="gt-count">${have}/${total}${guideN?`（还可获取 ${guideN}）`:''}</span><span class="gt-bar"></span></div>`;
+    out += `<div class="group-head${open?' open':''}" data-group="${g.gk}"><span class="gh-arrow">▶</span><span class="gt-name" style="color:${color}">${g.title}</span><span class="gt-count">${have}/${total}${guideN ? (en ? ` (${guideN} more available)` : `（还可获取 ${guideN}）`) : ''}</span><span class="gt-bar"></span></div>`;
     out += `<div class="group-body${open?' open':''}" data-group="${g.gk}">`;
-    if(list.length===0) out += `<div style="font-size:12px;color:var(--muted);padding:4px 2px 8px">${nospoiler?'本阶段暂无可获取项目（其余内容在「剧透」模式查看）':'尚未获得此类装备'}</div>`;
+    if(list.length===0) out += `<div style="font-size:12px;color:var(--muted);padding:4px 2px 8px">${nospoiler ? L('本阶段暂无可获取项目（其余内容在「剧透」模式查看）','Nothing available at this stage (switch to Spoiler to see the rest)') : L('尚未获得此类装备','None owned yet')}</div>`;
     for(const it of list) out += equipCardHTML(g.kind, it);
     out += `</div>`;
   }
@@ -2077,14 +2219,14 @@ function renderEquipSection(){
   if(guides.length){
     const gOpen = expandedGroups.has('eq-guide');
     out += `<div class="equip-guide-box${gOpen?' open':''}">
-      <div class="eg-head"><span class="eg-arrow">▶</span><span class="eg-title">现阶段所有可获取且未获取的物品</span><span class="eg-count">（本阶段还可获取 ${guides.length} 项）</span></div>
+      <div class="eg-head"><span class="eg-arrow">▶</span><span class="eg-title">${L('现阶段所有可获取且未获取的物品','Obtainable now · not yet owned')}</span><span class="eg-count">${L('（本阶段还可获取 '+guides.length+' 项）',' ('+guides.length+' available at this stage)')}</span></div>
       <div class="eg-body">
-      <div class="eg-sub">以下装备的获取地点都在你已去过的地图区域内，且没有未满足的进度锁定。点击任一项目可展开对应装备并定位到上方卡片。</div>`;
+      <div class="eg-sub">${L('以下装备的获取地点都在你已去过的地图区域内，且没有未满足的进度锁定。点击任一项目可展开对应装备并定位到上方卡片。','Every item below is found in a map area you have already visited, with no unmet progress locks. Click any entry to expand the matching equipment card above.')}</div>`;
     for(const x of guides){
       out += `<div class="eg-row" data-group="${x.g.gk}" data-equip="${x.it.key}">
         <span class="eg-dot" style="background:${EQUIP_COLOR[x.g.kind]||'var(--gold)'}"></span>
-        <span class="eg-kind">${EQUIP_TYPE_ZH[x.g.kind]||''}</span>
-        <span class="eg-main"><span class="eg-name">${x.it.zh}</span><span class="eg-hint">${x.gi.hint||x.it.source||''}</span></span>
+        <span class="eg-kind">${equipTypeName(x.g.kind)}</span>
+        <span class="eg-main"><span class="eg-name">${en ? x.it.en : x.it.zh}</span><span class="eg-hint">${x.gi.hint || equipSource(x.g.kind, x.it)}</span></span>
       </div>`;
     }
     out += `</div></div>`;
@@ -2142,20 +2284,21 @@ function itemPickupStats(itemName){
 // 状态标签：持有 > 0 直接显示已拥有；持有为 0 时结合逐点拾取标记判断，
 // 避免「全部点位已拾取但已消耗（Amount=0）」被误标成「见过未拿」。
 function itemStatusTag(itemName, s){
-  if(s.amount > 0) return '<span class="tag green">已拥有</span>';
+  if(s.amount > 0) return `<span class="tag green">${L('已拥有','Owned')}</span>`;
   const st = itemPickupStats(itemName);
   if(st.total > 0 && st.taken > 0 && st.untaken === 0 && st.unknown === 0){
-    return '<span class="tag green">已全部拾取</span>';
+    return `<span class="tag green">${L('已全部拾取','All picked up')}</span>`;
   }
   if(st.total > 0 && st.taken > 0){
-    return '<span class="tag amber">部分已拾取</span>';
+    return `<span class="tag amber">${L('部分已拾取','Partially picked up')}</span>`;
   }
-  if(s.seen > 0) return '<span class="tag amber">见过未拿</span>';
-  return '<span class="tag red">未见过</span>';
+  if(s.seen > 0) return `<span class="tag amber">${L('见过未拿','Seen, not taken')}</span>`;
+  return `<span class="tag red">${L('未见过','Not seen')}</span>`;
 }
 function renderSource(){
   const view = document.getElementById('sourceView');
   if(!currentItem){ showView('list'); return; }
+  const en = isEn();
   const zh = cName(currentItem);
   const s = collectedMap[currentItem] || {amount:0, seen:0};
   const subtype = ITEM_SUBTYPE[currentItem]||'misc';
@@ -2163,10 +2306,10 @@ function renderSource(){
   const stats = itemPickupStats(currentItem);
   const locs = stats.locs;
 
-  let tags = `<span class="tag gold">${st.zh}</span>`;
+  let tags = `<span class="tag gold">${subtypeName(st)}</span>`;
   tags += itemStatusTag(currentItem, s);
 
-  let html = `<div class="section-head"><button class="back-btn" id="srcBack">← 返回</button><span class="sh-name">收集物</span></div>`;
+  let html = `<div class="section-head"><button class="back-btn" id="srcBack">${L('← 返回','← Back')}</button><span class="sh-name">${L('收集物','Collectibles')}</span></div>`;
   const srcIcoImg = COLLECT_ICON_IMG[currentItem];
   const srcIconInner = srcIcoImg
     ? `<img class="ic-ico-img" src="collect_icons/${srcIcoImg}" alt="" onerror="this.remove()">`
@@ -2175,7 +2318,7 @@ function renderSource(){
     <div class="sh-icon${srcIcoImg?' ic-has-img':''}">${srcIconInner}</div>
     <div>
       <div class="sh-title">${zh}</div>
-      <div class="sh-en">${currentItem}</div>
+      ${en ? '' : `<div class="sh-en">${currentItem}</div>`}
       <div class="sh-tags">${tags}</div>
     </div>
   </div>`;
@@ -2183,39 +2326,43 @@ function renderSource(){
   const srcQuestKey = questLinkOfItem(currentItem);
   if(srcQuestKey) html += `<div class="qd-jump">${questJumpChip(srcQuestKey)}</div>`;
 
-  const srcInfo = ITEM_SOURCE[currentItem];
+  const srcInfo = itemSourceText(currentItem);
   if(srcInfo){
-    html += `<div class="src-box"><div class="src-box-title">获取来源</div><div class="src-box-text">${srcInfo}</div></div>`;
+    html += `<div class="src-box"><div class="src-box-title">${L('获取来源','How to obtain')}</div><div class="src-box-text">${srcInfo}</div></div>`;
   }
   if(locs.length===0){
-    if(!srcInfo) html += `<div class="source-note">该物品暂未在地图上标记具体拾取位置（可能通过商店购买、NPC 交付或任务奖励获得）。</div>`;
-    html += `<div class="empty-state"><div class="es-sub">${srcInfo?'该物品没有固定地图拾取点，来源见上方说明':'暂无地图来源数据'}</div></div>`;
+    if(!srcInfo) html += `<div class="source-note">${L('该物品暂未在地图上标记具体拾取位置（可能通过商店购买、NPC 交付或任务奖励获得）。','This item has no specific pickup location marked on the map yet (it may come from a shop, an NPC hand-in or a quest reward).')}</div>`;
+    html += `<div class="empty-state"><div class="es-sub">${srcInfo ? L('该物品没有固定地图拾取点，来源见上方说明','This item has no fixed pickup spot on the map — see the notes above.') : L('暂无地图来源数据','No map source data yet.')}</div></div>`;
   } else {
     const states = stats.states;
     const takenN = stats.taken;
     const untakenN = stats.untaken;
     const unknownN = stats.unknown;
-    let note = `共 ${locs.length} 处获取位置`;
+    let note = L(`共 ${locs.length} 处获取位置`, `${locs.length} obtainable location${locs.length===1?'':'s'} in total`);
     if(takenN + untakenN > 0){
-      note += `：<span style="color:var(--green)">已拾取 ${takenN}</span> · <span style="color:var(--red)">未拾取 ${untakenN}</span>${unknownN?` · 无法判定 ${unknownN}`:''}`;
+      note += en
+        ? `: <span style="color:var(--green)">${takenN} picked up</span> · <span style="color:var(--red)">${untakenN} not picked up</span>${unknownN?` · ${unknownN} undetermined`:''}`
+        : `：<span style="color:var(--green)">已拾取 ${takenN}</span> · <span style="color:var(--red)">未拾取 ${untakenN}</span>${unknownN?` · 无法判定 ${unknownN}`:''}`;
     }
-    note += `。点击任意来源即可在地图上定位：`;
+    note += L('。点击任意来源即可在地图上定位：', '. Click any source to locate it on the map:');
     html += `<div class="source-note">${note}</div>`;
     if(unknownN > 0){
-      html += `<div class="source-note" style="font-size:12px;margin-top:-8px">「无法判定」：同一场景内有多个收集物共用拾取标记，或场景内多条拾取标记取值不一致（有 true 有 false），存档无法把它们一一对应到本物品的具体点位（并非一定未拿）。</div>`;
+      html += `<div class="source-note" style="font-size:12px;margin-top:-8px">${L('「无法判定」：同一场景内有多个收集物共用拾取标记，或场景内多条拾取标记取值不一致（有 true 有 false），存档无法把它们一一对应到本物品的具体点位（并非一定未拿）。','“Undetermined”: several collectibles in the same scene share pickup flags, or the scene’s pickup flags disagree (some true, some false), so the save cannot map them one-to-one to this item’s specific spots (it does not necessarily mean the item was missed).')}</div>`;
     }
     if(takenN > 0 && s.amount === 0){
       if(untakenN === 0 && unknownN === 0){
-        html += `<div class="source-note" style="font-size:12px;margin-top:-8px">全部 ${stats.total} 处位置在存档中均已标记为「已拾取」；当前持有数量为 0，说明已用于交付 / 升级 / 消耗，因此顶部状态显示为「已全部拾取」而非「见过未拿」。</div>`;
+        html += `<div class="source-note" style="font-size:12px;margin-top:-8px">${L(`全部 ${stats.total} 处位置在存档中均已标记为「已拾取」；当前持有数量为 0，说明已用于交付 / 升级 / 消耗，因此顶部状态显示为「已全部拾取」而非「见过未拿」。`, `All ${stats.total} locations are marked as picked up in the save, yet the current amount held is 0 — it has been handed in / upgraded / consumed, so the status at the top shows “All picked up” rather than “Seen, not taken”.`)}</div>`;
       } else {
-        html += `<div class="source-note" style="font-size:12px;margin-top:-8px">当前持有数量为 0，但存档中已有部分位置被拾取（可能已使用 / 消耗），因此顶部状态显示为「部分已拾取」。</div>`;
+        html += `<div class="source-note" style="font-size:12px;margin-top:-8px">${L('当前持有数量为 0，但存档中已有部分位置被拾取（可能已使用 / 消耗），因此顶部状态显示为「部分已拾取」。','The current amount held is 0, but some locations are already marked as picked up in the save (possibly used / consumed), so the status at the top shows “Partially picked up”.')}</div>`;
       }
     }
-    const STATE_META = { taken:['taken','已拾取'], untaken:['untaken','未拾取'], unknown:['unknown','无法判定'] };
+    const STATE_META = en
+      ? { taken:['taken','Picked up'], untaken:['untaken','Not picked up'], unknown:['unknown','Undetermined'] }
+      : { taken:['taken','已拾取'], untaken:['untaken','未拾取'], unknown:['unknown','无法判定'] };
     for(let i=0;i<locs.length;i++){
       const p = locs[i];
       const dir = calcDir(p.scene, p.mx, p.my);
-      const roomZh = p.zh || p.scene;
+      const roomZh = en ? (EN.room[p.zh] || p.zh || p.scene) : (p.zh || p.scene);
       const stKey = states[i] || 'unknown';
       const [cls, label] = STATE_META[stKey];
       html += `<div class="source-row" data-mx="${p.mx}" data-my="${p.my}" data-scene="${p.scene}">
@@ -2225,7 +2372,7 @@ function renderSource(){
           <div class="sr-dir">${dir? dir : p.scene}</div>
         </div>
         <span class="sr-st ${cls}">${label}</span>
-        <span class="sr-go">定位 →</span>
+        <span class="sr-go">${L('定位 →','Locate →')}</span>
       </div>`;
     }
   }
@@ -2251,30 +2398,33 @@ function renderFleaSource(){
   if(!currentFlea){ showView('list'); return; }
   const f = FLEA_DATA.find(x=>x.key===currentFlea);
   if(!f){ showView('list'); return; }
+  const en = isEn();
   const saved = fleaMap[f.key];
+  const fTitle = fleaTitle(f);
+  const fRoom = roomName(f.zh);
 
-  let tags = `<span class="tag" style="background:rgba(240,160,200,.18);color:${FLEA_COLOR}">跳蚤救援</span>`;
-  tags += saved ? '<span class="tag green">已收集</span>' : '<span class="tag red">未收集</span>';
+  let tags = `<span class="tag" style="background:rgba(240,160,200,.18);color:${FLEA_COLOR}">${L('跳蚤救援','Flea Rescue')}</span>`;
+  tags += saved ? `<span class="tag green">${L('已收集','Rescued')}</span>` : `<span class="tag red">${L('未收集','Not rescued')}</span>`;
 
   const dir = calcDir(f.scene, f.mx, f.my);
 
-  let html = `<div class="section-head"><button class="back-btn" id="srcBack">← 返回</button><span class="sh-name">收集物</span></div>`;
+  let html = `<div class="section-head"><button class="back-btn" id="srcBack">${L('← 返回','← Back')}</button><span class="sh-name">${L('收集物','Collectibles')}</span></div>`;
   html += `<div class="source-head">
     <div class="sh-icon">${fleaSVG(34)}</div>
     <div>
-      <div class="sh-title">${f.zh} 的跳蚤</div>
-      <div class="sh-en">Flea · ${f.scene}</div>
+      <div class="sh-title">${fTitle}</div>
+      ${en ? '' : `<div class="sh-en">Flea · ${f.scene}</div>`}
       <div class="sh-tags">${tags}</div>
     </div>
   </div>`;
-  html += `<div class="source-note">这是一只需要救援的跳蚤，位于「${f.zh}」${dir?'（'+dir+'）':''}。点击下方定位即可在地图上查看大致位置。</div>`;
+  html += `<div class="source-note">${L(`这是一只需要救援的跳蚤，位于「${f.zh}」${dir?'（'+dir+'）':''}。点击下方定位即可在地图上查看大致位置。`, `This flea needs rescuing. It is located in “${fRoom}”${dir?' ('+dir+')':''}. Click Locate below to see its approximate position on the map.`)}</div>`;
   html += `<div class="source-row" data-mx="${f.mx}" data-my="${f.my}" data-scene="${f.scene}">
     <span class="sr-icon">📍</span>
     <div class="sr-main">
-      <div class="sr-name">${f.zh}${dir?' · '+dir:''}</div>
+      <div class="sr-name">${fRoom}${dir?' · '+dir:''}</div>
       <div class="sr-dir">${dir? dir : f.scene}</div>
     </div>
-    <span class="sr-go">定位 →</span>
+    <span class="sr-go">${L('定位 →','Locate →')}</span>
   </div>`;
   view.innerHTML = html;
   showView('source');
@@ -2311,10 +2461,12 @@ function renderMapBase(){
   for(const mk of PANEL_MASKS){
     html += `<div class="map-mask" style="left:${mk.x*SCALE}px;top:${mk.y*SCALE}px;width:${mk.w*SCALE}px;height:${mk.h*SCALE}px;"></div>`;
   }
-  // 区域名称标签
+  // 区域名称标签（英文模式：显示英文名，隐藏下方小字）
+  const en = isEn();
   html += '<div class="map-labels-layer">';
   for(const lb of MAP_LABELS){
-    html += `<div class="map-label ${lb.kind==='panel'?'panel':''}" style="left:${(lb.x+(lb.dx||0))*SCALE}px;top:${(lb.y+(lb.dy||0))*SCALE}px"><div class="ml-zh">${lb.zh}</div><div class="ml-en">${lb.en}</div></div>`;
+    const lbName = en ? (EN.mapLabels[lb.zh] || lb.en) : lb.zh;
+    html += `<div class="map-label ${lb.kind==='panel'?'panel':''}" style="left:${(lb.x+(lb.dx||0))*SCALE}px;top:${(lb.y+(lb.dy||0))*SCALE}px"><div class="ml-zh">${lbName}</div>${en ? '' : `<div class="ml-en">${lb.en}</div>`}</div>`;
   }
   html += '</div>';
   mapCanvas.innerHTML = html;
@@ -2349,7 +2501,7 @@ function renderMapPins(){
     el.innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="${FLEA_COLOR}" stroke="#fff" stroke-width="2.5"/><circle cx="12" cy="12" r="3.5" fill="rgba(0,0,0,.35)"/></svg>`;
     el.dataset.mx = f.mx; el.dataset.my = f.my; el.dataset.scene = f.scene;
     const dir = calcDir(f.scene, f.mx, f.my);
-    el.title = `${f.zh} 的跳蚤${dir?' · '+dir:''}`;
+    el.title = `${fleaTitle(f)}${dir?' · '+dir:''}`;
     el.addEventListener('click', e=>{ e.stopPropagation(); focusCoord(f.mx, f.my, f.scene); });
     mapCanvas.appendChild(el);
     return;
@@ -2359,6 +2511,7 @@ function renderMapPins(){
   const st = SUBTYPE_ORDER.find(x=>x.key===(ITEM_SUBTYPE[currentItem]||'misc'));
   const color = st.color;
   const frag = document.createDocumentFragment();
+  const en = isEn();
   for(const p of locs){
     const el = document.createElement('div');
     el.className = 'pin';
@@ -2367,7 +2520,8 @@ function renderMapPins(){
     el.style.setProperty('--pin-scale', (1/viewScale).toFixed(3));
     el.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="${color}" stroke="#fff" stroke-width="2.5"/><circle cx="12" cy="12" r="3.5" fill="rgba(0,0,0,.35)"/></svg>`;
     el.dataset.mx = p.mx; el.dataset.my = p.my; el.dataset.scene = p.scene;
-    el.title = `${cName(currentItem)} · ${p.zh||p.scene}${calcDir(p.scene,p.mx,p.my)?' · '+calcDir(p.scene,p.mx,p.my):''}`;
+    const pRoom = en ? (EN.room[p.zh] || p.zh || p.scene) : (p.zh || p.scene);
+    el.title = `${cName(currentItem)} · ${pRoom}${calcDir(p.scene,p.mx,p.my)?' · '+calcDir(p.scene,p.mx,p.my):''}`;
     el.addEventListener('click', e=>{ e.stopPropagation(); focusCoord(p.mx, p.my, p.scene); });
     frag.appendChild(el);
   }
@@ -2409,8 +2563,11 @@ function focusCoord(mx, my, scene){
   // 更新提示
   const dir = calcDir(scene, mx, my);
   const title = currentTitle();
-  const regionZh = rm ? rm.zh : scene;
-  document.getElementById('mapHint').innerHTML = `<b>${title}</b><br>${regionZh}${dir?' · '+dir:''}<br><span style="color:var(--muted)">已聚焦到「${regionZh} · ${scene}」附近 · 地图上共 ${mapCanvas.querySelectorAll('.pin').length} 处该物品位置</span>`;
+  const regionZh = rm ? roomName(rm.zh) : scene;
+  const pinN = mapCanvas.querySelectorAll('.pin').length;
+  document.getElementById('mapHint').innerHTML = isEn()
+    ? `<b>${title}</b><br>${regionZh}${dir?' · '+dir:''}<br><span style="color:var(--muted)">Focused near “${regionZh} · ${scene}” · ${pinN} location${pinN===1?'':'s'} of this item on the map</span>`
+    : `<b>${title}</b><br>${regionZh}${dir?' · '+dir:''}<br><span style="color:var(--muted)">已聚焦到「${regionZh} · ${scene}」附近 · 地图上共 ${pinN} 处该物品位置</span>`;
 }
 
 function calcDir(scene, mx, my){
@@ -2427,6 +2584,15 @@ function calcDir(scene, mx, my){
   const cw=maxx-minx, ch=maxy-miny;
   if(cw<=0||ch<=0) return '';
   const nx=(mx-minx)/cw, ny=(my-miny)/ch;
+  if(isEn()){
+    let h='', v='';
+    if(nx<0.33) h='west'; else if(nx>0.67) h='east';
+    if(ny<0.33) v='north'; else if(ny>0.67) v='south';
+    if(!h&&!v) return 'Center';
+    if(v&&h) return v.charAt(0).toUpperCase()+v.slice(1)+h;
+    const d = v||h;
+    return d.charAt(0).toUpperCase()+d.slice(1);
+  }
   let h='', v='';
   if(nx<0.33) h='西'; else if(nx>0.67) h='东';
   if(ny<0.33) v='北'; else if(ny>0.67) v='南';
@@ -2566,6 +2732,7 @@ function equipUnlocked(kind, key){
 // 判定条件：已获得的不算；未获得的，若获取区域已经去过、且没有未满足的进度锁定，则进入「本阶段可获取」引导。
 const SILKSHOT_KEYS = ['Silkshot','Silkshot Forge','Silkshot Architect'];
 const SILKSHOT_NAMES = {'Silkshot':'丝弹（原版）','Silkshot Forge':'丝弹（熔炉之女）','Silkshot Architect':'丝弹（第十二席建筑师）'};
+const SILKSHOT_NAMES_EN = {'Silkshot':'Silkshot (Original)','Silkshot Forge':'Silkshot (Forge Daughter)','Silkshot Architect':'Silkshot (Twelfth Architect)'};
 const EQUIP_GUIDE = {
   // ---- 纹章 ----
   'crest:Witch': { zones:['甲木林','腐汁泽','灰沼'], hint:'需先到腐汁泽取得「畸芽」交给甲木林的灰根完成「重生仪式」，再到灰沼找雅纳碧完成「寄生手术」。' },
@@ -2633,22 +2800,31 @@ function silkshotOwned(){
 }
 function equipGuideOf(kind, item){
   if(equipUnlocked(kind, item.key)) return null;
-  const g = EQUIP_GUIDE[kind+':'+item.key];
+  const k = kind + ':' + item.key;
+  const g = EQUIP_GUIDE[k];
   if(!g) return null;
   if(g.when && !g.when()) return null;
   if(!g.skipZone){
     const zs = g.zones || [];
     if(!zs.some(z=>visitedZones.has(z))) return null;
   }
-  const hint = typeof g.hint === 'function' ? g.hint() : (g.hint || '');
+  let hint;
+  if(isEn()){
+    hint = String(EN.guide[k] || '')
+      .replace(/\{slots\}/g, evaSlotCount())
+      .replace(/\{keys\}/g, simpleKeyCount())
+      .replace(/\{fleas\}/g, fleaSavedCount());
+  } else {
+    hint = typeof g.hint === 'function' ? g.hint() : (g.hint || '');
+  }
   return { hint };
 }
 function equipLockedNote(kind, key){
   if(kind==='yellow' && key==='Shell Satchel' && equipUnlocked('yellow','Dead Mans Purse'))
-    return '普通模式不可获取：壳囊仅在钢铁之魂模式中替代亡虫囊出现（本存档已拥有亡虫囊）。';
+    return L('普通模式不可获取：壳囊仅在钢铁之魂模式中替代亡虫囊出现（本存档已拥有亡虫囊）。', "Not obtainable in normal mode: Shell Satchel only appears in Steel Soul mode in place of Dead Bug's Purse (this save already has Dead Bug's Purse).");
   if(kind==='red' && SILKSHOT_KEYS.includes(key)){
     const owned = SILKSHOT_KEYS.find(k=>k!==key && equipUnlocked('red',k));
-    if(owned) return `丝弹三选一：本存档已修复为「${SILKSHOT_NAMES[owned]}」，其余两个变体永久不可获得。`;
+    if(owned) return L(`丝弹三选一：本存档已修复为「${SILKSHOT_NAMES[owned]}」，其余两个变体永久不可获得。`, `Silkshot is a three-way choice: this save repaired it as “${SILKSHOT_NAMES_EN[owned]}”, so the other two variants are permanently unavailable.`);
   }
   return '';
 }
@@ -2662,9 +2838,17 @@ function equipStats(){
 }
 
 // ============ 导入 ============
+let statusState = null;
+function renderStatusNote(){
+  const note = document.getElementById('statusNote');
+  if(!note || !statusState) return;
+  if(statusState.kind === 'loading'){ note.textContent = L(`解密中 ${statusState.name}…`, `Decrypting ${statusState.name}…`); note.style.color = ''; }
+  else if(statusState.kind === 'ok'){ note.textContent = L(`已加载 ${statusState.name}`, `Loaded ${statusState.name}`); note.style.color = 'var(--green)'; }
+  else { note.textContent = L(`解密失败：${statusState.msg}`, `Decryption failed: ${statusState.msg}`); note.style.color = 'var(--red)'; }
+}
 async function handleFile(file){
-  const note=document.getElementById('statusNote');
-  note.textContent=`解密中 ${file.name}…`; note.style.color='';
+  statusState = { kind:'loading', name:file.name };
+  renderStatusNote();
   try{
     const buf=await file.arrayBuffer();
     const txt=await decryptSave(buf);
@@ -2675,13 +2859,15 @@ async function handleFile(file){
     parseBosses(currentData.playerData);
     parseQuests(currentData.playerData);
     parseEquipment(currentData.playerData);
-    note.textContent=`已加载 ${file.name}`; note.style.color='var(--green)';
+    statusState = { kind:'ok', name:file.name };
+    renderStatusNote();
     currentSection = 'home';
     updateSidebar();
     renderStats(); renderList();
     showView('list');
   }catch(err){
-    note.textContent=`解密失败：${err.message||err}`; note.style.color='var(--red)';
+    statusState = { kind:'err', msg: String((err && err.message) || err) };
+    renderStatusNote();
   }
 }
 
@@ -2763,6 +2949,9 @@ document.getElementById('btnSpoiler').addEventListener('click', ()=>{
   renderList();
 });
 
+document.getElementById('btnLangZh').addEventListener('click', ()=>setLang('zh'));
+document.getElementById('btnLangEn').addEventListener('click', ()=>setLang('en'));
+
 document.getElementById('btnMapBack').addEventListener('click', ()=>showView('source'));
 document.getElementById('zoomIn').addEventListener('click', ()=>zoomAt(1.3, mapArea.clientWidth/2, mapArea.clientHeight/2));
 document.getElementById('zoomOut').addEventListener('click', ()=>zoomAt(0.77, mapArea.clientWidth/2, mapArea.clientHeight/2));
@@ -2776,6 +2965,7 @@ window.addEventListener('mousemove', e=>{ if(!dragging)return; viewX=svx+(e.clie
 window.addEventListener('mouseup', ()=>{ dragging=false; mapCanvas.classList.remove('grabbing'); });
 
 // ============ 初始化 ============
+applyStaticLang();
 renderMapBase();
 updateSidebar();
 renderList();
