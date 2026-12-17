@@ -1,100 +1,163 @@
 # 丝之歌进度跟踪器
 
-> 本地浏览器运行的《空洞骑士：丝之歌》存档进度查看工具。导入 `user1.dat` 即可离线查看 Boss、任务、收集物与可装备进度。
->
-> 当前状态：**测试版（Pre-release / Beta）**，功能与数据仍在验证中，欢迎反馈 bug 与需求。
+**在浏览器里离线查看《空洞骑士：丝之歌》存档进度的本地网页工具。** 导入 `user1.dat`，就能看到 Boss、任务、收集物与可装备的完整进度 —— 不用安装、不用联网、不上传任何数据。
 
-## 功能
+![status](https://img.shields.io/badge/status-beta-orange)
+![version](https://img.shields.io/badge/version-v0.1.0--beta.1-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-- **Boss 进度**：38 场 Boss 记录（主线强制 12 场、可选支线与 2 场 DLC 内容标注），支持三幕归属、「下一个主线 Boss」引导；点击卡片可展开灰机 wiki 词条导语。
-- **任务**：主线任务与祈愿支线，显示完成状态、奖励与收集进度。
-- **收集物**：24 项收集物状态、逐点地图拾取状态（已拾取 / 未拾取 / 无法判定）与地图定位；跳蚤救援进度按 27 个常规点位统计。
-- **可装备**：纹章、红 / 蓝 / 黄工具、灵丝技能、工具袋与制作匣的获取情况与引导。
-- **双模式**：默认「非剧透」模式（隐藏 Boss 总数，只提示下一个主线 Boss 与当前幕已解锁的可选支线）；可切换「剧透」模式查看全部。
-- **纯本地**：存档在浏览器内解密（AES-256-ECB），不上传任何数据、不修改原存档；无需安装、无需联网。
+> **当前为测试版（Pre-release / Beta）**：功能与数据仍在验证中，欢迎通过 Issue 反馈 Bug 和需求。
 
-## 适用场景
+## 它能帮你做什么
 
-- 玩家查漏补缺：未击败 Boss、未接取 / 未完成任务、未收集物品与可获取装备。
-- 怕剧透的玩家：只看当前应关注的主线目标与已解锁内容。
-- 测试者验收：存档导入、四大板块、模式切换、Boss 详情展开、来源页与地图定位、装备详情等。
-- 社区压缩转发：整个分发包目录可直接分享，接收方解压后双击 HTML 即可。
+- **查漏补缺**：哪些 Boss 还没打、哪些任务没接 / 没交、哪些收集物没拿、哪些装备还能拿，一页看完。
+- **不怕剧透**：默认「非剧透」模式，只告诉你下一步该做什么，不提前暴露 Boss 总数和后面才解锁的内容；想看全部再切「剧透」模式。
+- **心里有底**：每个 Boss 有游戏内图标和 wiki 导语，每个收集物能在地图上定位来源。
+- **随手分享**：整个包解压即用，转发给朋友双击 HTML 就能打开。
 
-## 下载与使用（测试者）
+## 功能一览
 
-1. 前往本仓库的 **Releases** 页面，下载最新测试版附件 `丝之歌进度跟踪器-分发包.zip`（Pre-release 标签）。
-2. 解压后双击 `silksong-tracker.html`（桌面现代浏览器，如 Chrome / Edge）。
-3. 导入存档 `user1.dat`：
-   - 把文件直接**拖到页面窗口任意位置**松开；或
-   - 点击右上角**「导入存档」**选择文件。
-4. Windows 存档默认位置：`C:\Users\<用户名>\AppData\LocalLow\Team Cherry\Hollow Knight Silksong\<数字ID>\user1.dat`
-   - 快捷找法：`Win+R` → 粘贴 `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong` → 回车 → 进入数字命名的文件夹（多个时选修改时间最新的）→ 选中 `user1.dat`。
-5. 完整说明与测试步骤见包内 `使用说明.md`（仓库内：`docs/使用说明.md`）。
+| 板块 | 内容 |
+|---|---|
+| **Boss 进度** | 38 场 Boss 记录（主线强制 12 场 + 可选支线，含 2 场 DLC 内容标注）；三幕归属；「下一个主线 Boss」引导；点击卡片展开 wiki 词条导语 |
+| **任务** | 主线任务与祈愿支线；完成状态、奖励与收集进度 |
+| **收集物** | 24 项收集物状态（已拥有 / 已全部拾取 / 部分已拾取 / 见过未拿 / 未见过）；来源页可跳转地图定位；跳蚤救援进度按 27 个常规点位统计 |
+| **可装备** | 纹章、红 / 蓝 / 黄工具、灵丝技能、工具袋与制作匣的获取情况与获取引导 |
+| **地图** | 全图 41 个区域标签，支持缩放与按房间定位 |
+| **双模式** | 默认「非剧透」（隐藏 Boss 总数，只显示下一个主线 Boss 与当前幕已解锁的可选支线）；可切换「剧透」查看全部 |
 
-> 分发包不包含测试存档，请自备 `user1.dat`。请不要把个人存档上传到 Issue / Discussions。
+## 下载与使用
 
-### 校验哈希
+1. 打开本仓库的 **Releases** 页面，下载最新测试版的 `丝之歌进度跟踪器-分发包.zip`。
+2. 解压后双击 `silksong-tracker.html`（用桌面版 Chrome / Edge 等现代浏览器打开）。
+3. 导入你的存档 `user1.dat`：
+   - 把文件直接**拖到页面窗口任意位置**松开，或
+   - 点击右上角 **「导入存档」** 选择文件。
+4. Windows 默认存档位置：
+   `C:\Users\<用户名>\AppData\LocalLow\Team Cherry\Hollow Knight Silksong\<数字ID>\user1.dat`
+   - 快捷找法：`Win+R` → 粘贴 `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong` → 回车 → 进入数字命名的文件夹（有多个时选修改时间最新的）→ 选中 `user1.dat`。
+   - `AppData` 是隐藏目录，直接粘贴到资源管理器地址栏即可；同目录的 `shared.dat` 不是主存档，不用选。
 
-每次 Release 都会附带 `SHA256SUMS.txt`，并在 Release 说明里写出压缩包的 SHA-256。下载后建议校验：
+> **注意**
+> - 分发包**不含存档**，请自备 `user1.dat`。
+> - `silksong-tracker.html` 需要和 `map_tiles/`、`boss_icons/`、`collect_icons/`、`equip_icons/`、`collectable_locations.json` 放在同一目录，**不要单独把 HTML 拷走**，否则图标和地图会加载失败。
+> - 完整图文说明见 [`docs/使用说明.md`](docs/使用说明.md)；分发包内也带了一份 `使用说明.md`。
 
-Windows PowerShell：
+### 校验下载文件
+
+每次 Release 都会附带 `SHA256SUMS.txt`，发布说明里也写有压缩包的 SHA-256：
+
 ```powershell
+# Windows PowerShell
 Get-FileHash .\丝之歌进度跟踪器-分发包.zip -Algorithm SHA256
 ```
-或 cmd：
+
 ```cmd
+:: Windows cmd
 certutil -hashfile 丝之歌进度跟踪器-分发包.zip SHA256
 ```
-macOS / Linux：
+
 ```bash
+# macOS / Linux
 shasum -a 256 丝之歌进度跟踪器-分发包.zip   # macOS
-sha256sum -c SHA256SUMS.txt                 # Linux（与 zip 同目录）
+sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 ```
-若哈希与 Release 说明或 `SHA256SUMS.txt` 不一致，说明文件可能被改动或下载不完整，请勿使用并重新下载。
 
-## 反馈与需求
+哈希不一致就说明文件被改动或没下完，请勿使用并重新下载。
 
-- **Bug 报告**：在 [Issues](../../issues) 新建 Bug Report 表单，请附上发布版本号（如 `v0.1.0-beta.1`）、浏览器与版本、操作系统、复现步骤；**不要上传个人存档**。
-- **需求与讨论**：在 [Discussions](../../discussions) 发帖（需要仓库启用 Discussions）。
-- 已知限制与待补充信息见 `docs/使用说明.md` 第七、八节。
+## 隐私与安全
+
+- **纯本地**：存档在浏览器内解密（AES-256-ECB）和解析，全程不联网、无服务端，也不会把任何数据发出去。
+- **只读**：不会保存、修改或覆盖你的原存档文件。
+- **可离线**：断开网络也能正常使用。
+- **开源**：全部前端代码就在 `silksong-tracker.html` 里，可自行查看。
+
+## 支持范围与已知限制
+
+**支持范围**：桌面版现代浏览器（Chrome / Edge 已实测）。以下情况暂未验证：手机浏览器、旧版浏览器、非 Windows 系统（macOS 路径提示仅供参考）。
+
+**已知限制**：
+
+- 跳蚤仅统计 **27 个常规点位**；另有 3 只特殊跳蚤（巨蚤、克拉特、沃葛）尚未接入。
+- 2 条 DLC Boss（蓝血船长、生质迪娅）暂无游戏内图标，以占位图标显示；其中蓝血船长暂无 wiki 导语。
+- 部分本体 Boss 尚未纳入 Boss 表。
+- 追寻者之魂（`Snare Soul Swamp Bug`）目前仍显示在收集物列表中（已知归类残留）。
+- 2 个纹章图标（`Vesticrest`、`Cloakless`）缺失，以回退分类图标显示。
+
+## 反馈与讨论
+
+- **Bug 报告**：到 [Issues](../../issues) 新建 Bug Report，请附上工具版本号（如 `v0.1.0-beta.1`）、浏览器与版本、操作系统和复现步骤。
+- **需求与讨论**：到 [Discussions](../../discussions) 发帖。
+- ⚠️ **请不要在 Issue / Discussions 中上传 `user1.dat`、`shared.dat` 等个人存档文件**，也不要贴包含个人信息的存档路径截图。
+
+## 常见问题
+
+<details>
+<summary>双击 HTML 是空白页 / 图标和地图不显示？</summary>
+
+- 确认是用桌面版 Chrome / Edge 打开，并且是**解压后**双击，而不是在压缩包里直接点。
+- 确认 `map_tiles/`、`boss_icons/`、`collect_icons/`、`equip_icons/`、`collectable_locations.json` 和 `silksong-tracker.html` 在同一目录。
+- 若是通过聊天软件收到的 HTML，文件可能被二次改写，请重新从 Releases 下载。
+</details>
+
+<details>
+<summary>导入存档没反应 / 提示文件名不对？</summary>
+
+- 可直接把 `user1.dat` 拖进窗口，或点右上角「导入存档」选择文件。
+- 确认选的是 `user1.dat` 而不是 `shared.dat`。
+</details>
+
+<details>
+<summary>存档会被上传或被修改吗？会遇到封号风险吗？</summary>
+
+不会上传、不会改写存档，也不会连接游戏或网络；它只是把存档文件读进浏览器内存里解析。
+</details>
+
+<details>
+<summary>默认为什么看不到全部 Boss？</summary>
+
+这是「非剧透」模式的默认行为：只展示下一个主线 Boss 与当前已解锁的内容。需要完整列表时，在页面切换到「剧透」模式即可。
+</details>
 
 ## 仓库结构
 
 ```
 .
-├── silksong-tracker.html      主程序（HTML/CSS/JS 全内嵌，可直接打开）
-├── collectable_locations.json 收集物位置数据
-├── map_tiles/                 地图底图瓦片（8 张）
-├── boss_icons/                Boss 图标
-├── collect_icons/             收集物图标
-├── equip_icons/               可装备图标
+├── silksong-tracker.html          主程序（HTML/CSS/JS 全内嵌，可直接打开）
+├── collectable_locations.json     收集物位置数据
+├── map_tiles/                     地图底图瓦片（8 张）
+├── boss_icons/                    Boss 图标
+├── collect_icons/                 收集物图标
+├── equip_icons/                   可装备图标
 ├── docs/
-│   ├── 使用说明.md            面向测试者的说明（会打进分发包）
+│   ├── 使用说明.md                面向玩家的完整说明（会打进分发包）
 │   └── RELEASE_NOTES_TEMPLATE.md  Release 说明模板
-├── scripts/build-release.py   打包脚本（生成目录、zip、SHA256SUMS、Release Notes）
-├── .github/workflows/release.yml 推送 v* 标签或手动触发时自动打包并创建 Release
-├── VERSION                    当前版本号（默认 v0.1.0-beta.1）
-├── CHANGELOG.md
-└── LICENSE
+├── scripts/build-release.py       发布打包脚本（零第三方依赖）
+├── .github/workflows/release.yml  推 v* 标签或手动触发时自动打包并创建 Release
+├── VERSION                        当前版本号
+├── CHANGELOG.md                   更新日志
+└── LICENSE                        MIT
 ```
 
-## 自动打包与发布（GitHub Actions）
+## 自动打包与发布（维护者）
 
-`.github/workflows/release.yml` 在以下情况运行：
+`.github/workflows/release.yml` 会在以下情况运行：
 
 - 推送形如 `v*` 的标签（例如 `git tag v0.1.0-beta.1 && git push origin v0.1.0-beta.1`）；
 - 在 Actions 页面手动运行 `workflow_dispatch`，填写标签（如 `v0.1.0-beta.2`）。
 
-流程会自动执行 `scripts/build-release.py`，上传构建产物 artifact，并创建 GitHub Release、附上 `丝之歌进度跟踪器-分发包.zip` 与 `SHA256SUMS.txt`。标签中含有 `-`（如 `-beta.1`）时自动标记为 **Pre-release**。
+流程会自动执行 `scripts/build-release.py`，上传构建产物，并创建 GitHub Release，附上 `丝之歌进度跟踪器-分发包.zip` 与 `SHA256SUMS.txt`。标签中带有 `-`（如 `-beta.1`）时自动标为 **Pre-release**。
 
-本地构建（需 Python 3，无第三方依赖）：
+本地构建（需要 Python 3，无第三方依赖）：
+
 ```bash
 python scripts/build-release.py v0.1.0-beta.1
 ```
-输出在 `dist/`：分发包目录、zip、`SHA256SUMS.txt`、`RELEASE_NOTES.md`。
 
-## 说明与免责
+输出在 `dist/`：分发包目录、压缩包、`SHA256SUMS.txt`、`RELEASE_NOTES.md`。同一份内容多次构建会得到相同的 SHA-256。
 
-- 本项目为玩家自制的非官方工具，与 Team Cherry 无关；《空洞骑士：丝之歌》及相关名称、图像素材版权归其权利人所有。仓库仅包含跟踪器代码与运行所需资源，不包含游戏本体或反编译代码。
-- 工具在浏览器本地解密存档，不会上传数据，也不会修改存档文件。
-- 许可证见 [LICENSE](LICENSE)（当前为 MIT）。
+## 许可证与免责声明
+
+- 本项目以 [MIT License](LICENSE) 开源，欢迎 Fork、提 Issue、提 PR。
+- 本项目为玩家自制的**非官方工具**，与 Team Cherry 无关。《空洞骑士：丝之歌》及相关名称、图像素材版权归其权利人所有。
+- 仓库仅包含跟踪器代码与运行所需资源，不包含游戏本体、反编译代码或个人存档。
