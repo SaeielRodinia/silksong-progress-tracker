@@ -1,0 +1,52 @@
+name: 功能与数据需求
+description: 提出新功能、新数据条目或改进建议
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出需求！较大的方案建议先到 Discussions 讨论，再转成 Issue。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你希望解决什么问题 / 在什么情况下会用到
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 你希望工具怎样呈现或交互
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 涉及范围
+      options:
+        - Boss 进度
+        - 任务
+        - 收集物 / 地图
+        - 可装备
+        - 导入 / 展示 / 交互
+        - 文档与发布
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: spoiler
+    attributes:
+      label: 是否涉及非剧透模式
+      description: 若涉及剧透边界，请说明该需求在非剧透模式下应如何隐藏或展示
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充材料
+      description: 参考链接、截图等（不要上传个人存档）
+    validations:
+      required: false

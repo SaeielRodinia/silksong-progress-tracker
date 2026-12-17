@@ -1,0 +1,71 @@
+name: Bug 报告
+description: 报告工具使用时遇到的异常、显示错误或数据问题（请勿上传个人存档）
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索现有 Issue 是否已有相同问题。
+        **隐私提醒：请不要上传 `user1.dat`、`shared.dat` 或其他包含个人存档内容的文件。**
+  - type: input
+    id: version
+    attributes:
+      label: 工具版本
+      description: Release 标签或包内版本号，例如 v0.1.0-beta.1
+      placeholder: v0.1.0-beta.1
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与版本
+      description: 例如 Chrome 131 / Edge 131
+      placeholder: Chrome 131
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+      placeholder: Windows 11 / macOS 15 等
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 当前模式
+      options:
+        - 非剧透模式
+        - 剧透模式
+        - 两种模式都有
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请按顺序写出你做了什么、点击了哪里
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 如有截图可附上（请避开个人隐私信息）；控制台报错可贴在此处
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 存档大致进度（如所在幕）、是否使用 DLC、其他需要说明的情况
+    validations:
+      required: false

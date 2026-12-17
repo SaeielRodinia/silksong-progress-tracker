@@ -1,0 +1,79 @@
+name: Build & Release Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '发布标签（例如 v0.1.0-beta.2）'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Resolve version
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.tag }}"
+          else
+            VERSION="${GITHUB_REF_NAME}"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          case "$VERSION" in
+            *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;;
+            *)   echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Build package
+        run: python scripts/build-release.py "${{ steps.ver.outputs.version }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: silksong-progress-tracker-${{ steps.ver.outputs.version }}
+          path: |
+            dist/丝之歌进度跟踪器-分发包.zip
+            dist/SHA256SUMS.txt
+            dist/RELEASE_NOTES.md
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          PRERELEASE: ${{ steps.ver.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          ZIP="dist/丝之歌进度跟踪器-分发包.zip"
+          SUMS="dist/SHA256SUMS.txt"
+          NOTES="dist/RELEASE_NOTES.md"
+
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" "$ZIP" "$SUMS" --clobber
+            if [ "$PRERELEASE" = "true" ]; then
+              gh release edit "$VERSION" --title "丝之歌进度跟踪器 $VERSION" --notes-file "$NOTES" --prerelease
+            else
+              gh release edit "$VERSION" --title "丝之歌进度跟踪器 $VERSION" --notes-file "$NOTES"
+            fi
+          else
+            ARGS=("$VERSION" "$ZIP" "$SUMS" --title "丝之歌进度跟踪器 $VERSION" --notes-file "$NOTES" --target "$GITHUB_SHA")
+            if [ "$PRERELEASE" = "true" ]; then
+              ARGS+=(--prerelease)
+            fi
+            gh release create "${ARGS[@]}"
+          fi
