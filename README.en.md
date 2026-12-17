@@ -164,5 +164,8 @@ Output goes to `dist/`: package folder, `silksong-progress-tracker.zip`, `SHA256
 ## License & Disclaimer
 
 - Licensed under the [MIT License](LICENSE). Fork, open issues and PRs are welcome.
+- **Why this exists**: The author built it while playing *Silksong* to check their own save progress locally, without finding a tool that fit. It started as a personal utility made along the way — open-sourcing it for others with the same need is a nice bonus.
+- **Possible inaccuracies**: The author **has not finished the game yet**, so the boss, quest, collectible and location data is compiled from personal progress plus community/wiki sources. Expect gaps, misclassifications or unverified entries, and the UI is still being refined. Treat the tool as a helper only and **refer to the in-game display and official information as authoritative**.
+- **Use at your own risk**: This tool is provided "as is", without warranties of any kind regarding accuracy, completeness or fitness for a purpose. It only reads your save and never modifies it, but back up `user1.dat` before importing anyway. The author is not liable for any direct or indirect loss arising from using or being unable to use this tool.
 - This is an unofficial fan-made tool, not affiliated with Team Cherry. *Hollow Knight: Silksong* and related names and image assets belong to their respective rights holders.
 - The repository contains only the tracker code and runtime assets; it does not include the game, decompiled code or personal save files.
