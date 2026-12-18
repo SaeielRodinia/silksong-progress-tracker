@@ -1,5 +1,15 @@
 # 更新日志
 
+## v0.1.0-beta.5（测试版 / Pre-release）
+
+补齐全部收集物图标。
+
+### 收集物图标补齐
+
+- 此前 24 项收集物有图标、20 个祈愿交付物使用子类型占位图标；本版从灰机 wiki 补充 19 张祈愿交付物图标（圣咏披风的两个存档名 `Dresses` / `Song Pilgrim Cloak` 共用 `choir_cloak.png`），`collect_icons/` 共 43 张，44 项收集物 / 祈愿交付物全部显示游戏内图标。
+- 新增图标：苔莓 `mossberry.png`、圣咏披风 `choir_cloak.png`、花芯 `pollip_heart.png`、朝圣者披肩 `pilgrim_shawl.png`、破毛皮 `ragpelt.png`、精制刺针 `fine_pin.png`、银光铃铛 `silver_bell.png`、送货员的熏肉 `couriers_rasher.png`、烤焦/切碎/穿透的内脏 `seared_organ.png` / `shredded_organ.png` / `skewered_organ.png`、硬壳果 `crustnut.png`、腌淤秽蛆 `pickled_muckmaggot.png`、陈年蜜露 `vintage_nectar.png`、燧晶 `flintgem.png`、蟑螂内脏 `roach_guts.png`、棘刺芯 `spine_core.png`、生质液 `plasmium.png`、王冠碎片 `crown_fragment.png`。
+- 其余内容与 v0.1.0-beta.4 相同。
+
 ## v0.1.0-beta.4（测试版 / Pre-release）
 
 强化来源全部逐项判定、收集物改为两类判定并单独跟踪「已交出/消耗」状态。

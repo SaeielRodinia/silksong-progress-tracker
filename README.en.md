@@ -3,7 +3,7 @@
 **A local, single-page web tool that shows your *Hollow Knight: Silksong* save progress in the browser.** Import `user1.dat` and see your bosses, quests, collectibles, equipment and upgrades at a glance — no install, no network, no uploads.
 
 ![status](https://img.shields.io/badge/status-beta-orange)
-![version](https://img.shields.io/badge/version-v0.1.0--beta.4-blue)
+![version](https://img.shields.io/badge/version-v0.1.0--beta.5-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **This is a beta (Pre-release) build**: features and data are still being verified. Bug reports and suggestions are welcome via Issues.
@@ -25,7 +25,7 @@
 |---|---|
 | **Boss progress** | 38 boss entries (12 mandatory main-story bosses + optional bosses, with 2 DLC entries marked); act assignment (Acts 1–3); a "next main boss" guide; click a card to expand the wiki description |
 | **Quests** | Main quests and wish side quests with completion state, rewards and collection progress |
-| **Collectibles** | 44 non-DLC entries = 24 collectibles + 20 wish deliverable items, judged in two classes: one-time collectibles (14 items, permanently counted once obtained) and consumable / deliverable collectibles (30 items, kept as "collected" after being handed in or used, with a separate "handed in / used" tag). Cards show independent tags (collected / holding N / handed in or used / partly picked up / seen but not taken / uncollected); the source page includes a "basis" box and links to the map. Flea rescue progress counts 27 regular spots |
+| **Collectibles** | 44 non-DLC entries = 24 collectibles + 20 wish deliverable items, judged in two classes: one-time collectibles (14 items, permanently counted once obtained) and consumable / deliverable collectibles (30 items, kept as "collected" after being handed in or used, with a separate "handed in / used" tag). Cards show independent tags (collected / holding N / handed in or used / partly picked up / seen but not taken / uncollected); the source page includes a "basis" box and links to the map; all 44 entries use in-game icons from the Huiji wiki. Flea rescue progress counts 27 regular spots |
 | **Equipment** | Crests, red / blue / yellow tools, silk skills, tool pouch and crafting kit: what you have and how to get the rest |
 | **Upgrades** | Needle upgrades (5 levels with damage per level), 20 mask shards, 18 silk spool fragments and 3 silk hearts — 46 sources in total; collapsible groups with click-to-expand entries showing owned / not owned (every source is determined from save fields or quest records — no "unconfirmed") and a "Locate →" button to jump to the map; No Spoiler mode filters by current act and visited areas |
 | **Progress bar** | Top stats bar with three separate readings: game completion (read directly from the save's `completionPercentage`), tool overall (item-weighted across sections, for reference only) and collectible progress (44 collectibles), plus totals for collected / handed in or used / uncollected and a per-section breakdown |
@@ -94,7 +94,7 @@ If the hash does not match, the file was modified or the download is incomplete 
 
 ## Feedback & Discussion
 
-- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.4`), browser and version, OS, and reproduction steps.
+- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.5`), browser and version, OS, and reproduction steps.
 - **Ideas & discussion**: post in [Discussions](../../discussions).
 - ⚠️ **Never upload `user1.dat`, `shared.dat` or other personal save files** to Issues / Discussions, and do not post screenshots containing personal paths.
 
@@ -145,6 +145,7 @@ See [`CHANGELOG.md`](CHANGELOG.md) for the full history (Chinese). Recent versio
 
 | Version | Highlights |
 |---|---|
+| **v0.1.0-beta.5** | All 44 collectible / wish deliverable entries now use in-game icons: 19 wish-deliverable icons added from the Huiji wiki (`collect_icons/` 24 → 43 files), replacing placeholder glyphs |
 | **v0.1.0-beta.4** | Collectibles reworked to 44 non-DLC entries (24 collectibles + 20 wish deliverable items) judged in two classes (one-time / consumable · deliverable), with a separate "handed in / used" tag; all 46 upgrade sources are now determined per item — no "unconfirmed" remains |
 | **v0.1.0-beta.3** | New Upgrades section and top stats bar (game completion / tool overall / collectible progress) |
 | **v0.1.0-beta.2** | New English UI and the 「中 / EN」 language toggle |
@@ -158,7 +159,7 @@ See [`CHANGELOG.md`](CHANGELOG.md) for the full history (Chinese). Recent versio
 ├── collectable_locations.json     Collectible location data
 ├── map_tiles/                     Map tiles (8 files)
 ├── boss_icons/                    Boss icons
-├── collect_icons/                 Collectible icons
+├── collect_icons/                 Collectible and wish-deliverable icons (43 files)
 ├── equip_icons/                   Equipment icons
 ├── upgrade_icons/                 Upgrade icons (5 needle levels + mask shard + silk spool fragment + silk heart)
 ├── docs/
@@ -176,15 +177,15 @@ See [`CHANGELOG.md`](CHANGELOG.md) for the full history (Chinese). Recent versio
 
 `.github/workflows/release.yml` runs when:
 
-- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.4 && git push origin v0.1.0-beta.4`), or
-- `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.4`).
+- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.5 && git push origin v0.1.0-beta.5`), or
+- `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.5`).
 
-It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.4`) are automatically marked **Pre-release**.
+It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.5`) are automatically marked **Pre-release**.
 
 Local build (Python 3, no third-party dependencies):
 
 ```bash
-python scripts/build-release.py v0.1.0-beta.4
+python scripts/build-release.py v0.1.0-beta.5
 ```
 
 Output goes to `dist/`: package folder, `silksong-progress-tracker.zip`, `SHA256SUMS.txt`, `RELEASE_NOTES.md`. Packaging uses fixed timestamps; compressed bytes may differ slightly across Python/zlib versions, so always verify against the `SHA256SUMS.txt` attached to the matching Release.
