@@ -3,7 +3,7 @@
 **A local, single-page web tool that shows your *Hollow Knight: Silksong* save progress in the browser.** Import `user1.dat` and see your bosses, quests, collectibles, equipment and upgrades at a glance — no install, no network, no uploads.
 
 ![status](https://img.shields.io/badge/status-beta-orange)
-![version](https://img.shields.io/badge/version-v0.1.0--beta.3-blue)
+![version](https://img.shields.io/badge/version-v0.1.0--beta.4-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **This is a beta (Pre-release) build**: features and data are still being verified. Bug reports and suggestions are welcome via Issues.
@@ -25,10 +25,10 @@
 |---|---|
 | **Boss progress** | 38 boss entries (12 mandatory main-story bosses + optional bosses, with 2 DLC entries marked); act assignment (Acts 1–3); a "next main boss" guide; click a card to expand the wiki description |
 | **Quests** | Main quests and wish side quests with completion state, rewards and collection progress |
-| **Collectibles** | 24 collectibles with state (owned / all picked up / partly picked up / seen but not taken / never seen); source page links to the map; flea rescue progress counts 27 regular spots |
+| **Collectibles** | 44 non-DLC entries = 24 collectibles + 20 wish deliverable items, judged in two classes: one-time collectibles (14 items, permanently counted once obtained) and consumable / deliverable collectibles (30 items, kept as "collected" after being handed in or used, with a separate "handed in / used" tag). Cards show independent tags (collected / holding N / handed in or used / partly picked up / seen but not taken / uncollected); the source page includes a "basis" box and links to the map. Flea rescue progress counts 27 regular spots |
 | **Equipment** | Crests, red / blue / yellow tools, silk skills, tool pouch and crafting kit: what you have and how to get the rest |
-| **Upgrades** | Needle upgrades (5 levels with damage per level), 20 mask shards, 18 silk spool fragments and 3 silk hearts — 46 sources in total; collapsible groups with click-to-expand entries showing owned / not owned / unconfirmed and a "Locate →" button to jump to the map; No Spoiler mode filters by current act and visited areas |
-| **Progress bar** | Top stats bar with three separate readings: game completion (read directly from the save's `completionPercentage`), tool overall (item-weighted across sections, for reference only) and collectible progress (24 collectibles), plus a per-section breakdown |
+| **Upgrades** | Needle upgrades (5 levels with damage per level), 20 mask shards, 18 silk spool fragments and 3 silk hearts — 46 sources in total; collapsible groups with click-to-expand entries showing owned / not owned (every source is determined from save fields or quest records — no "unconfirmed") and a "Locate →" button to jump to the map; No Spoiler mode filters by current act and visited areas |
+| **Progress bar** | Top stats bar with three separate readings: game completion (read directly from the save's `completionPercentage`), tool overall (item-weighted across sections, for reference only) and collectible progress (44 collectibles), plus totals for collected / handed in or used / uncollected and a per-section breakdown |
 | **Map** | Full map with 41 region labels, zoomable, and room-level focus from upgrade and collectible sources |
 | **Two modes** | Default "No Spoiler" (hides the boss total; shows only the next main boss and optional bosses unlocked for the current act; upgrades show only owned entries plus what is obtainable at this stage); switch to "Spoiler" to see everything |
 | **Bilingual UI** | Simplified Chinese by default; switch to English with the 「中 / EN」 toggle at the top right, or open with `?lang=en` (remembered in `localStorage`) |
@@ -88,13 +88,13 @@ If the hash does not match, the file was modified or the download is incomplete 
 - Fleas are counted on **27 regular spots** only; 3 special fleas (Giant Flea, Kratt, Vog) are not wired in yet.
 - 2 DLC bosses (Captain Blueblood, Plasmidia) have no in-game icon (placeholder shown); Captain Blueblood has no wiki description yet.
 - Some base-game bosses are not in the boss table yet.
-- Snare Soul Swamp Bug is actually a wish delivery item but still appears in the collectibles list (known leftover).
+- Snare Soul Swamp Bug still appears among the 24 non-quest collectibles and is judged as a consumable collectible (not yet mapped to a wish deliverable).
 - 2 crest icons (`Vesticrest`, `Cloakless`) are missing and fall back to category icons.
-- Shop purchases and the Muskha gift under Upgrades have no per-item flags in the save, so they show as "unconfirmed"; other upgrades (pickup spots and boss-linked silk hearts) are determined from save fields.
+- Collectible stats exclude DLC content: DLC scene spots (such as `Bay_*` in the Sea of Sorrow) and DLC relics (such as `Ancient Egg`) are not counted among the 44 entries.
 
 ## Feedback & Discussion
 
-- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.3`), browser and version, OS, and reproduction steps.
+- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.4`), browser and version, OS, and reproduction steps.
 - **Ideas & discussion**: post in [Discussions](../../discussions).
 - ⚠️ **Never upload `user1.dat`, `shared.dat` or other personal save files** to Issues / Discussions, and do not post screenshots containing personal paths.
 
@@ -134,10 +134,21 @@ Use the 「中 / EN」 toggle at the top right (Simplified Chinese is the defaul
 </details>
 
 <details>
-<summary>Why do some upgrades show "unconfirmed"?</summary>
+<summary>Why does a collectible still show "collected" after I handed it in or used it?</summary>
 
-Mask shards / silk spool fragments bought from shops and the silk heart given by Muskha have no per-item flags in the save, so the tool cannot tell whether you already have them and shows "unconfirmed". Pickup spots and silk hearts (judged by whether the linked boss is defeated) can be determined directly and show "owned / not owned".
+Collectibles are judged in two classes: one-time collectibles (such as the Quill, keys and relics) stay counted permanently once obtained; consumable / deliverable collectibles (such as Mossberry and wish deliverable items) drop to zero after being handed in or used, but the tool records the delivery flag or linked quest completion separately and tags them "handed in / used" instead of misreporting them as uncollected. Open the source page to see the exact basis.
 </details>
+
+## Changelog
+
+See [`CHANGELOG.md`](CHANGELOG.md) for the full history (Chinese). Recent versions:
+
+| Version | Highlights |
+|---|---|
+| **v0.1.0-beta.4** | Collectibles reworked to 44 non-DLC entries (24 collectibles + 20 wish deliverable items) judged in two classes (one-time / consumable · deliverable), with a separate "handed in / used" tag; all 46 upgrade sources are now determined per item — no "unconfirmed" remains |
+| **v0.1.0-beta.3** | New Upgrades section and top stats bar (game completion / tool overall / collectible progress) |
+| **v0.1.0-beta.2** | New English UI and the 「中 / EN」 language toggle |
+| **v0.1.0-beta.1** | First beta: Boss, Quests, Collectibles and Equipment sections with local save import |
 
 ## Repository Layout
 
@@ -165,15 +176,15 @@ Mask shards / silk spool fragments bought from shops and the silk heart given by
 
 `.github/workflows/release.yml` runs when:
 
-- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.3 && git push origin v0.1.0-beta.3`), or
+- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.4 && git push origin v0.1.0-beta.4`), or
 - `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.4`).
 
-It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.3`) are automatically marked **Pre-release**.
+It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.4`) are automatically marked **Pre-release**.
 
 Local build (Python 3, no third-party dependencies):
 
 ```bash
-python scripts/build-release.py v0.1.0-beta.3
+python scripts/build-release.py v0.1.0-beta.4
 ```
 
 Output goes to `dist/`: package folder, `silksong-progress-tracker.zip`, `SHA256SUMS.txt`, `RELEASE_NOTES.md`. Packaging uses fixed timestamps; compressed bytes may differ slightly across Python/zlib versions, so always verify against the `SHA256SUMS.txt` attached to the matching Release.

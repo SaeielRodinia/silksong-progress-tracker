@@ -1,5 +1,28 @@
 # 更新日志
 
+## v0.1.0-beta.4（测试版 / Pre-release）
+
+强化来源全部逐项判定、收集物改为两类判定并单独跟踪「已交出/消耗」状态。
+
+### 收集物：两类判定 + 「已交出/消耗」独立状态
+
+- 统计范围改为**非 DLC 共 44 项 = 24 项收集物 + 20 个祈愿交付物**；新增第 8 个子类型组「祈愿交付物」，并排除 DLC 场景点位（悲伤之海 `Bay_*` 等）与 DLC 遗物（如 `Ancient Egg`）的判定、统计与地图图钉。
+- 区分两类收集物，避免交出或消耗后误判为未收集：
+  - **一次性收集物（14 项）**：羽毛笔、骨底音筒 / 织者音筒 / 圣咏音筒 / 封印票据 / 织者图腾 5 类遗物、各类钥匙、机枢之心碎片、素材。获得后永久计入「已收集」，依据永久存档字段（`hasQuill` / `PurchasedArchitectKey` / `MerchantEnclaveWardKey` / `BelltownHouseUnlocked` / `HasSlabKeyA-C` / `ConstructedMaterium` 等）、遗物面板记录（`Relics.savedData.IsCollected/IsDeposited`）或唯一地图拾取点判定。
+  - **可消耗 · 可交付收集物（30 项）**：20 个祈愿交付物及念珠串、碎片袋、制造金属等。交出或消耗后持有数量归 0，但「已收集」永久保留，并单独标出「已交出/消耗」（依据交付标志 `GourmandGiven*` 与苔莓三地德鲁伊标记、关联祈愿已完成或累计记录等）。
+- 卡片同时显示「已收集」「持有 N」「已交出/消耗」等独立标签；来源页新增「判定依据」框，逐项列明当前持有、永久标记、遗物记录、关联祈愿、交付标志字段名、地图拾取标记与结论；收集物页顶部新增「判定口径」说明。
+- 顶部统计条收集物部分改为「总收集物 / 已收集 / 已交出·消耗 / 未收集」四项计数；收集物进度按 44 项非 DLC 收集物的「已收集」计算。
+
+### 强化：全部 46 条来源均可逐项判定
+
+- 商店购买与穆什卡赠予接入存档字段（`PurchasedBonebottomHeartPiece`、`MerchantEnclaveShellFragment`、`PurchasedBelltownSpoolSegment`、`MetCaravanTroupeLeaderJudge`、`MerchantEnclaveSpoolPiece`、`purchasedGrindleSpoolPiece`），祈愿奖励接入任务完成状态（`Beastfly Hunt`、`Sprintmaster Race`、`Destroy Thread Cores`、`Ant Trapper`、`Save Sherma`）。
+- 拾取点判定兼容 `Heart Piece (1)` / `Silk Spool (N)` 等编号变体；所有来源均显示「已获得 / 未获得」，不再出现「未确认」。
+
+### 其他
+
+- 界面统计条、任务收集进度与英文文案同步上述口径。
+- 已知限制：见 README「支持范围与已知限制」；其余与 v0.1.0-beta.3 相同。
+
 ## v0.1.0-beta.3（测试版 / Pre-release）
 
 新增 **强化** 板块与顶部进度统计条；强化板块沿用可装备板块的折叠分组 + 点击展开交互，并支持中英文双语。
