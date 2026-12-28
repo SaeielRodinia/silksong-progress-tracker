@@ -5,7 +5,7 @@
 **在浏览器里离线查看《空洞骑士：丝之歌》存档进度的本地网页工具。** 导入 `user1.dat`，就能看到 Boss、任务、收集物、可装备与强化的完整进度 —— 不用安装、不用联网、不上传任何数据。
 
 ![status](https://img.shields.io/badge/status-beta-orange)
-![version](https://img.shields.io/badge/version-v0.1.0--beta.5-blue)
+![version](https://img.shields.io/badge/version-v0.1.0--beta.6-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **当前为测试版（Pre-release / Beta）**：功能与数据仍在验证中，欢迎通过 Issue 反馈 Bug 和需求。
@@ -92,7 +92,7 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 
 ## 反馈与讨论
 
-- **Bug 报告**：到 [Issues](../../issues) 新建 Bug Report，请附上工具版本号（如 `v0.1.0-beta.5`）、浏览器与版本、操作系统和复现步骤。
+- **Bug 报告**：到 [Issues](../../issues) 新建 Bug Report，请附上工具版本号（如 `v0.1.0-beta.6`）、浏览器与版本、操作系统和复现步骤。
 - **需求与讨论**：到 [Discussions](../../discussions) 发帖。
 - ⚠️ **请不要在 Issue / Discussions 中上传 `user1.dat`、`shared.dat` 等个人存档文件**，也不要贴包含个人信息的存档路径截图。
 
@@ -143,6 +143,7 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 
 | 版本 | 更新重点 |
 |---|---|
+| **v0.1.0-beta.6** | 修复可装备工具因存档内部名与展示名不一致被误判「未获得」的问题（如三重镖 → `Tri Pin`，共 18 组 `EQUIP_TOOL_ALIAS` 映射）；全物品档可装备 51/79 → 64/79，工具综合 87.2% → 92.0% |
 | **v0.1.0-beta.5** | 补齐全 44 项收集物 / 祈愿交付物图标：从灰机 wiki 新增 19 张祈愿交付物图标（`collect_icons/` 24 → 43 张），不再使用占位图标 |
 | **v0.1.0-beta.4** | 收集物改为非 DLC 共 44 项（24 项收集物 + 20 个祈愿交付物），分两类判定（一次性 / 可消耗 · 可交付）并单独标出「已交出/消耗」；强化 46 条来源全部逐项判定，消除「未确认」 |
 | **v0.1.0-beta.3** | 新增强化板块与顶部进度统计条（游戏完成度 / 工具综合 / 收集物进度） |
@@ -175,15 +176,15 @@ sha256sum -c SHA256SUMS.txt                 # Linux，与 zip 同目录
 
 `.github/workflows/release.yml` 会在以下情况运行：
 
-- 推送形如 `v*` 的标签（例如 `git tag v0.1.0-beta.5 && git push origin v0.1.0-beta.5`）；
-- 在 Actions 页面手动运行 `workflow_dispatch`，填写标签（如 `v0.1.0-beta.5`）。
+- 推送形如 `v*` 的标签（例如 `git tag v0.1.0-beta.6 && git push origin v0.1.0-beta.6`）；
+- 在 Actions 页面手动运行 `workflow_dispatch`，填写标签（如 `v0.1.0-beta.6`）。
 
-流程会自动执行 `scripts/build-release.py`，上传构建产物，并创建 GitHub Release，附上 `silksong-progress-tracker.zip` 与 `SHA256SUMS.txt`。标签中带有 `-`（如 `-beta.5`）时自动标为 **Pre-release**。
+流程会自动执行 `scripts/build-release.py`，上传构建产物，并创建 GitHub Release，附上 `silksong-progress-tracker.zip` 与 `SHA256SUMS.txt`。标签中带有 `-`（如 `-beta.6`）时自动标为 **Pre-release**。
 
 本地构建（需要 Python 3，无第三方依赖）：
 
 ```bash
-python scripts/build-release.py v0.1.0-beta.5
+python scripts/build-release.py v0.1.0-beta.6
 ```
 
 输出在 `dist/`：分发包目录、`silksong-progress-tracker.zip`、`SHA256SUMS.txt`、`RELEASE_NOTES.md`。打包使用固定时间戳；不同 Python/zlib 版本的压缩字节可能略有差异，请以对应 Release 附带的 `SHA256SUMS.txt` 为准。

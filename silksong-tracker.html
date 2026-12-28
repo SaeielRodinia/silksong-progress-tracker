@@ -1618,8 +1618,39 @@ let currentFocus = null;        // 地图聚焦的坐标
 let expandedGroups = new Set(); // 收集物栏目：已展开的分组 key
 let expandedQuests = new Set(); // 任务栏目：已展开的任务名
 let expandedBosses = new Set(); // Boss 栏目：已展开详情的 Boss field
-let equipTools = {};             // 存档 Tools 名称 -> { unlocked, hidden, seen, amount }
+let equipTools = {};             // 存档 Tools 名称（内部名）-> { unlocked, hidden, seen, amount }
 let equipCrests = {};            // 存档 ToolEquips 名称 -> { unlocked, slots }
+// 存档 Tools.savedData[].Name 是工具内部名，部分与展示名/跟踪器 key 不一致（如三重镖展示名 Threefold Pin，存档名 Tri Pin）。
+// 键 = 跟踪器 EQUIP_* 的 key，值 = 游戏数据 toolitems.bundle 中可能出现的内部名（依次查找）。
+const EQUIP_TOOL_ALIAS = {
+  'Threefold Pin': ['Tri Pin'],
+  'Curveclaw': ['Curve Claws'],
+  'Curvesickle': ['Curve Claws Upgraded'],
+  'Pimpillo': ['Pimpilo'],
+  'Flintslate': ['Flintstone'],
+  'Snare Setter': ['Silk Snare'],
+  'Silkshot': ['WebShot Weaver'],
+  'Silkshot Forge': ['WebShot Forge'],
+  'Silkshot Architect': ['WebShot Architect'],
+  'Dazzle Bind Upg': ['Dazzle Bind Upgraded'],
+  'Memory Crystal': ['Revenge Crystal'],
+  'Wreath of Purity': ['Maggot Charm'],
+  'Volt Filament': ['Zap Imbuement'],
+  'Pinstress': ['Pinstress Tool'],
+  'Saltpillo': ['Dustpilo'],
+  'Spider Strings': ['Musician Charm'],
+  'Silkspeed Anklets': ['Sprintmaster'],
+  'Trextant': ['Treasure Tracker'],
+};
+function equipToolState(key){
+  const direct = equipTools[key];
+  if(direct) return direct;
+  const alts = EQUIP_TOOL_ALIAS[key];
+  if(alts){
+    for(const a of alts){ if(equipTools[a]) return equipTools[a]; }
+  }
+  return null;
+}
 let expandedEquips = new Set(); // 可装备栏目：已展开的装备卡片 key
 let visitedZones = new Set();   // 存档 scenesVisited 对应的已到达地图区域
 let upgradeData = null;         // 强化：织针 / 面具碎片 / 丝线轴 / 丝心（parseUpgrades）
@@ -2295,7 +2326,7 @@ function equipCardHTML(kind, item){
   let tags = unlocked ? `<span class="tag green">${L('已获得','Owned')}</span>` : `<span class="tag red">${L('未获得','Not owned')}</span>`;
   if(lockedNote) tags += `<span class="tag gray">${L('本周目不可获得','Unavailable this playthrough')}</span>`;
   tags += `<span class="tag gray">${typeZh}</span>`;
-  const st = kind==='crest' ? equipCrests[key] : equipTools[key];
+  const st = kind==='crest' ? equipCrests[key] : equipToolState(key);
   if(unlocked && kind!=='crest' && kind!=='gear' && st && st.amount>0) tags += `<span class="tag gold">${L('剩余 '+st.amount, st.amount+' left')}</span>`;
   let extra = '';
   if(kind==='crest' && unlocked && st && st.slots && st.slots.length){
@@ -3443,7 +3474,8 @@ function upgradeStats(){
 function equipUnlocked(kind, key){
   if(kind==='gear') return true;
   if(kind==='crest') return !!(equipCrests[key] && equipCrests[key].unlocked);
-  return !!(equipTools[key] && equipTools[key].unlocked);
+  const st = equipToolState(key);
+  return !!(st && st.unlocked);
 }
 // ===== 本阶段可获取引导 =====
 // 判定条件：已获得的不算；未获得的，若获取区域已经去过、且没有未满足的进度锁定，则进入「本阶段可获取」引导。

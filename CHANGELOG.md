@@ -1,5 +1,16 @@
 # 更新日志
 
+## v0.1.0-beta.6（测试版 / Pre-release）
+
+修复可装备工具因存档内部名与展示名不一致而误判「未获得」的问题。
+
+### 可装备：存档内部名映射修复
+
+- 游戏存档 `playerData.Tools.savedData[].Name` 保存的是内部名（如三重镖为 `Tri Pin`），跟踪器此前用展示名（`Threefold Pin`）匹配，导致已获得工具恒显示「未获得」。本版新增 `EQUIP_TOOL_ALIAS` 18 组展示名 → 内部名映射与 `equipToolState()`，统一判定已获得状态与剩余数量。
+- 涉及工具：三重镖（`Tri Pin`）、弧爪 / 曲镰（`Curve Claws` / `Curve Claws Upgraded`）、爆燃囊（`Pimpilo`）、燧石板（`Flintstone`）、陷阱设置器（`Silk Snare`）、丝弹三变体（`WebShot Weaver` / `Forge` / `Architect`）、双生爪镜（`Dazzle Bind Upgraded`）、记忆晶石（`Revenge Crystal`）、纯净花环（`Maggot Charm`）、伏特丝（`Zap Imbuement`）、针徽（`Pinstress Tool`）、蛛丝弦（`Musician Charm`）、丝速脚环（`Sprintmaster`）、盐爆弹（`Dustpilo`）、寻宝仪（`Treasure Tracker`）。
+- 全物品存档实测：可装备已获得 51/79 → 64/79，工具综合 87.2%（239/274）→ 92.0%（252/274）。
+- 其余内容与 v0.1.0-beta.5 相同。
+
 ## v0.1.0-beta.5（测试版 / Pre-release）
 
 补齐全部收集物图标。

@@ -3,7 +3,7 @@
 **A local, single-page web tool that shows your *Hollow Knight: Silksong* save progress in the browser.** Import `user1.dat` and see your bosses, quests, collectibles, equipment and upgrades at a glance — no install, no network, no uploads.
 
 ![status](https://img.shields.io/badge/status-beta-orange)
-![version](https://img.shields.io/badge/version-v0.1.0--beta.5-blue)
+![version](https://img.shields.io/badge/version-v0.1.0--beta.6-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > **This is a beta (Pre-release) build**: features and data are still being verified. Bug reports and suggestions are welcome via Issues.
@@ -94,7 +94,7 @@ If the hash does not match, the file was modified or the download is incomplete 
 
 ## Feedback & Discussion
 
-- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.5`), browser and version, OS, and reproduction steps.
+- **Bug reports**: open a Bug Report under [Issues](../../issues) and include the tool version (e.g. `v0.1.0-beta.6`), browser and version, OS, and reproduction steps.
 - **Ideas & discussion**: post in [Discussions](../../discussions).
 - ⚠️ **Never upload `user1.dat`, `shared.dat` or other personal save files** to Issues / Discussions, and do not post screenshots containing personal paths.
 
@@ -145,6 +145,7 @@ See [`CHANGELOG.md`](CHANGELOG.md) for the full history (Chinese). Recent versio
 
 | Version | Highlights |
 |---|---|
+| **v0.1.0-beta.6** | Fixed equipment tools misjudged as unobtained when their save internal name differs from the display name (e.g. Threefold Pin → `Tri Pin`): added 18 `EQUIP_TOOL_ALIAS` mappings; full-item save equipment 51/79 → 64/79, tool overall 87.2% → 92.0% |
 | **v0.1.0-beta.5** | All 44 collectible / wish deliverable entries now use in-game icons: 19 wish-deliverable icons added from the Huiji wiki (`collect_icons/` 24 → 43 files), replacing placeholder glyphs |
 | **v0.1.0-beta.4** | Collectibles reworked to 44 non-DLC entries (24 collectibles + 20 wish deliverable items) judged in two classes (one-time / consumable · deliverable), with a separate "handed in / used" tag; all 46 upgrade sources are now determined per item — no "unconfirmed" remains |
 | **v0.1.0-beta.3** | New Upgrades section and top stats bar (game completion / tool overall / collectible progress) |
@@ -177,15 +178,15 @@ See [`CHANGELOG.md`](CHANGELOG.md) for the full history (Chinese). Recent versio
 
 `.github/workflows/release.yml` runs when:
 
-- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.5 && git push origin v0.1.0-beta.5`), or
-- `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.5`).
+- a `v*` tag is pushed (e.g. `git tag v0.1.0-beta.6 && git push origin v0.1.0-beta.6`), or
+- `workflow_dispatch` is run manually from the Actions tab with a tag name (e.g. `v0.1.0-beta.6`).
 
-It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.5`) are automatically marked **Pre-release**.
+It runs `scripts/build-release.py`, uploads the build artifact, and creates a GitHub Release with `silksong-progress-tracker.zip` and `SHA256SUMS.txt` attached. Tags containing `-` (such as `-beta.6`) are automatically marked **Pre-release**.
 
 Local build (Python 3, no third-party dependencies):
 
 ```bash
-python scripts/build-release.py v0.1.0-beta.5
+python scripts/build-release.py v0.1.0-beta.6
 ```
 
 Output goes to `dist/`: package folder, `silksong-progress-tracker.zip`, `SHA256SUMS.txt`, `RELEASE_NOTES.md`. Packaging uses fixed timestamps; compressed bytes may differ slightly across Python/zlib versions, so always verify against the `SHA256SUMS.txt` attached to the matching Release.
